@@ -19,36 +19,44 @@ This file says where the project stands and who does what until the end. The Kan
 
 ## Milestone 5: what is done
 
+**New dataset (benchmark v2).** After the feedback to change the dataset we regenerated the benchmark from the
+paper's scenario scripts (`benchmark_v2/`, see its README): three splits with 27 scenarios each (selection, join and
+union tasks), 205 evaluable links and 8,594 candidate pairs instead of 30 and 842. All notebooks now run on it; the
+versions presented in Milestones 3 and 4 are tagged `milestone-3` and `milestone-4`.
+
 **Second iteration of experiments** (`notebooks/05_second_iteration.ipynb`, code in `src/combination.py` and
-`src/scenarios.py`). All four next steps of Milestone 4 are tested; held-out results (test + multi):
+`src/scenarios.py`). All four next steps of Milestone 4 are tested; held-out results (test + multi, 137 links):
 
 | system | PR-AUC | AUROC | Hits@1 | Hits@3 | MRR |
 |---|---|---|---|---|---|
-| first iteration (Jaccard distance + mean) | 0.21 | 0.86 | 0.40 | 0.73 | 0.59 |
-| hybrid mean/max aggregation | 0.20 | 0.84 | 0.40 | 0.73 | 0.60 |
-| average of 6 matchers | 0.21 | 0.85 | 0.40 | 0.87 | 0.64 |
-| stacking (logistic regression on all scores, C by CV on train) | 0.25 | 0.86 | 0.40 | 0.93 | 0.65 |
-| **stacking + object-type direction (final)** | **0.36** | **0.92** | **0.60** | **0.93** | **0.76** |
+| first iteration (Jaccard distance + mean) | 0.20 | 0.85 | 0.54 | 0.85 | 0.70 |
+| hybrid mean/max aggregation | 0.20 | 0.85 | 0.54 | 0.85 | 0.70 |
+| average of 6 matchers | 0.20 | 0.80 | 0.67 | 0.90 | 0.79 |
+| stacking (logistic regression on all scores, C by CV on train) | 0.24 | 0.88 | 0.64 | 0.93 | 0.79 |
+| stacking + catalog direction | 0.30 | 0.91 | 0.64 | 0.93 | 0.79 |
+| **stacking + object-type direction (final)** | **0.41** | **0.94** | **0.77** | **0.96** | **0.87** |
 
 Key findings:
 
-1. **Table names on/off:** no effect. COMA, Cupid and Jaccard give identical scores with raw, base and neutral
-   names; Similarity Flooding and Distribution-based change by < 0.01 PR-AUC. Our results are not inflated by the
-   benchmark's naming.
-2. **Hybrid mean/max:** no gain. Pure `max` is bad; any share of `mean` gives the `mean` result.
-3. **Stacking** (logistic regression on the 24 matcher × aggregation scores, fitted on train): PR-AUC 0.21 → 0.25,
-   Hits@3 0.73 → 0.93. Only 11 training positives, so treat it as indicative.
-4. **Direction:** the score gets 18/30 directions right, the object type order (base table < view < table < temp <
-   final) 29/30. Demoting reverse pairs raises PR-AUC to 0.36. **Caveat:** the order comes from the benchmark's
-   naming convention; a catalog-only prior (base tables first) barely helps.
-5. **Scenario types:** joins (single-column lookup sources such as `Shippers`) and bridged links are the hardest,
-   like the join tasks in the paper. Final system: Hits@3 = 1.0 for "fewer rows" and "same rows" links.
-6. Paper-style Hits@10 against 50 / 100 sampled negatives: 0.88 / 0.75 (first iteration 0.74 / 0.53).
+1. **Table names on/off:** no effect. COMA and Jaccard give identical scores with raw, base and neutral names;
+   Cupid changes 16 of 8,594 pair scores; Similarity Flooding and Distribution-based change by < 0.01 PR-AUC.
+2. **Hybrid mean/max:** no consistent gain (the weight chosen on train for Jaccard is pure `mean`).
+3. **Stacking** (logistic regression on the 24 matcher x aggregation scores, fitted on train, 68 positives):
+   PR-AUC 0.20 -> 0.24, Hits@3 0.85 -> 0.93.
+4. **Direction:** the score gets 129 of 205 directions right, the object type order (base table < view < table <
+   temp < final) all 205. Demoting reverse pairs raises PR-AUC to 0.41. **Caveat:** the order comes from the
+   benchmark's naming convention; a catalog-only prior (base tables first) already gives 0.30.
+5. **Baseline:** a hand-written value-containment score (PR-AUC 0.32) beats every single Valentine matcher (at most
+   0.20); only the combined system with the direction signal goes beyond it.
+6. **Scenario types:** joins and unions where a source gives one or two columns to a wide table are the hardest
+   (Hits@3 0.52 in the final system); selections reach Hits@3 = 1.0; bridged links are easy on benchmark v2
+   (Hits@1 0.96).
+7. Paper-style Hits@10 against 50 / 100 sampled negatives: 0.93 / 0.79 (first iteration 0.70 / 0.53).
 
 **Draft report** (`docs/report/report.tex` → `docs/report_draft.pdf`, LaTeX, 9 pages): abstract,
 1 Introduction, 2 Related work, 3 Data, 4 Method (with the pipeline figure), 5 Experimental setup, 6 Results (first
 iteration, second iteration, comparison with the paper), 7 Discussion and limitations, 8 Conclusions, 13 checked
-references. For the final report (January) it needs a review by the whole team.
+references. For the final report (January) it needs a review by the whole team. Its Data and Results sections still describe the original CSV exports and have to be updated for benchmark v2.
 
 **Kanban:** `docs/kanban_m5.png`.
 
@@ -61,6 +69,8 @@ document. **Only the presentation is left:**
 - [ ] **All (Sema, Yiğit, Alessandro, Achraf)**: Milestone 5 presentation (second-iteration results) and its link
       in the course document, due **14.12**. Material: Table 3-5 and Figures 1-3 of `docs/report_draft.pdf`,
       `docs/figures/it2_*.png`, the summary table above.
+- [ ] Update the draft report (Data, Results, Discussion) for benchmark v2.
+- [ ] Merge the branch `benchmark-v2` into `main` (pull request, reviewed by the team).
 
 Suggested slides: (1) recap of the problem and of the first iteration; (2) the four questions of the second
 iteration; (3) table names on/off; (4) combining aggregations and matchers (stacking); (5) direction of a link
@@ -78,7 +88,7 @@ iteration; (3) table names on/off; (4) combining aggregations and matchers (stac
 
 Open research points that could go into the final report: a direction signal that needs only catalog
 information (creation time), a cross-split check of the stacking weights (train on multi, test on train), and the
-bridged links over dropped temporary tables.
+join and union sources that give only one or two columns to a wide table.
 
 ## How to run
 
