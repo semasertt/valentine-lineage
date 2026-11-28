@@ -20,13 +20,9 @@ from pathlib import Path
 
 import pandas as pd
 
-LINEAGE_DIR = Path(__file__).resolve().parent.parent / "lineage"
+LINEAGE_DIR = Path(__file__).resolve().parent.parent / "benchmark_v2"
 
-SPLITS = {
-    "train": "csv/train",
-    "test": "csv/test",
-    "multi": "results_csv/multi_scenario",
-}
+SPLITS = {"train": "train", "test": "test", "multi": "multi"}
 
 NORTHWIND_TABLES = {
     "categories", "customercustomerdemo", "customerdemographics", "customers",
