@@ -1,0 +1,1 @@
+InventoryAuditID;ProductID;SupplierID;ProductName;CompanyName;Country;UnitsOnOrder<class 'int'>;<class 'int'>;<class 'int'>;<class 'str'>;<class 'str'>;<class 'str'>;<class 'int'>1491;66;2;Louisiana Hot Spiced Okra;New Orleans Cajun Delights;USA;100

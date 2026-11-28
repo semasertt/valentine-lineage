@@ -1,0 +1,1 @@
+ReportID;ProductName;TotalExpeditedCost;ExpectedWaitDays;ApprovalStatus<class 'int'>;<class 'str'>;<class 'decimal.Decimal'>;<class 'int'>;<class 'str'>
