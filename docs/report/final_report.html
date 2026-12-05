@@ -118,7 +118,7 @@ implemented or evaluated here.</p>
 (tools and preprocessing) was completed but with preprocessing graded 0/3 and a data replacement required; Milestone 4
 (first experiment iteration) received 9.5/10; Milestone 5 (second iteration on benchmark v2, draft report and slides) has
 been submitted. Milestone 6 adds the final model, the stability and per-task analyses, and the RDDL/SPARQL output
-described in Sections 5.5 and 7.4–7.6.</p>
+described in Sections 5.5 and 7.4–7.7.</p>
 <p>Milestones 2–4 used the reference repository’s ready-made CSV exports. The EDA and subsequent validation identified
 export and data-quality problems that could invalidate matching results: lineage-tracking IDs copied across objects,
 missing lineage-log edges, a column with a misleading header, empty target identifiers, broken text/encoding, a cursor
@@ -228,7 +228,7 @@ preprocessing, and falls back to HiGHS for Distribution-based cases where CBC fa
 reproduces the second-iteration numbers (PR-AUC 0.408, MRR 0.868).</p>
 <h3>5.5 Final model: a learned ranker without table names</h3>
 <p>The second iteration left three weaknesses: direction came from the naming convention; every pair was scored on its
-own, although a derived table usually has one or two real sources among about 40 candidates; and the stacking model was
+own, although a derived table usually has one or two real sources among 51–55 candidates; and the stacking model was
 linear on Valentine scores only. The final model (<code>src/features.py</code>,
 <code>notebooks/06_final_model.ipynb</code>) addresses all three with one learned model on pair features that a database
 offers without names:</p>
@@ -335,7 +335,7 @@ nine-task analysis of the final model in Section 7.5 replaces this grouping.</p>
 <figcaption>Figure 1. Held-out PR-AUC and MRR of the systems of the three iterations (notebook 06, section 3).</figcaption></figure>
 <p>The final model doubles the PR-AUC of the second iteration (0.408 -&gt; 0.820) and raises MRR from 0.868 to 0.929,
 <b>without using table names</b>. Without Valentine’s scores the same model reaches 0.776, so most of the gain comes from
-the new features and the non-linear model, and Valentine adds about 0.04.</p>
+the new features, not from Valentine, which adds about 0.04.</p>
 <p><b>Ablation.</b> Refitting the model without one feature group at a time: without the catalog flag PR-AUC drops to
 0.700, without the size features to 0.771, without Valentine’s scores to 0.797; the value and relative groups are
 partly redundant with each other (0.810 and 0.818 without them). Valentine’s 24 scores alone, in the same gradient-boosting
@@ -370,7 +370,7 @@ splits).</p>
 </table>
 <figure><img src="../figures/fin_02_per_task.png" alt="PR-AUC per task, first iteration and final model">
 <figcaption>Figure 2. Held-out PR-AUC per task, first iteration and final model (notebook 06, section 7).</figcaption></figure>
-<p>Every task improves. Selections and joins with transformations are now found almost perfectly (PR-AUC 0.95–1.00
+<p>Every task improves in PR-AUC. Selections and joins with transformations are now found almost perfectly (PR-AUC 0.95–1.00
 except non-linear joins, 0.80). Unions with transformations stay the hardest (0.63–0.64), as the EDA predicted: a union
 table mixes the rows of several sources and keeps few of their values unchanged.</p>
 
@@ -425,9 +425,10 @@ offers it, but the benchmark makes it unusually clean.</li>
 <li><b>Hard tasks:</b> unions with transformations remain at PR-AUC 0.63–0.64.</li>
 <li><b>No direct GNN comparison:</b> output level, graph construction, candidate set, and negative sampling differ.</li>
 </ul>
-<h3>8.3 Work still open</h3>
-<p>The remaining project steps are to freeze the final numbers (22 December), confirm that all notebooks run
-top-to-bottom from a fresh clone, and tag the final code. Beyond the project, the natural next steps are a test on another
+<h3>8.3 Next work</h3>
+<p>The numbers in this report are final, and the submitted code is tagged in the repository. Rerunning the matching
+from scratch reproduced the second-iteration numbers; the base and neutral name variants of notebook 05 were not
+recomputed a second time. Beyond the project, the natural next steps are a test on another
 database with real catalog metadata, column-level links (which RDDL also supports), and adding the predicted triples to
 the paper’s knowledge graph so that the GNN and the matching-based ranker can be combined.</p>
 
@@ -435,7 +436,7 @@ the paper’s knowledge graph so that the GNN and the matching-based ranker can 
 <p>The project README specifies Python 3.12–3.14 and <code>pip install -r requirements.txt</code>; SQL Server is not
 required for normal analysis. To rebuild the processed data, run notebook 03. Then run notebook 04 for matching and
 first-iteration evaluation, notebook 05 for the second iteration, and notebook 06 for the final model, the stability and
-per-task analyses and the RDDL graph. Notebooks 05 and 06 need score caches for raw, neutral, and base table names; if
+per-task analyses and the RDDL graph. Notebook 05 needs score caches for raw, neutral, and base table names, notebook 06 only the raw ones; if
 absent, <code>src/matching.py --names raw|neutral|base</code> computes them. Full matching may take tens of minutes
 depending on machine and cache state. Benchmark generation itself needs the reference scenario scripts and Northwind SQL
 input plus DuckDB and sqlglot.</p>

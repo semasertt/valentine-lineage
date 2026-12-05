@@ -361,15 +361,15 @@ Figures: [`docs/figures/fin_*.png`](docs/figures/). Metrics: `results/metrics_fi
 
 ## 📦 Milestone 6 deliverables
 
-The submitted version is the tag [`milestone-6`](https://github.com/semasertt/valentine-lineage/tree/milestone-6).
+The submitted version is the tag [`final`](https://github.com/semasertt/valentine-lineage/tree/final).
 
 | Deliverable | Link |
 |---|---|
-| Final report (PDF, 11 pages) | [docs/Final_Report.pdf](https://github.com/semasertt/valentine-lineage/blob/milestone-6/docs/Final_Report.pdf) |
-| Report source (HTML, printed to the PDF) | [docs/report/final_report.html](https://github.com/semasertt/valentine-lineage/blob/milestone-6/docs/report/final_report.html) |
-| Final presentation (PPTX, 14 slides) | [Valentine for Data Lineage Discovery - Milestone 6.pptx](https://github.com/semasertt/valentine-lineage/blob/milestone-6/docs/Valentine%20for%20Data%20Lineage%20Discovery%20-%20Milestone%206.pptx) |
-| Final model notebook | [notebooks/06_final_model.ipynb](https://github.com/semasertt/valentine-lineage/blob/milestone-6/notebooks/06_final_model.ipynb) |
-| Code | [repository at `milestone-6`](https://github.com/semasertt/valentine-lineage/tree/milestone-6) |
+| Final report (PDF, 11 pages) | [docs/Final_Report.pdf](https://github.com/semasertt/valentine-lineage/blob/final/docs/Final_Report.pdf) |
+| Report source (HTML, printed to the PDF) | [docs/report/final_report.html](https://github.com/semasertt/valentine-lineage/blob/final/docs/report/final_report.html) |
+| Final presentation (PPTX, 14 slides) | [Valentine for Data Lineage Discovery - Milestone 6.pptx](https://github.com/semasertt/valentine-lineage/blob/final/docs/Valentine%20for%20Data%20Lineage%20Discovery%20-%20Milestone%206.pptx) |
+| Final model notebook | [notebooks/06_final_model.ipynb](https://github.com/semasertt/valentine-lineage/blob/final/notebooks/06_final_model.ipynb) |
+| Code | [repository at `final`](https://github.com/semasertt/valentine-lineage/tree/final) |
 
 Earlier milestones: [`milestone-3`](https://github.com/semasertt/valentine-lineage/tree/milestone-3),
 [`milestone-4`](https://github.com/semasertt/valentine-lineage/tree/milestone-4), draft report of Milestone 5:
@@ -408,7 +408,7 @@ valentine-lineage/
 │   ├── features.py      ← pair features and models of the final model
 │   └── rddl.py          ← predicted links as RDDL triples, SPARQL queries
 ├── data/processed/      ← output of 03_preprocessing (git-ignored)
-├── results/             ← column scores and metric tables of 04_experiments (git-ignored)
+├── results/             ← metric tables and predicted_lineage.ttl (committed); column-score caches (git-ignored)
 ├── lineage/             ← authors' data repo, optional, only to regenerate benchmark_v2 (git-ignored)
 └── .venv/               ← virtual environment (git-ignored)
 ```
