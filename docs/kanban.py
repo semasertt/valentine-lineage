@@ -44,19 +44,19 @@ DONE = [
     ("Merge benchmark-v2 into main", "Sema", "M5", "05.12"),
     ("EDA re-run on benchmark v2 (Claude AI)", "Sema", "M5", "05.12"),
     ("Report draft §3.1 + §7.1, TODO boxes (Claude AI)", "Sema", "M5", "05.12"),
+    ("C1 EDA text and figures for v2 (Claude AI)", "Sema", "M5", "05.12"),
+    ("C2 Leak and overlap check in 03 (Claude AI)", "Sema", "M5", "05.12"),
+    ("C3 README + requirements for v2 (Claude AI)", "Sema", "M5", "05.12"),
 ]
 
 IN_PROGRESS = [
-    ("C1 EDA text for v2", "Sema", "M5", "08.12"),
+    ("C4 Reproducibility run (fresh clone)", "Sema", "M5", "11.12"),
     ("A1 Report headings as in plan.md", "Alessandro", "M5", "08.12"),
     ("P1 M5 slides (titles in plan.md)", "Achraf", "M5", "12.12"),
 ]
 
 TO_DO = [
-    ("C2 Leak and overlap check in 03", "Sema", "M5", "09.12"),
-    ("C3 README for v2", "Sema", "M5", "09.12"),
     ("A2 Report sections marked M5", "Alessandro", "M5", "11.12"),
-    ("C4 Reproducibility run (fresh clone)", "Sema", "M5", "11.12"),
     ("A3 Draft PDF + course document M2/M3", "Alessandro", "M5", "11.12"),
     ("Review draft report and slides", "All", "M5", "12.12"),
     ("P2 + submit Milestone 5", "All", "M5", "13.12"),
