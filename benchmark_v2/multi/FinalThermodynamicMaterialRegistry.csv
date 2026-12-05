@@ -1,0 +1,1 @@
+ReportID;MaterialName;ThermalEfficiency;IsotopeStability;AuditStatus<class 'int'>;<class 'str'>;<class 'decimal.Decimal'>;<class 'decimal.Decimal'>;<class 'str'>

@@ -3,7 +3,7 @@
 *Evaluating lineage link prediction with Valentine* · Group 6 · state on **05.12.2026**
 
 This file says where the project stands and who does what until the end. The Kanban picture of the same plan is
-[`docs/kanban_m5.png`](docs/kanban_m5.png).
+[`docs/kanban_m5.png`](docs/kanban_m5.png) (made by `docs/kanban.py`).
 
 ## Milestones
 
@@ -11,73 +11,78 @@ This file says where the project stands and who does what until the end. The Kan
 |---|---|---|---|---|
 | 1 | Topic, literature, team | 26.10 | ✅ done | course document |
 | 2 | Dataset, exploratory analysis | 09.11 | ✅ done (10/10) | `notebooks/01_eda.ipynb`, `docs/eda_report.pdf` |
-| 3 | Tools, pre-processing | 16.11 | ✅ done (pre-processing 0/3: data fixed on 05.12, see below) | `notebooks/02_tools_intro.ipynb`, `notebooks/03_preprocessing.ipynb` |
+| 3 | Tools, pre-processing | 16.11 | ✅ done (pre-processing 0/3 → dataset replaced by benchmark v2, see below) | `notebooks/02_tools_intro.ipynb`, `notebooks/03_preprocessing.ipynb` |
 | 4 | First iteration of experiments | 30.11 | ✅ done (9.5/10) | `notebooks/04_experiments.ipynb` |
-| 5 | Second iteration + **draft report** | **14.12** | 🟡 experiments and draft report done, presentation open | `notebooks/05_second_iteration.ipynb`, `docs/report/` |
+| 5 | Second iteration + **draft report** | **14.12** | 🟡 experiments on benchmark v2 done; report, slides open | `notebooks/05_second_iteration.ipynb`, `docs/report/` |
 | 6 | Final presentation | 11-18.01 | ⬜ | |
 | – | Final report + final code | 11-18.01 | ⬜ | |
 
 ## Milestone 5: what is done
 
-> Numbers in this section are from 26.11, before the data fix. New numbers: `results/*.csv` (task S4 updates them).
+**New dataset (benchmark v2, Yiğit, 28.11).** After the feedback to change the dataset we regenerated the benchmark
+from the paper's scenario scripts (`benchmark_v2/`, see its README): three splits with 27 scenarios each (selection,
+join and union tasks), 205 evaluable links and 8,594 candidate pairs instead of 30 and 842. All notebooks now run on
+it; the versions presented in Milestones 3 and 4 are tagged `milestone-3` and `milestone-4`. The branch
+`benchmark-v2` was merged into `main` on 05.12.
 
 **Second iteration of experiments** (`notebooks/05_second_iteration.ipynb`, code in `src/combination.py` and
-`src/scenarios.py`). All four next steps of Milestone 4 are tested; held-out results (test + multi):
+`src/scenarios.py`). All four next steps of Milestone 4 are tested; held-out results (test + multi, 137 links):
 
 | system | PR-AUC | AUROC | Hits@1 | Hits@3 | MRR |
 |---|---|---|---|---|---|
-| first iteration (Jaccard distance + mean) | 0.21 | 0.86 | 0.40 | 0.73 | 0.59 |
-| hybrid mean/max aggregation | 0.20 | 0.84 | 0.40 | 0.73 | 0.60 |
-| average of 6 matchers | 0.21 | 0.85 | 0.40 | 0.87 | 0.64 |
-| stacking (logistic regression on all scores, C by CV on train) | 0.25 | 0.86 | 0.40 | 0.93 | 0.65 |
-| **stacking + object-type direction (final)** | **0.36** | **0.92** | **0.60** | **0.93** | **0.76** |
+| first iteration (Jaccard distance + mean) | 0.20 | 0.85 | 0.54 | 0.85 | 0.70 |
+| hybrid mean/max aggregation | 0.20 | 0.85 | 0.54 | 0.85 | 0.70 |
+| average of 6 matchers | 0.20 | 0.80 | 0.67 | 0.90 | 0.79 |
+| stacking (logistic regression on all scores, C by CV on train) | 0.24 | 0.88 | 0.64 | 0.93 | 0.79 |
+| stacking + catalog direction | 0.30 | 0.91 | 0.64 | 0.93 | 0.79 |
+| **stacking + object-type direction (final)** | **0.41** | **0.94** | **0.77** | **0.96** | **0.87** |
 
 Key findings:
 
-1. **Table names on/off:** no effect. COMA, Cupid and Jaccard give identical scores with raw, base and neutral
-   names; Similarity Flooding and Distribution-based change by < 0.01 PR-AUC. Our results are not inflated by the
-   benchmark's naming.
-2. **Hybrid mean/max:** no gain. Pure `max` is bad; any share of `mean` gives the `mean` result.
-3. **Stacking** (logistic regression on the 24 matcher × aggregation scores, fitted on train): PR-AUC 0.21 → 0.25,
-   Hits@3 0.73 → 0.93. Only 11 training positives, so treat it as indicative.
-4. **Direction:** the score gets 18/30 directions right, the object type order (base table < view < table < temp <
-   final) 29/30. Demoting reverse pairs raises PR-AUC to 0.36. **Caveat:** the order comes from the benchmark's
-   naming convention; a catalog-only prior (base tables first) barely helps.
-5. **Scenario types:** joins (single-column lookup sources such as `Shippers`) and bridged links are the hardest,
-   like the join tasks in the paper. Final system: Hits@3 = 1.0 for "fewer rows" and "same rows" links.
-6. Paper-style Hits@10 against 50 / 100 sampled negatives: 0.88 / 0.75 (first iteration 0.74 / 0.53).
+1. **Table names on/off:** no effect. COMA and Jaccard give identical scores with raw, base and neutral names;
+   Cupid changes 16 of 8,594 pair scores; Similarity Flooding and Distribution-based change by < 0.01 PR-AUC.
+2. **Hybrid mean/max:** no consistent gain (the weight chosen on train for Jaccard is pure `mean`).
+3. **Stacking** (logistic regression on the 24 matcher x aggregation scores, fitted on train, 68 positives):
+   PR-AUC 0.20 -> 0.24, Hits@3 0.85 -> 0.93.
+4. **Direction:** the score gets 129 of 205 directions right, the object type order (base table < view < table <
+   temp < final) all 205. Demoting reverse pairs raises PR-AUC to 0.41. **Caveat:** the order comes from the
+   benchmark's naming convention; a catalog-only prior (base tables first) already gives 0.30.
+5. **Baseline:** a hand-written value-containment score (PR-AUC 0.32) beats every single Valentine matcher (at most
+   0.20); only the combined system with the direction signal goes beyond it.
+6. **Scenario types:** joins and unions where a source gives one or two columns to a wide table are the hardest
+   (Hits@3 0.52 in the final system); selections reach Hits@3 = 1.0; bridged links are easy on benchmark v2
+   (Hits@1 0.96).
+7. Paper-style Hits@10 against 50 / 100 sampled negatives: 0.93 / 0.79 (first iteration 0.70 / 0.53).
 
-**Draft report** (`docs/report/report.tex` → `docs/report_draft.pdf`, LaTeX, 9 pages): abstract,
-1 Introduction, 2 Related work, 3 Data, 4 Method (with the pipeline figure), 5 Experimental setup, 6 Results (first
-iteration, second iteration, comparison with the paper), 7 Discussion and limitations, 8 Conclusions, 13 checked
-references. For the final report (January) it needs a review by the whole team.
+**Draft report** (`docs/report/report.tex`): its Data and Results sections still describe the original CSV exports
+(30 links). On 05.12 it got two new draft sections (3.1 why we replaced the data, 7.1 mistakes and lessons) and
+orange TODO boxes that say what to change for benchmark v2 (task list below).
 
-**Kanban:** `docs/kanban_m5.png`.
+## Why we replaced the original data
 
-## Data fix after the Milestone 3 feedback (05.12, done)
+The teacher gave **0/3 for pre-processing** in Milestone 3, said that our data has oddities and asked us to change
+the dataset. Two checks found the same problems in the paper's CSV exports (`lineage/csv/train`, `csv/test`,
+`results_csv/multi_scenario`):
 
-The teacher gave **0/3 for pre-processing** in Milestone 3 and said that our data has oddities. Sema checked the data
-**together with an AI assistant (Claude)**: the AI found the problems, wrote the fixes in `src/` and re-ran the
-notebooks 03 → 04 → 05; Sema reviewed and committed them. What was wrong and what changed:
+* Yiğit's regeneration and its validation against the originals (`benchmark_v2/README.md`, 28.11);
+* Sema's data check **with an AI assistant (Claude)** on 05.12 (commits `779a39c`, `cab61e1`), which tried to repair
+  the old exports in the loader before benchmark v2 was merged.
 
-| Problem | Before | After | Where |
-|---|---|---|---|
-| Leaking ID columns: `tempHighValue.LineageID` = `FinalHighValueReport.ParentLineageID` (all 419 values) tell the matcher which tables are linked | only `GlobalID`/`ParentGID` removed (8 columns) | `LineageID`/`ParentLineageID` removed too (11 columns); new `leak_check()` finds **0** leaks after cleaning | `src/preprocessing.py` |
-| True links missing from the exported log: `Products`/`Suppliers → vwProductSupplierMatch → TableSupplyChainStaging` were labelled `unlogged` and counted as **negatives** | 30 links, 78 `unlogged` pairs | **33 links** (27 direct, 3 bridged, 3 recovered from `lineage/src/SQL_scripts/join/scenario4.sql`), 0 `unlogged` pairs | `src/lineage_data.py` (`RECOVERED_LINKS`) |
-| Mislabelled column: `multi/TableFulfillmentLeads.CustomerID` holds order IDs | kept as it was | renamed to `OrderID` (only if ≥ 95 % of its values are order IDs) | `src/preprocessing.py` (`fix_mislabelled_columns`) |
-| Empty TargetIDs in the `multi` lineage log (`OrderDetailsDummy → OrderSummary`) | 829 empty | 0 empty (filled from the source table) | `src/lineage_data.py` (`repair_log_targets`) |
-| Train/held-out overlap: the chain `Customers/Orders/Shippers → vwOrderFulfillment → TableFulfillmentLeads` is in `train` and `multi` | not visible | new column `seen_in_train` in `pairs.csv` (4 held-out links) | `src/preprocessing.py` (`mark_seen_in_train`) |
+| problem in the original exports | what benchmark v2 does |
+|---|---|
+| some scenario cursors stopped after 63 rows (`TableFulfillmentLeads`: 63 of 830 rows), the log of train/test covers only those rows | every scenario runs completely |
+| 3 links of `join/scenario4.sql` (`Products`/`Suppliers → vwProductSupplierMatch → TableSupplyChainStaging`) are written by the script but missing from the exported log, so true links were counted as negatives | complete log, generated with the scripts |
+| tracking IDs under several names (`GlobalID`, `ParentGID`, `LineageID`, `ParentLineageID`) copied between tables give away the links | still removed in pre-processing; `leak_check()` (added 05.12) finds **0** leaks in v2 |
+| `multi/TableFulfillmentLeads.CustomerID` holds order IDs; 829 empty TargetIDs in the `multi` log | not present |
+| byte literals and broken encoding in text, rows split at line breaks (`Employees`) | clean UTF-8, line breaks replaced |
+| only join scenarios, 30 evaluable links, no union | all 9 tasks (selection, join, union × 3 transformations), 205 links, task label per object (`scenarios.csv`) |
 
-**Effect on the results (held-out, final system):** PR-AUC 0.36 → 0.35, AUROC 0.92 → 0.92, Hits@1 0.60 → 0.60,
-Hits@3 0.93 → 0.87, MRR 0.76 → 0.75. The conclusions do not change, and the leak did not inflate our results. All
-tables in `results/` and figures in `docs/figures/` are already regenerated. **Numbers written in texts (README,
-report, notebook markdown, course document, the section above) are still the old ones**: updating them is the
-work below.
+The code of the 05.12 check stays in `src/` because it is generic and still runs on v2 (`leak_check`,
+`fix_mislabelled_columns`, `repair_log_targets`, `mark_seen_in_train`); `RECOVERED_LINKS` is empty for v2.
 
 ## Milestone 5: what is left (due 14.12)
 
-Team: **Sema** (code), **Alessandro** (report), **Achraf** (presentation). Start with `git pull`. Kanban:
-[`docs/kanban_m5.png`](docs/kanban_m5.png) (made by `docs/kanban.py`).
+Team: **Sema** (code), **Alessandro** (report), **Achraf** (presentation). Start with `git pull`.
 
 ### Who edits which file
 
@@ -86,8 +91,8 @@ it yourself: this way nobody overwrites another person's work and we get no merg
 
 | Owner | Files and pages they change | Everyone else |
 |---|---|---|
-| **Sema** | `src/`, `notebooks/`, `results/`, `docs/figures/` (made by the notebooks), `README.md`, `plan.md`, `docs/kanban.py`, `docs/kanban_m5.png`, `docs/eda_report.pdf` | read only |
-| **Alessandro** | `docs/report/report.tex`, `docs/report/refs.bib`, `docs/report/pipeline.tex`, `docs/report_draft.pdf`; course document: **Milestone 3** fields | read only |
+| **Sema** | `src/`, `notebooks/`, `results/`, `docs/figures/` (made by the notebooks), `benchmark_v2/`, `README.md`, `plan.md`, `docs/kanban.py`, `docs/kanban_m5.png`, `docs/eda_report.pdf` | read only |
+| **Alessandro** | `docs/report/report.tex`, `docs/report/refs.bib`, `docs/report/pipeline.tex`, `docs/report_draft.pdf`; course document: **Milestone 2 and 3** fields | read only |
 | **Achraf** | the Milestone 5 slides (Google Slides, not in the repo); course document: **Milestone 5** fields | read only |
 
 Commit only your own files (`git add <your files>`, never `git add -A`), and run `git pull` before you start and
@@ -95,60 +100,58 @@ before you push.
 
 ### Do the report and the presentation have to wait for the code?
 
-**No, start today.** The code work that changes numbers is finished: every number and figure in `results/` and
-`docs/figures/` is already the new, final one. Sema's tasks S1, S2 and S4 only fix *text* (notebook comments,
-README), they do not change any result. The only new number still coming is **S3** (held-out result without the
-train overlap) on **09.12**: until then leave a placeholder ("XX") in the report and on the slide. If Sema finds a
-bug that changes a number, she writes it in the group chat at once.
+**No, start today.** All results on benchmark v2 are final and in the repo: `results/*.csv`, the figures
+`docs/figures/pre_*`, `exp_*`, `it2_*`, the outputs of notebooks 03-05, the tables above and
+`benchmark_v2/README.md`. The EDA figures of v2 (`docs/figures/eda_*`) are in the repo too (05.12). Sema's
+remaining tasks check the text and the reproducibility; they only change a number if they find a bug, and then she
+writes it in the group chat at once.
 
 ### The story the report and the slides tell
 
 The report and the slides follow the same order, so the teacher sees the whole project, including what went wrong:
-(1) problem and data; (2) what we did first (EDA, pre-processing, first iteration); (3) **what was wrong in our
-data and how we fixed it** (the five problems above, before/after); (4) second iteration with the fixed data;
-(5) comparison with the paper; (6) mistakes, lessons and limitations. The report draft already has this structure:
-new Section 3.1 "Data quality: problems we found and fixed" and Section 7.1 "How the project developed: mistakes and
-lessons" are written as first drafts; every place that still needs work is an **orange TODO box** in the PDF that
-says what to change and where the number comes from.
+(1) problem and reference paper; (2) first data (the paper's CSV exports) and what we did with it (EDA,
+pre-processing, first iteration); (3) **what was wrong with that data and why we replaced it** (table above);
+(4) benchmark v2: how it is built and checked; (5) first and second iteration on v2; (6) comparison with the paper;
+(7) mistakes, lessons and limitations. The report draft has this structure: Section 3.1 and Section 7.1 are first
+drafts, and every place that still needs work is an **orange TODO box** that says what to change and where the
+number comes from.
 
 ### Sema: code and notebooks
 
 | # | Task | Details | Due |
 |---|---|---|---|
-| S1 | Re-run `01_eda.ipynb` | The EDA loads the data through `lineage_data.py`, so its counts change (33 links, no `unlogged` pairs). Re-run it, then fix numbers in its markdown and in `docs/eda_report.pdf` only if they are wrong now. | 08.12 |
-| S2 | Update numbers in the notebook texts | `04_experiments.ipynb` and `05_second_iteration.ipynb` were re-run, but their markdown still says e.g. "30 links", "0.36", "29/30 directions". Read each output and fix the text next to it; also the hard-coded first line of the outcomes table in 05. | 08.12 |
-| S3 | Held-out result without the overlap | In `05_second_iteration.ipynb` add one table: final system on test + multi **without** the pairs where `pairs.seen_in_train` is true. Send the numbers to Alessandro and Achraf. | 09.12 |
-| S4 | README and this plan | Update the result tables of `README.md` (sections "Experiments" and "Second iteration") and "Milestone 5: what is done" above from `results/*.csv`; add one line about the data fix to the README pre-processing section. | 09.12 |
+| S1 | EDA of benchmark v2 | `01_eda.ipynb` was re-run on v2 on 05.12 (new `eda_*` figures). Rewrite its markdown text for v2 (it still describes the old 3 splits) and send the main outcomes to Alessandro. | 08.12 |
+| S2 | Reproducibility | From the repo only: delete `data/processed/` and `results/column_scores_*`, run 03 → 04 → 05 (matching about 50 min per name variant, run it overnight) and compare with the committed `results/*.csv`. | 09.12 |
+| S3 | Leak and overlap check in 03 | Show `leak_check()` (0 leaks) and the train/held-out overlap (`mark_seen_in_train`) in `03_preprocessing.ipynb`, as a short section. | 09.12 |
+| S4 | README | Check that every number in `README.md` is the v2 one and add the "why we replaced the data" story in two sentences. | 09.12 |
 | S5 | Kanban | Move cards in `docs/kanban.py`, run `python docs/kanban.py`, commit `docs/kanban_m5.png`. | 13.12 |
 
 ### Alessandro: draft report (`docs/report/report.tex` → `docs/report_draft.pdf`)
 
-Work through the 14 orange `\todo{...}` boxes in `report.tex` (search for `\todo`); each one names its task (A1-A3)
-and the file or notebook section with the right number. Delete a box when it is done; the submitted PDF must have
-none.
+Work through the orange `\todo{...}` boxes in `report.tex` (search for `\todo`); each one names its task (A1-A4)
+and where the numbers come from. Delete a box when it is done; the submitted PDF must have none.
 
 | # | Task | Details | Due |
 |---|---|---|---|
-| A1 | Section 3 (Data): data quality | Check and finish the **draft Section 3.1** (five problems, before/after table) against `notebooks/03_preprocessing.ipynb`; update Table 1 and the pre-processing paragraph (TODO boxes give the new values: 33 links = 27 direct, 3 bridged, 3 recovered). Add the contribution bullet in the Introduction. | 10.12 |
-| A2 | Section 6 (Results): new numbers | Update Tables 3–5 from `results/metrics_baselines.csv`, `results/metrics_second_iteration.csv`, `results/metrics_ranking.csv`; the figures in `docs/figures/` are already new. Check every number in the text (search for 0.36, 0.93, 0.76, 30, 11 positives → 14). | 10.12 |
-| A3 | Section 7 (Limitations, lessons) | Add the three new limitations from the TODO box (train/multi overlap with S3's numbers, incomplete train/test log, recovered links). Check and finish the **draft Section 7.1** "mistakes and lessons" (project history step by step). | 11.12 |
-| A4 | Build the PDF | Overleaf or locally (see "Building the report" below), copy to `docs/report_draft.pdf`, commit. | 11.12 |
-| A5 | Course document, Milestone 3 | Fix the bullets: 12 → 15 non-data columns removed (8 → 11 lineage IDs), 30 → 33 evaluable links, add the mislabelled-column fix and the leak check. | 11.12 |
+| A1 | Section 3 (Data) | Rewrite for benchmark v2 from `benchmark_v2/README.md` (splits, tasks, how it is generated, validation against the originals). Check and finish the **draft Section 3.1** (why we replaced the data). | 10.12 |
+| A2 | Sections 5-6 (Setup, Results) | All numbers and tables from `results/*.csv` and the table "Milestone 5: what is done" above; the figures in `docs/figures/` are already v2. Add the results per task (selection / join / union) from notebook 05, section 5. | 10.12 |
+| A3 | Section 7 (Discussion) | New limitations (emulator instead of SQL Server, naming-convention direction); check and finish the **draft Section 7.1** (mistakes and lessons). Abstract, introduction and conclusions with the v2 numbers. | 11.12 |
+| A4 | PDF and course document | Build the PDF (Overleaf, see "Building the report"), copy to `docs/report_draft.pdf`. Course document: Milestone 2 "chosen datasets" (add benchmark v2), Milestone 3 pre-processing bullets (v2 numbers). | 11.12 |
 
 ### Achraf: Milestone 5 presentation
 
 | # | Task | Details | Due |
 |---|---|---|---|
-| P1 | Slides | Follow the slide list below. **New slide after the recap: "Data fixes after feedback"** with the before/after table of this section and the effect on the results. | 12.12 |
-| P2 | Figures and numbers | Use only the new `docs/figures/it2_*.png` and `exp_*.png` and the new numbers (table above; S3's result from 09.12). | 12.12 |
+| P1 | Slides | Follow the slide list below. **New slide after the recap: "Why we changed the dataset"** (table above) and one slide on benchmark v2 (how it is built and validated). | 12.12 |
+| P2 | Figures and numbers | Only the v2 figures in `docs/figures/` and the v2 numbers (table above, `results/*.csv`). | 12.12 |
 | P3 | Course document, Milestone 5 | Put the presentation link in the Milestone 5 field. | 13.12 |
 
-Suggested slides (same story as the report): (1) recap of the problem and of the first iteration; (2) **data
-fixes after feedback**: what was wrong, what we changed, before/after table (report Section 3.1, Table "Effect of
-the data fixes"); (3) the four questions of the second iteration; (4) table names on/off; (5) combining aggregations and matchers (stacking);
-(6) direction of a link (Table 4) and its caveat; (7) results by scenario type (Figure 3); (8) final numbers vs.
-the first iteration (`it2_02_progress.png`) and vs. the paper (Table 5); (9) mistakes, lessons and limitations
-(report Section 7.1); (10) next steps.
+Suggested slides (same story as the report): (1) recap of the problem and of the first iteration; (2) **why we
+changed the dataset** (problems of the original exports); (3) benchmark v2: 81 scenarios, 205 links, validated
+against the originals; (4) the four questions of the second iteration; (5) table names on/off; (6) combining
+aggregations and matchers (stacking); (7) direction of a link and its caveat; (8) results by scenario type
+(`it2_03_scenarios.png`); (9) final numbers vs. the first iteration (`it2_02_progress.png`) and vs. the paper;
+(10) mistakes, lessons and limitations (report Section 7.1); (11) next steps.
 
 ### Together
 
@@ -168,18 +171,18 @@ the first iteration (`it2_02_progress.png`) and vs. the paper (Table 5); (9) mis
 
 Open research points that could go into the final report: a direction signal that needs only catalog
 information (creation time), a cross-split check of the stacking weights (train on multi, test on train), and the
-bridged links over dropped temporary tables.
+join and union sources that give only one or two columns to a wide table.
 
 ## How to run
 
 ```
-# once: clone this repo, clone dudenzz/lineage inside it, create .venv, pip install -r requirements.txt (README)
+# once: clone this repo (benchmark_v2/ is included), create .venv, pip install -r requirements.txt (README)
 cd notebooks
 jupyter notebook          # run 03 -> 04 -> 05 in this order
 ```
 
 `05_second_iteration.ipynb` needs the cached column scores for three table-name variants. If
-`results/column_scores_*.csv.gz` are missing, run once (about 2 minutes each):
+`results/column_scores_*.csv.gz` are missing, run once (on benchmark v2 about 50 minutes each, Cupid is the slowest):
 
 ```
 cd src

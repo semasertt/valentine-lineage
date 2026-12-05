@@ -42,10 +42,7 @@ a rule for the direction of a link, which raises PR-AUC to 0.36 and MRR to 0.76.
 the GNN, but it needs no training, runs in a few minutes and shows which columns were matched.
 \end{abstract}
 
-\todo{Abstract (task A2): change ``0.36'' to 0.35 and ``0.76'' to 0.75 (final system, held-out, from
-\texttt{results/metrics\_second\_iteration.csv}). Add one sentence: after the Milestone~3 feedback we found and fixed
-data problems (a leaking ID column, 3 links missing from the log, a mislabelled column), and the results changed
-only a little.}
+\todo{Abstract (task A3): rewrite for benchmark v2: 81 scenarios, 205 links, 8\,594 pairs; first iteration PR-AUC 0.20 (random 0.03), final system PR-AUC 0.41 and MRR 0.87 (\texttt{plan.md}, table ``Milestone 5: what is done''). Add one sentence: we replaced the paper's CSV exports by a benchmark regenerated from its scenario scripts because the exports had errors (Section~\ref{sec:quality}).}
 
 % ---------------------------------------------------------------------------------
 \section{Introduction}
@@ -79,9 +76,7 @@ Our contributions are:
   \item a discussion of the pros and cons compared with the GNN of the paper (Section~\ref{sec:discussion}).
 \end{itemize}
 
-\todo{Introduction (task A1): add a contribution bullet: ``a check of the benchmark data that found and fixed a
-leaking ID column, three links missing from the exported log and a mislabelled column
-(Section~\ref{sec:quality})''.}
+\todo{Introduction (task A1): add a contribution bullet: ``benchmark v2, a complete and validated regeneration of the paper's benchmark from its scenario scripts, after we found errors in the original CSV exports (Section~\ref{sec:quality})''.}
 
 % ---------------------------------------------------------------------------------
 \section{Related work}
@@ -132,11 +127,7 @@ total & 60 & 33 & 30 (3 bridged) & 842 & 3.6\,\% \\
 \end{tabular}
 \end{table}
 
-\todo{Table~\ref{tab:data} (task A1): new values after the data fix. train: table links 13 $\rightarrow$ 16 (13
-logged + 3 recovered), evaluable 11 $\rightarrow$ 14 (2 bridged, 3 recovered), share 2.6\,\% $\rightarrow$
-3.3\,\%. test and multi: unchanged. total: table links 36, evaluable 33 (3 bridged, 3 recovered), share 3.9\,\%.
-Update the caption: ``Recovered links are missing from the exported log and taken from the scenario SQL.'' Source:
-\texttt{notebooks/03\_preprocessing.ipynb}, sections 4 and 8.}
+\todo{Section~\ref{sec:data} (task A1): this table and the text above describe the \emph{old} data. Replace them by benchmark v2: use the split table and the ``links per task'' table of \texttt{benchmark\_v2/README.md} (train / test / multi: 77 / 81 / 71 logged links, 68 / 73 / 64 evaluable, 24 bridged, 8\,594 pairs), say how it is generated (scenario scripts of the 9 tasks run on Northwind with a T-SQL emulator in Python + DuckDB) and how it was checked against the original exports. Keep one sentence on the old data.}
 
 \paragraph{What the data looks like.} In our exploratory analysis we found that 39\,\% of the columns of derived
 tables keep both their name and their values, 20\,\% are renamed but keep their values, and 41\,\% are computed
@@ -151,66 +142,53 @@ away the answer, and normalised 31\,608 values (for example \texttt{32,38} and \
 \emph{lineage}, \emph{reverse}, \emph{indirect} (an older ancestor), \emph{sibling}, \emph{unlogged} or
 \emph{unrelated}.
 
-\todo{Pre-processing paragraph (task A1): 8 ID columns $\rightarrow$ 11 (\texttt{GlobalID}, \texttt{ParentGID},
-\texttt{LineageID}, \texttt{ParentLineageID}); add ``we renamed one mislabelled column''; remove the label
-\emph{unlogged} (no pair has it any more). Keep this paragraph short: the details go to
-Section~\ref{sec:quality}.}
+\todo{Data analysis and pre-processing (task A1): update with the v2 numbers. EDA (\texttt{notebooks/01\_eda.ipynb}, section 3): 24\,\% of derived columns keep name and values, 14\,\% are renamed, 62\,\% are computed; median value score 0.43 for links vs.\ 0.02 for unrelated pairs. Pre-processing on v2 (\texttt{notebooks/03\_preprocessing.ipynb}): only the image columns are removed, \texttt{leak\_check} finds no leaking ID column, no pair is \emph{unlogged}. Ask Sema for numbers that are not in the notebooks.}
 
 \subsection{Data quality: problems we found and fixed}\label{sec:quality}
 
-\todo{Task A1. The text and Table~\ref{tab:quality} below are a first draft written from \texttt{plan.md} (section
-``Data fix after the Milestone 3 feedback'') and \texttt{notebooks/03\_preprocessing.ipynb}. Check every number
-against the notebook, shorten if needed, and keep the order: what we did first $\rightarrow$ what was wrong
-$\rightarrow$ how we fixed it $\rightarrow$ what changed.}
+\todo{Task A1. First draft, written from \texttt{plan.md} (section ``Why we replaced the original data'') and \texttt{benchmark\_v2/README.md}. Check it, shorten it if needed and keep the order: what we used first $\rightarrow$ what was wrong $\rightarrow$ what we did.}
 
-After the first version of our pre-processing (Milestone~3), we checked the benchmark again, table by table and
-against the SQL scripts that created it. We found five problems. Two of them had a direct effect on the evaluation:
-our first pre-processing did not handle them, or handled them only in part.
+Our first experiments (Milestones 3 and 4) used the three CSV exports of the paper's repository. After the
+feedback on Milestone~3 we checked them again, table by table and against the SQL scripts that created them, and
+found that they are not a reliable ground truth:
 
 \begin{enumerate}
-  \item \textbf{Leaking ID columns.} The lineage tracking of the benchmark writes ID columns into the derived tables.
-        In the first version we removed \texttt{GlobalID} and \texttt{ParentGID}, but in \texttt{multi} the same
-        information also appears under other names: all 419 values of \texttt{tempHighValue.LineageID} are copied
-        into \texttt{FinalHighValueReport.ParentLineageID}. A value matcher can find this link through the IDs, which
-        a real database without lineage tracking does not have. We now remove all four names and added an automatic
-        check (\texttt{leak\_check}) that searches every split for ID columns of derived tables that reappear in
-        another table: it finds 6 leaks in the raw data and none after pre-processing.
-  \item \textbf{Links missing from the log.} In \texttt{train}, \texttt{vwProductSupplierMatch} and
-        \texttt{Table\_SupplyChainStaging} contain data but never appear in the exported lineage log. In the first
-        version we labelled all their pairs as \emph{unlogged} and counted them as negatives, so a matcher that found
-        the true link \texttt{Products} $\rightarrow$ \texttt{vwProductSupplierMatch} was punished. The scenario
-        script (\texttt{join/scenario4.sql}) shows that these links are written to the log, so the rows are only
-        missing from the export. We added the three links from the script and mark them as \emph{recovered}.
-  \item \textbf{Mislabelled column.} In \texttt{multi}, \texttt{TableFulfillmentLeads.CustomerID} contains order
-        IDs; in \texttt{train} the same table calls this column \texttt{OrderID}. In Milestone~3 we kept it as a
-        ``real'' data problem, but it is an export error, and it leads the name-based matchers to
-        \texttt{Customers.CustomerID}. We rename it, after checking that at least 95\,\% of its values are order IDs.
-  \item \textbf{Empty values in the log.} 829 of the 830 log rows of \texttt{OrderDetailsDummy} $\rightarrow$
-        \texttt{OrderSummary} have no target ID. We fill them from the source table. This does not change table-level
-        links, but the log is now complete.
-  \item \textbf{Overlap between train and held-out data.} The chain \texttt{Customers}, \texttt{Orders},
-        \texttt{Shippers} $\rightarrow$ \texttt{vwOrderFulfillment} $\rightarrow$ \texttt{TableFulfillmentLeads}
-        exists in \texttt{train} and in \texttt{multi}. We mark the 4 held-out links that also occur in train and
-        report results without them (Section~\ref{sec:discussion}).
+  \item \textbf{Incomplete runs.} Some scenario cursors stopped after 63 rows (e.g.\ \texttt{TableFulfillmentLeads}
+        has 63 of 830 rows), so the row-level log of train and test covers only part of the data.
+  \item \textbf{Links missing from the log.} The script \texttt{join/scenario4.sql} writes the lineage of
+        \texttt{vwProductSupplierMatch} and \texttt{Table\_SupplyChainStaging}, but the exported log does not contain
+        it. We had labelled these tables \emph{unlogged}, so true links were counted as negatives.
+  \item \textbf{Leaking IDs.} The lineage tracking writes ID columns into the tables. We removed \texttt{GlobalID} and
+        \texttt{ParentGID}, but the same IDs also appear as \texttt{LineageID} and \texttt{ParentLineageID}; all 419
+        values of \texttt{tempHighValue.LineageID} reappear in \texttt{FinalHighValueReport.ParentLineageID}.
+  \item \textbf{Errors in the files.} A column \texttt{CustomerID} that holds order IDs, 829 empty target IDs in the
+        log of \texttt{multi}, text written as byte literals, and rows split at line breaks.
+  \item \textbf{Small and one-sided.} Only join scenarios, 30 evaluable links and no union, so single links had a
+        large effect on the metrics.
 \end{enumerate}
+
+We therefore built \emph{benchmark v2} (Section~\ref{sec:data}): the scenario scripts of all nine tasks are run on a
+fresh Northwind database, and all tables and the complete log are exported. To check it, the same generator
+re-creates the paper's own exports: all original rows and links are reproduced, and it also produces the three links
+that are missing from the original log. On v2, our automatic leak check (\texttt{leak\_check}) finds no ID column
+that links two tables, no pair has to be labelled \emph{unlogged}, and no held-out lineage chain also occurs in
+train (in the old data, one chain was in both).
 
 \begin{table}[htbp]
 \centering\small
-\caption{Effect of the data fixes on the final system (held-out).}
+\caption{Original exports and benchmark v2.}
 \label{tab:quality}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrr}
 \toprule
-data & PR-AUC & AUROC & Hits@1 & Hits@3 & MRR \\
+ & original exports & benchmark v2 \\
 \midrule
-before the fixes (Milestone 5 draft) & 0.36 & 0.92 & 0.60 & 0.93 & 0.76 \\
-after the fixes & 0.35 & 0.92 & 0.60 & 0.87 & 0.75 \\
+tasks (selection / join / union) & join only & all 9 \\
+evaluable links & 30 & 205 \\
+candidate pairs & 842 & 8\,594 \\
+links missing from the log & 3 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-Table~\ref{tab:quality} shows that the results hardly change: the leak did not inflate our earlier numbers, and
-the conclusions stay the same. Hits@3 drops because one of the 15 held-out target tables loses its true source from
-the top three.
 
 % ---------------------------------------------------------------------------------
 \section{Method}\label{sec:method}
@@ -257,9 +235,7 @@ ranking and use PR-AUC and AUROC over all pairs. For every derived table we also
 report Hits@1, Hits@3 and the mean reciprocal rank (MRR). In addition we report precision and recall at the best
 threshold of the train split.
 
-\todo{Section~\ref{sec:setup} (task A2): ``19 of the 30 links'' $\rightarrow$ ``19 of the 33 links''; ``3.6\,\%''
-$\rightarrow$ ``3.9\,\%''. Add one sentence: held-out results are also reported without the 4 held-out links that
-occur in train (Sema's task S3, numbers on 09.12).}
+\todo{Section~\ref{sec:setup} (task A2): held-out = test + multi, 137 of the 205 links; share of links 2.4\,\% (not 3.6\,\%); matching all pairs takes about 50 minutes for all six matchers (not four). The train split has 68 positive pairs.}
 
 \paragraph{Baselines.} (1) Random scores, (2) the similarity of the table names, and (3) \emph{value containment}:
 the share of each target column's values that we find in one source column, averaged over the target columns. This
@@ -300,12 +276,7 @@ Jaccard + mean (chosen on train) & values & 0.21 & 0.86 & 0.40 & 0.73 & 0.59 \\
 \end{tabular}
 \end{table}
 
-\todo{Table~\ref{tab:first} (task A2): copy every row again from \texttt{results/metrics\_baselines.csv} (round to 2
-decimals). Changed: value containment (Hits@1 0.27, MRR 0.51), COMA names + values (Hits@1 0.47, MRR 0.61),
-distribution-based, COMA names, Cupid; Similarity Flooding's best aggregation is now \texttt{mean}, not
-\texttt{top3}. Then check the text below (``0.18'', ``3.5 times'', ``0.22 vs.\ 0.21'') and the error paragraph
-(precision/recall at the threshold: \texttt{results/metrics\_threshold.csv}; directions ``18 of 30'': notebook 04,
-section 6.2).}
+\todo{Table~\ref{tab:first} (task A2): copy every row again from \texttt{results/metrics\_baselines.csv} (benchmark v2, round to 2 decimals). Important change: the value-containment baseline (PR-AUC 0.32) now beats every single Valentine matcher (at most 0.20); rewrite the text below accordingly. Error paragraph: precision / recall from \texttt{results/metrics\_threshold.csv} and notebook 04, section 6.}
 
 \begin{figure}[htbp]
 \centering
@@ -352,11 +323,7 @@ stacking + original tables first & 0.26 & 0.87 & 0.40 & 0.93 & 0.65 \\
 \end{tabular}
 \end{table}
 
-\todo{Table~\ref{tab:second} (task A2): copy again from \texttt{results/metrics\_second\_iteration.csv}. New:
-average of 6 matchers 0.22 / 0.84 / 0.33 / 0.87 / 0.61; stacking 0.24 / 0.85 / 0.40 / 0.87 / 0.63; original tables
-first 0.25 / 0.86 / 0.40 / 0.87 / 0.63; final 0.35 / 0.92 / 0.60 / 0.87 / 0.75. In the text below: ``0.25'',
-``0.93'', ``0.65'' and ``only 11 positive pairs'' $\rightarrow$ 14. Read the stacking weights again in notebook 05,
-section 3, before keeping the sentence about which matchers get high weights.}
+\todo{Table~\ref{tab:second} (task A2): copy from \texttt{results/metrics\_second\_iteration.csv}: first iteration 0.20 / 0.85 / 0.54 / 0.85 / 0.70, stacking 0.24 / 0.88 / 0.64 / 0.93 / 0.79, catalog direction 0.30, final 0.41 / 0.94 / 0.77 / 0.96 / 0.87. In the text: 68 training positives (not 11); read the stacking weights again in notebook 05, section 3.}
 
 \paragraph{Table names.} We ran all matchers again with table names without prefix and with meaningless names
 (\texttt{aaa}, \texttt{bbb}). COMA, Cupid and Jaccard give exactly the same scores, and Similarity Flooding and the
@@ -390,9 +357,7 @@ object type order & 29 & 1 & 0 \\
 \end{tabular}
 \end{table}
 
-\todo{Table~\ref{tab:direction} and the direction paragraph (task A2): there are now 33 true links, not 30. Take the
-new counts from notebook 05, section 4, and update ``29 of the 30'', ``18'', ``9'', ``14 links'' and the PR-AUC /
-AUROC / MRR values in the text.}
+\todo{Table~\ref{tab:direction} and the direction paragraph (task A2): 205 links; the score is right for 129, the object type order for all 205. Other rows: notebook 05, section 4.}
 
 \paragraph{Direction.} Table~\ref{tab:direction} shows that the object type order finds the right direction for
 29 of the 30 links, while the score alone finds 18 and the number of rows only 9 (join views have more rows than
@@ -415,17 +380,14 @@ column to the view. With the final system, the true source is in the top 3 for 1
 where the target has fewer or the same rows as the source reach Hits@3 = 1.0. Bridged links are still hard; one of
 them even drops from rank 1 to rank 10 with stacking.
 
-\todo{Figure~\ref{fig:scenarios} and ``Types of lineage'' (task A2): the figure file is already new. Update the counts
-in the caption (11 join, 6 fewer rows, 10 same rows, 3 bridged) and the numbers in the text from notebook 05,
-section 5; the 3 recovered links are new join / same-rows links.}
+\todo{Figure~\ref{fig:scenarios} and ``Types of lineage'' (task A2): the figure is already v2. Benchmark v2 has the real task labels (selection, join, union, \texttt{benchmark\_v2/scenarios.csv}); report per task like the paper: notebook 05, section 5. Hardest: joins and unions where a source gives one or two columns (Hits@3 0.52); selections Hits@3 1.0; bridged links Hits@1 0.96.}
 
 \paragraph{Threshold.} With the best train threshold, the final system finds about half of the held-out links
 (recall 0.53, before 0.32) with a slightly higher precision (0.34, before 0.27). But now only about two thirds of the
 predicted pairs are in a true lineage chain, while in the first iteration all of them were. So the final system is
 clearly better as a ranking, but the threshold still needs work.
 
-\todo{Threshold paragraph (task A2): update recall, precision and the share of predicted pairs in a true chain from
-notebook 05 (threshold results) and \texttt{results/metrics\_threshold.csv}.}
+\todo{Threshold paragraph (task A2): update recall, precision and the share of predicted pairs in a true chain from notebook 05 (threshold section) and \texttt{results/metrics\_threshold.csv}.}
 
 \subsection{Comparison with the paper}
 
@@ -447,9 +409,7 @@ Valentine, final system & 0.34 & 0.53 & 0.36 & 0.88 / 0.75 \\
 \end{tabular}
 \end{table}
 
-\todo{Table~\ref{tab:paper} (task A2): update the two Valentine rows (precision, recall, AUC, Hits@10 against 50 / 100
-negatives) from notebook 04, section 7 and notebook 05, section 6; the GNN rows stay. Then update ``0.88'' in the
-text below.}
+\todo{Table~\ref{tab:paper} (task A2): Valentine rows from notebook 04, section 7 and notebook 05, section 6; Hits@10 against 50 / 100 negatives: first iteration 0.70 / 0.53, final 0.93 / 0.79. The GNN rows stay. Note that v2 now covers all 9 tasks of the paper, so the comparison is closer than before.}
 
 The two evaluations are different in several ways: row-level vs.\ table-level links, 4\,000 negatives vs.\ all
 tables of a split, the full benchmark vs.\ three CSV exports, and a trained vs.\ an untrained model. So
@@ -483,17 +443,11 @@ The main limitations of our work are:
   \item \textbf{Level.} We predict links between tables, not between rows like the GNN.
 \end{itemize}
 
-\todo{Limitations (task A3): change ``11 positive pairs'' $\rightarrow$ 14 and ``With 30 links'' $\rightarrow$ 33.
-Add three items: (1) \textbf{Overlap.} train and multi share one lineage chain; give the held-out result without
-the 4 shared links (Sema's task S3, 09.12). (2) \textbf{Incomplete log.} In train and test the log records only about
-64 rows per link (multi: all rows), so we only use table-level lineage. (3) \textbf{Recovered links.} 3 links come
-from the scenario SQL, not from the log.}
+\todo{Limitations (task A3): ``11 positive pairs'' $\rightarrow$ 68, ``30 links'' $\rightarrow$ 205, ``no union scenarios'' is no longer true. Add: (1) \textbf{Emulator.} Benchmark v2 is generated without SQL Server; \texttt{CHECKSUM} and \texttt{NEWID} differ (\texttt{benchmark\_v2/README.md}), which changes some computed values but not the links. (2) The direction rule still uses the naming convention.}
 
 \subsection{How the project developed: mistakes and lessons}\label{sec:lessons}
 
-\todo{Task A3. First draft of the project history, from the course document (milestone feedback), \texttt{plan.md}
-and the git history. Keep it factual and short (about half a page); it shows the teacher what we changed after each
-feedback. Ask Sema if a step is unclear.}
+\todo{Task A3. First draft of the project history, from the course document, \texttt{plan.md} and the git history. Keep it factual and short (about half a page); it shows the teacher what we changed after each feedback. Ask Sema or Yi\u{g}it if a step is unclear.}
 
 We worked in five steps, and each step changed how we saw the problem.
 
@@ -511,14 +465,14 @@ We worked in five steps, and each step changed how we saw the problem.
         give only one column.
   \item \textbf{Second iteration (Milestone 5).} Stacking and the object type order improved the ranking. The
         direction rule depends on the benchmark's names, which we report as a limitation.
-  \item \textbf{Data check after the feedback.} We checked the data again against the SQL scripts of the benchmark
-        and searched for leaks by content instead of by name (Section~\ref{sec:quality}). We fixed five problems,
-        re-ran all experiments and found that the results change only a little.
+  \item \textbf{New data after the feedback.} We checked the exports against the SQL scripts of the benchmark,
+        found the problems of Section~\ref{sec:quality}, regenerated the benchmark from the scripts (benchmark v2,
+        205 links instead of 30) and re-ran all experiments on it.
 \end{enumerate}
 
 \noindent The main lessons: check the ground truth against its source (here, the SQL scripts) and not only the
-exported files; search for leakage by looking at the values, not only the column names; and keep train and test
-data apart at the level of lineage chains, not only splits.
+exported files; search for leakage by looking at the values, not only the column names; and use a dataset that is
+large enough and covers all task types before drawing conclusions.
 
 % ---------------------------------------------------------------------------------
 \section{Conclusions}\label{sec:conclusions}
@@ -531,8 +485,7 @@ precision of the GNN, but it is fast, simple to use and easy to explain. The tab
 The main problems are the direction of a link, join sources that give only one column, and links through deleted
 temporary tables.
 
-\todo{Conclusions (task A2): ``0.36'' $\rightarrow$ 0.35, ``0.76'' $\rightarrow$ 0.75; add one sentence that the
-data fixes did not change the conclusions.}
+\todo{Conclusions (task A3): use the v2 numbers (PR-AUC 0.20 vs.\ random, final 0.41, MRR 0.87); mention benchmark v2 as a contribution and that a simple value baseline beats single matchers.}
 
 In future work we would like to find the direction from information that a real database has (for example creation
 time), test on the full benchmark, try language-model matchers such as Magneto~\cite{liu2025magneto}, and write the

@@ -78,17 +78,24 @@ Dutkiewicz, Misiorek and Wrembel (Poznan University of Technology) model a relat
 
 ## 🗄️ Data
 
-All data comes from the authors' repository **[dudenzz/lineage](https://github.com/dudenzz/lineage)**. It contains Northwind tables, objects created by lineage scenarios, and a `DataLineage` log that serves as the ground truth.
+Since Milestone 5 the project uses **benchmark v2** ([`benchmark_v2/`](benchmark_v2/README.md)), which we generated
+ourselves from the scenario scripts of the authors' repository **[dudenzz/lineage](https://github.com/dudenzz/lineage)**:
+Microsoft's Northwind database plus 81 scenarios of the paper's nine tasks (selection, join and union, each with no,
+linear or non-linear transformations), with a `DataLineage` log as ground truth.
 
-| Dataset | Folder in `lineage/` | Content |
+| Dataset | Folder | Content |
 |---|---|---|
-| train | `csv/train` | Northwind + several scenario objects + lineage log |
-| test | `csv/test` | Northwind + one scenario chain + lineage log |
-| multi | `results_csv/multi_scenario` | Several chains incl. temporary tables + lineage log |
+| train | `benchmark_v2/train` | Northwind + scenarios 1-3 of every task (68 evaluable links) |
+| test | `benchmark_v2/test` | Northwind + scenarios 18-20 of every task (73 links) |
+| multi | `benchmark_v2/multi` | Northwind + scenarios 4-6 of every task (64 links) |
 
-> The full benchmark of the paper (9 tasks × 20 scenarios) is only available as T-SQL scripts that need Microsoft SQL Server. We start with the ready-made CSV exports above.
+How the data was generated without SQL Server, how it was checked against the original exports and how to
+regenerate it is described in [`benchmark_v2/README.md`](benchmark_v2/README.md).
 
-The data repository is **not** copied into this repo. Every team member clones it locally (see below).
+> Milestones 2-4 used the three ready-made CSV exports of the authors' repository (`csv/train`, `csv/test`,
+> `results_csv/multi_scenario`; 30 evaluable links). The versions presented then are tagged `milestone-3` and
+> `milestone-4`. To go back to the old data, point `LINEAGE_DIR` and `SPLITS` in `src/lineage_data.py` to the
+> `lineage/` clone again.
 
 ## 🧰 Requirements
 
@@ -120,19 +127,16 @@ git clone https://github.com/semasertt/valentine-lineage.git
 cd valentine-lineage
 ```
 
-### 2. Clone the data repository *inside* it
+### 2. (Optional) Clone the data repository *inside* it
+
+The notebooks read `benchmark_v2/`, which is part of this repository. The authors' repository is only needed to
+regenerate benchmark v2 or to compare with the original exports:
 
 ```cmd
 git clone https://github.com/dudenzz/lineage.git
 ```
 
-This creates a `lineage\` folder (ignored by git). Check it:
-
-```cmd
-dir lineage\csv\train
-```
-
-You should see `Customers.csv`, `DataLineage.csv`, `vwOrderFulfillment.csv`, …
+This creates a `lineage\` folder (ignored by git).
 
 ### 3. Create and activate a virtual environment
 
@@ -193,7 +197,7 @@ Country <-> Region 0.5
 
 ## 📊 Exploratory analysis
 
-The exploratory analysis (Milestone 2) is in [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb). It is committed with its outputs, so you can read it on GitHub without running anything.
+The exploratory analysis (Milestone 2) is in [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb). It is committed with its outputs, so you can read it on GitHub without running anything. It describes the original CSV exports used until Milestone 4; benchmark v2 is described in [`benchmark_v2/README.md`](benchmark_v2/README.md).
 
 To run it yourself (virtual environment active, `lineage/` cloned):
 
@@ -231,20 +235,20 @@ Two notebooks belong to this milestone:
 | Notebook | What it does |
 |---|---|
 | [`notebooks/02_tools_intro.ipynb`](notebooks/02_tools_intro.ipynb) | basic use of Valentine (matching two tables, one-to-one matches, the five matchers on a renamed column, column scores → table score), NetworkX (lineage graph, bridging) and scikit-learn (evaluating a ranking, Hits@k, MRR) |
-| [`notebooks/03_preprocessing.ipynb`](notebooks/03_preprocessing.ipynb) | the pre-processing: repairs broken rows, removes images and lineage bookkeeping IDs (`GlobalID`, which leaks the links), normalises values, builds the 30 evaluable links and the 842 labelled candidate table pairs, prepares the table-name variants |
+| [`notebooks/03_preprocessing.ipynb`](notebooks/03_preprocessing.ipynb) | the pre-processing: repairs broken rows, removes images and lineage bookkeeping IDs (`GlobalID`, which leaks the links), normalises values, builds the 205 evaluable links and the 8,594 labelled candidate table pairs, prepares the table-name variants |
 
 The pre-processing code is in [`src/preprocessing.py`](src/preprocessing.py). Running `03_preprocessing.ipynb` (about 45 seconds) writes the cleaned tables and `pairs.csv` to `data/processed/` (git-ignored); later notebooks read them with `preprocessing.load_processed()`.
 
 ## 🔬 Experiments and first results
 
-Milestone 4. [`notebooks/04_experiments.ipynb`](notebooks/04_experiments.ipynb) runs Valentine on all 842 candidate pairs and evaluates the result. It needs the output of `03_preprocessing.ipynb`.
+Milestone 4. [`notebooks/04_experiments.ipynb`](notebooks/04_experiments.ipynb) runs Valentine on all 8,594 candidate pairs and evaluates the result. It needs the output of `03_preprocessing.ipynb`.
 
 ```cmd
 cd notebooks
 jupyter notebook 04_experiments.ipynb
 ```
 
-The first run matches all pairs with all matchers (**about 4 minutes**, cached in `results/column_scores_raw.csv.gz`); later runs take about 50 seconds. The matching step can also be run from the command line:
+The first run matches all pairs with all matchers (**about 15 minutes** on a laptop, cached in `results/column_scores_raw.csv.gz`); later runs take a few minutes. The matching step can also be run from the command line:
 
 ```cmd
 cd src
@@ -254,28 +258,37 @@ python matching.py --names neutral # table names on/off experiment (Milestone 5)
 
 | Step | Code |
 |---|---|
-| 6 Valentine configurations (COMA schema / schema + instances, Cupid, Similarity Flooding, Jaccard, Distribution-based) × 842 ordered pairs | [`src/matching.py`](src/matching.py) |
+| 6 Valentine configurations (COMA schema / schema + instances, Cupid, Similarity Flooding, Jaccard, Distribution-based) × 8,594 ordered pairs | [`src/matching.py`](src/matching.py) |
 | column scores → table-pair score (`max`, `top3`, `mean`, `coverage` of the best score per target column) | [`src/evaluation.py`](src/evaluation.py) |
 | PR-AUC, AUROC, Hits@k, MRR; precision / recall at a threshold chosen on `train`; baselines; error analysis | [`src/evaluation.py`](src/evaluation.py) |
 
-**Protocol.** Valentine is not trained. The configuration and the threshold are chosen on `train`; `test` + `multi` (19 of the 30 links) are reported as held-out.
+**Protocol.** Valentine is not trained. The configuration and the threshold are chosen on `train`; `test` + `multi` (137 of the 205 links) are reported as held-out.
 
-**First results (held-out splits)**
+**First results on benchmark v2 (held-out splits: 137 links, 5,514 pairs)**
 
 | Method | PR-AUC | AUROC | Hits@1 | Hits@3 | MRR |
 |---|---|---|---|---|---|
-| random ranking | 0.06 | 0.50 | 0.09 | 0.26 | 0.26 |
-| table-name similarity (no Valentine) | 0.12 | 0.64 | 0.40 | 0.53 | 0.52 |
-| value containment (no Valentine) | 0.22 | 0.86 | 0.33 | 0.73 | 0.54 |
-| Valentine COMA (schema) + mean | 0.18 | 0.78 | 0.20 | 0.47 | 0.45 |
-| Valentine COMA (schema + instances) + mean | 0.20 | 0.85 | 0.33 | 0.60 | 0.55 |
-| **Valentine Jaccard distance + mean** (chosen on train) | **0.21** | **0.86** | **0.40** | **0.73** | **0.59** |
+| random ranking | 0.03 | 0.50 | 0.03 | 0.09 | 0.12 |
+| table-name similarity (no Valentine) | 0.06 | 0.55 | 0.14 | 0.27 | 0.25 |
+| value containment (no Valentine) | **0.32** | **0.89** | 0.58 | **0.92** | 0.75 |
+| Valentine COMA (schema) + mean | 0.14 | 0.69 | 0.29 | 0.57 | 0.46 |
+| Valentine Distribution-based + mean | 0.18 | 0.82 | **0.69** | 0.89 | **0.79** |
+| Valentine COMA (schema + instances) + mean | 0.20 | 0.79 | 0.60 | 0.79 | 0.72 |
+| Valentine Jaccard distance + mean | 0.20 | 0.85 | 0.54 | 0.85 | 0.70 |
+| Valentine COMA (schema + instances) + top3 (chosen on train) | 0.19 | 0.84 | 0.55 | 0.81 | 0.70 |
 
-- **Values beat names**, as the EDA predicted; `mean` is the best aggregation for every matcher.
-- At the train threshold: precision 0.27, recall 0.32 for the exact link, but **every** false positive is a `reverse` or `indirect` pair, so all predicted pairs lie in a true lineage chain (same-chain precision 1.0). No unrelated pair or small-integer key match is predicted.
-- The direction is right for only 18 of 30 links; the missed links are bridged links, single-column join sources and transformed columns.
-- A hand-written value-overlap baseline is as good as Valentine's best matcher: Valentine's benefit here is an off-the-shelf, training-free, explainable signal, not a stronger one.
-- The GNN of the reference paper is evaluated at row level on a knowledge graph, so the numbers are not directly comparable; section 7 of the notebook gives the closest comparison (Hits@10 against 50 sampled negatives: 0.74).
+- **Values beat names**, as the EDA predicted; `mean` and `top3` are the best aggregations, `max` the worst.
+- The configuration chosen on train (COMA with instances + `top3`) is within 0.02 PR-AUC of the best held-out
+  configuration (Jaccard + `mean`).
+- The hand-written value-containment baseline is **clearly better than every single Valentine matcher** (PR-AUC 0.32
+  vs 0.20). Combining Valentine's matchers and adding a direction signal goes beyond it (second iteration: 0.41).
+- At the train threshold: precision 0.24, recall 0.41 for the exact link. About half of the predicted pairs lie in a
+  true lineage chain; the other errors are mostly *sibling* pairs (tables built from the same source) and pairs that
+  share a small-integer key.
+- The score hardly gives the direction (chosen configuration: 6 of 205 right, 177 ties). The lowest-scored links are
+  sources that give one or two columns to a wide join or union table.
+- The GNN of the reference paper is evaluated at row level on a knowledge graph, so the numbers are not directly
+  comparable; section 7 of the notebook gives the closest comparison (Hits@10 against 50 sampled negatives: 0.73).
 
 Figures: [`docs/figures/exp_*.png`](docs/figures/). Metric tables: `results/metrics_*.csv`.
 
@@ -292,17 +305,17 @@ python matching.py --names base
 
 | Question | Code | Answer (held-out) |
 |---|---|---|
-| Do table names make the task easier? | [`src/matching.py`](src/matching.py) | **no**: COMA, Cupid, Jaccard give identical scores with raw, base and neutral names |
-| Does mixing `mean` and `max` help join sources? | [`src/combination.py`](src/combination.py) | **no** gain |
-| Does combining matchers help? | [`src/combination.py`](src/combination.py) | stacking (logistic regression on all 24 scores, fitted on train): PR-AUC 0.21 → 0.25, Hits@3 0.73 → 0.93 |
-| Can a second signal give the direction? | [`src/combination.py`](src/combination.py) | object type order: 29/30 directions right (score alone 18/30); PR-AUC → **0.36**, MRR → **0.76**; relies on the benchmark's naming |
-| Which kinds of lineage are hard? | [`src/scenarios.py`](src/scenarios.py) | joins with single-column sources and bridged links |
+| Do table names make the task easier? | [`src/matching.py`](src/matching.py) | **no**: COMA and Jaccard give identical scores with raw, base and neutral names; Cupid differs in 16 of 8,594 pairs |
+| Does mixing `mean` and `max` help join sources? | [`src/combination.py`](src/combination.py) | **no** consistent gain |
+| Does combining matchers help? | [`src/combination.py`](src/combination.py) | stacking (logistic regression on all 24 scores, fitted on train): PR-AUC 0.20 → 0.24, Hits@3 0.85 → 0.93 |
+| Can a second signal give the direction? | [`src/combination.py`](src/combination.py) | object type order: 205/205 directions right (score alone 129/205); PR-AUC → **0.41**, MRR → **0.87**; relies on the benchmark's naming (catalog-only prior: PR-AUC 0.30) |
+| Which kinds of lineage are hard? | [`src/scenarios.py`](src/scenarios.py) | joins and unions where a source gives one or two columns to a wide table |
 
 | System | PR-AUC | AUROC | Hits@1 | Hits@3 | MRR |
 |---|---|---|---|---|---|
-| first iteration (Jaccard distance + mean) | 0.21 | 0.86 | 0.40 | 0.73 | 0.59 |
-| stacking | 0.25 | 0.86 | 0.40 | 0.93 | 0.65 |
-| **stacking + type direction** | **0.36** | **0.92** | **0.60** | **0.93** | **0.76** |
+| first iteration (Jaccard distance + mean) | 0.20 | 0.85 | 0.54 | 0.85 | 0.70 |
+| stacking | 0.24 | 0.88 | 0.64 | 0.93 | 0.79 |
+| **stacking + type direction** | **0.41** | **0.94** | **0.77** | **0.96** | **0.87** |
 
 Figures: [`docs/figures/it2_*.png`](docs/figures/). Metrics: `results/metrics_second_iteration.csv`.
 
@@ -316,6 +329,7 @@ valentine-lineage/
 ├── plan.md              ← project plan, status and who does what
 ├── requirements.txt     ← Python packages
 ├── .gitignore
+├── benchmark_v2/        ← the data: train/test/multi CSVs, generator and its README (Milestone 5)
 ├── docs/                ← reports, Kanban pictures
 │   ├── report/          ← LaTeX source of the technical report
 │   ├── report_draft.pdf ← draft technical report (Milestone 5)
@@ -336,7 +350,7 @@ valentine-lineage/
 │   └── scenarios.py     ← scenario type of every lineage link
 ├── data/processed/      ← output of 03_preprocessing (git-ignored)
 ├── results/             ← column scores and metric tables of 04_experiments (git-ignored)
-├── lineage/             ← data repo, cloned locally (git-ignored)
+├── lineage/             ← authors' data repo, optional, only to regenerate benchmark_v2 (git-ignored)
 └── .venv/               ← virtual environment (git-ignored)
 ```
 

@@ -1,0 +1,1 @@
+ReportID;ReagentName;SonicTreatmentLevel;FlowResistanceRating;AuditStatus<class 'int'>;<class 'str'>;<class 'decimal.Decimal'>;<class 'decimal.Decimal'>;<class 'str'>953;Northwoods Cranberry Sauce;8.80;33.20;Validated for Infusion954;Vegie-spread;10.26;34.78;Validated for Infusion

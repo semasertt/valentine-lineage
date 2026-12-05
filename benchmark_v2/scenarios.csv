@@ -1,0 +1,163 @@
+split,task,scenario,script,object,file,object_type,lineage_rows_added_by_script
+train,notrans_sel_tsf,1,notrans_sel_tsf/scenario1.sql,vw_TerritoryMirror,vwTerritoryMirror.csv,view,110
+train,notrans_sel_tsf,1,notrans_sel_tsf/scenario1.sql,Table_Region1_Territories,TableRegion1Territories.csv,table,110
+train,notrans_sel_tsf,1,notrans_sel_tsf/scenario1.sql,Final_TerritoryAssignmentReport,FinalTerritoryAssignmentReport.csv,table,110
+train,notrans_sel_tsf,1,notrans_sel_tsf/scenario1.sql,##TempTerritoryBuffer,"(temporary, not exported)",table,110
+train,notrans_sel_tsf,2,notrans_sel_tsf/scenario2.sql,vw_CategoryMirror,vwCategoryMirror.csv,view,17
+train,notrans_sel_tsf,2,notrans_sel_tsf/scenario2.sql,Table_Food_Categories,TableFoodCategories.csv,table,17
+train,notrans_sel_tsf,2,notrans_sel_tsf/scenario2.sql,Final_InventoryCategoryReport,FinalInventoryCategoryReport.csv,table,17
+train,notrans_sel_tsf,2,notrans_sel_tsf/scenario2.sql,##TempCategoryBuffer,"(temporary, not exported)",table,17
+train,notrans_sel_tsf,3,notrans_sel_tsf/scenario3.sql,vw_ShipperMirror,vwShipperMirror.csv,view,9
+train,notrans_sel_tsf,3,notrans_sel_tsf/scenario3.sql,Table_Active_Shippers,TableActiveShippers.csv,table,9
+train,notrans_sel_tsf,3,notrans_sel_tsf/scenario3.sql,Final_ShipperRegistryReport,FinalShipperRegistryReport.csv,table,9
+train,notrans_sel_tsf,3,notrans_sel_tsf/scenario3.sql,##TempShipperBuffer,"(temporary, not exported)",table,9
+train,linear_sel_tsf,1,linear_sel_tsf/scenario1.sql,vw_IntlProductPricing,vwIntlProductPricing.csv,view,102
+train,linear_sel_tsf,1,linear_sel_tsf/scenario1.sql,Table_IntlProducts,TableIntlProducts.csv,table,102
+train,linear_sel_tsf,1,linear_sel_tsf/scenario1.sql,Final_ProductReport,FinalProductReport.csv,table,102
+train,linear_sel_tsf,1,linear_sel_tsf/scenario1.sql,##TempProductBuffer,"(temporary, not exported)",table,102
+train,linear_sel_tsf,2,linear_sel_tsf/scenario2.sql,vw_UKOrderMetrics,vwUKOrderMetrics.csv,view,167
+train,linear_sel_tsf,2,linear_sel_tsf/scenario2.sql,Table_UKLogistics,TableUKLogistics.csv,table,167
+train,linear_sel_tsf,2,linear_sel_tsf/scenario2.sql,Final_UKMetricsReport,FinalUKMetricsReport.csv,table,167
+train,linear_sel_tsf,2,linear_sel_tsf/scenario2.sql,##TempUKLogisticsBuffer,"(temporary, not exported)",table,167
+train,linear_sel_tsf,3,linear_sel_tsf/scenario3.sql,vw_InventoryMetrics,vwInventoryMetrics.csv,view,90
+train,linear_sel_tsf,3,linear_sel_tsf/scenario3.sql,Table_SupplierInventory,TableSupplierInventory.csv,table,90
+train,linear_sel_tsf,3,linear_sel_tsf/scenario3.sql,Final_InventoryCostsReport,FinalInventoryCostsReport.csv,table,90
+train,linear_sel_tsf,3,linear_sel_tsf/scenario3.sql,##TempInventoryBuffer,"(temporary, not exported)",table,90
+train,nonlinear_sel_tsf,1,nonlinear_sel_tsf/scenario1.sql,vw_NonLinearFreightMetrics,vwNonLinearFreightMetrics.csv,view,543
+train,nonlinear_sel_tsf,1,nonlinear_sel_tsf/scenario1.sql,Table_USA_HeavyFreight,TableUSAHeavyFreight.csv,table,543
+train,nonlinear_sel_tsf,1,nonlinear_sel_tsf/scenario1.sql,Final_FreightComplexityReport,FinalFreightComplexityReport.csv,table,543
+train,nonlinear_sel_tsf,1,nonlinear_sel_tsf/scenario1.sql,##TempAdvancedFreightBuffer,"(temporary, not exported)",table,543
+train,nonlinear_sel_tsf,2,nonlinear_sel_tsf/scenario2.sql,vw_InventoryRiskMetrics,vwInventoryRiskMetrics.csv,view,40
+train,nonlinear_sel_tsf,2,nonlinear_sel_tsf/scenario2.sql,Table_Beverage_Risk_Audit,TableBeverageRiskAudit.csv,table,40
+train,nonlinear_sel_tsf,2,nonlinear_sel_tsf/scenario2.sql,Final_FinancialRiskReport,FinalFinancialRiskReport.csv,table,40
+train,nonlinear_sel_tsf,2,nonlinear_sel_tsf/scenario2.sql,##TempRiskBuffer,"(temporary, not exported)",table,40
+train,nonlinear_sel_tsf,3,nonlinear_sel_tsf/scenario3.sql,vw_PendingRestockMetrics,vwPendingRestockMetrics.csv,view,50
+train,nonlinear_sel_tsf,3,nonlinear_sel_tsf/scenario3.sql,Table_CriticalRestockCapital,TableCriticalRestockCapital.csv,table,50
+train,nonlinear_sel_tsf,3,nonlinear_sel_tsf/scenario3.sql,Final_RestockFinancials,FinalRestockFinancials.csv,table,50
+train,nonlinear_sel_tsf,3,nonlinear_sel_tsf/scenario3.sql,##TempCapitalBuffer,"(temporary, not exported)",table,50
+train,notrans_join_tsf,1,notrans_join_tsf/scenario1.sql,Table_VendorProcurementLedger,TableVendorProcurementLedger.csv,table,44
+train,notrans_join_tsf,2,notrans_join_tsf/scenario2.sql,Table_RegionalLogisticsLedger,TableRegionalLogisticsLedger.csv,table,46
+train,notrans_join_tsf,3,notrans_join_tsf/scenario3.sql,Table_TerritoryCoverageLedger,TableTerritoryCoverageLedger.csv,table,22
+train,linear_join_tsf,1,linear_join_tsf/scenario1.sql,Table_EconomicValueLogisticsLedger,TableEconomicValueLogisticsLedger.csv,table,432
+train,linear_join_tsf,2,linear_join_tsf/scenario2.sql,Table_StaffProductivityLedger,TableStaffProductivityLedger.csv,table,222
+train,linear_join_tsf,3,linear_join_tsf/scenario3.sql,Table_CategoryInventoryValueLedger,TableCategoryInventoryValueLedger.csv,table,12
+train,nonlinear_join_tsf,1,nonlinear_join_tsf/scenario1.sql,Table_NonLinearRiskLedger,TableNonLinearRiskLedger.csv,table,1710
+train,nonlinear_join_tsf,2,nonlinear_join_tsf/scenario2.sql,Table_InventoryVelocityLedger,TableInventoryVelocityLedger.csv,table,27
+train,nonlinear_join_tsf,3,nonlinear_join_tsf/scenario3.sql,Table_EngagementDynamicsLedger,TableEngagementDynamicsLedger.csv,table,270
+train,notrans_uni_tsf,1,notrans_uni_tsf/scenario1.sql,Table_GlobalContactDirectory,TableGlobalContactDirectory.csv,table,120
+train,notrans_uni_tsf,2,notrans_uni_tsf/scenario2.sql,Table_GlobalLocations,TableGlobalLocations.csv,table,129
+train,notrans_uni_tsf,3,notrans_uni_tsf/scenario3.sql,Table_ExternalPhoneDirectory,TableExternalPhoneDirectory.csv,table,123
+train,linear_uni_tsf,1,linear_uni_tsf/scenario1.sql,Table_GlobalInventoryValue,TableGlobalInventoryValue.csv,table,70
+train,linear_uni_tsf,2,linear_uni_tsf/scenario2.sql,Table_UnifiedCapacityLedger,TableUnifiedCapacityLedger.csv,table,780
+train,linear_uni_tsf,3,linear_uni_tsf/scenario3.sql,Table_AssetInsuranceRegistry,TableAssetInsuranceRegistry.csv,table,286
+train,nonlinear_uni_tsf,1,nonlinear_uni_tsf/scenario1.sql,Table_UnifiedMarketActivityLedger,TableUnifiedMarketActivityLedger.csv,table,397
+train,nonlinear_uni_tsf,2,nonlinear_uni_tsf/scenario2.sql,Table_UnifiedEntityHealthLedger,TableUnifiedEntityHealthLedger.csv,table,21
+train,nonlinear_uni_tsf,3,nonlinear_uni_tsf/scenario3.sql,Table_UnifiedAssetValuationLedger,TableUnifiedAssetValuationLedger.csv,table,37
+test,notrans_sel_tsf,18,notrans_sel_tsf/scenario18.sql,vw_DecisionMakers,vwDecisionMakers.csv,view,23
+test,notrans_sel_tsf,18,notrans_sel_tsf/scenario18.sql,Table_USA_Owners,TableUSAOwners.csv,table,23
+test,notrans_sel_tsf,18,notrans_sel_tsf/scenario18.sql,Final_B2BCampaignRegistry,FinalB2BCampaignRegistry.csv,table,23
+test,notrans_sel_tsf,18,notrans_sel_tsf/scenario18.sql,##TempOwnerBuffer,"(temporary, not exported)",table,23
+test,notrans_sel_tsf,19,notrans_sel_tsf/scenario19.sql,vw_FragileProducts,vwFragileProducts.csv,view,39
+test,notrans_sel_tsf,19,notrans_sel_tsf/scenario19.sql,Table_Beverage_Bottles,TableBeverageBottles.csv,table,39
+test,notrans_sel_tsf,19,notrans_sel_tsf/scenario19.sql,Final_FragilePackagingRegistry,FinalFragilePackagingRegistry.csv,table,39
+test,notrans_sel_tsf,19,notrans_sel_tsf/scenario19.sql,##TempFragileBuffer,"(temporary, not exported)",table,39
+test,notrans_sel_tsf,20,notrans_sel_tsf/scenario20.sql,vw_HistoricalOrders_1997,vwHistoricalOrders1997.csv,view,525
+test,notrans_sel_tsf,20,notrans_sel_tsf/scenario20.sql,Table_France_1997_Archive,TableFrance1997Archive.csv,table,525
+test,notrans_sel_tsf,20,notrans_sel_tsf/scenario20.sql,Final_FrenchHistoricalArchive,FinalFrenchHistoricalArchive.csv,table,525
+test,notrans_sel_tsf,20,notrans_sel_tsf/scenario20.sql,##TempArchiveBuffer,"(temporary, not exported)",table,525
+test,linear_sel_tsf,18,linear_sel_tsf/scenario18.sql,vw_IntlCustomsMetrics,vwIntlCustomsMetrics.csv,view,1443
+test,linear_sel_tsf,18,linear_sel_tsf/scenario18.sql,Table_EuropeanCustoms,TableEuropeanCustoms.csv,table,1443
+test,linear_sel_tsf,18,linear_sel_tsf/scenario18.sql,Final_BrokerageAuditReport,FinalBrokerageAuditReport.csv,table,1443
+test,linear_sel_tsf,18,linear_sel_tsf/scenario18.sql,##TempCustomsBuffer,"(temporary, not exported)",table,1443
+test,linear_sel_tsf,19,linear_sel_tsf/scenario19.sql,vw_CatalogPricingStrategy,vwCatalogPricingStrategy.csv,view,98
+test,linear_sel_tsf,19,linear_sel_tsf/scenario19.sql,Table_GrainsCatalogPricing,TableGrainsCatalogPricing.csv,table,98
+test,linear_sel_tsf,19,linear_sel_tsf/scenario19.sql,Final_RetailStrategyReport,FinalRetailStrategyReport.csv,table,98
+test,linear_sel_tsf,19,linear_sel_tsf/scenario19.sql,##TempPricingBuffer,"(temporary, not exported)",table,98
+test,linear_sel_tsf,20,linear_sel_tsf/scenario20.sql,vw_OverstockLiquidation,vwOverstockLiquidation.csv,view,38
+test,linear_sel_tsf,20,linear_sel_tsf/scenario20.sql,Table_BeverageLiquidation,TableBeverageLiquidation.csv,table,38
+test,linear_sel_tsf,20,linear_sel_tsf/scenario20.sql,Final_ClearanceStrategy,FinalClearanceStrategy.csv,table,38
+test,linear_sel_tsf,20,linear_sel_tsf/scenario20.sql,##TempLiquidationBuffer,"(temporary, not exported)",table,38
+test,nonlinear_sel_tsf,18,nonlinear_sel_tsf/scenario18.sql,vw_AerospaceTelemetryMetrics,vwAerospaceTelemetryMetrics.csv,view,12
+test,nonlinear_sel_tsf,18,nonlinear_sel_tsf/scenario18.sql,Table_Telemetry_Safety_Audit,TableTelemetrySafetyAudit.csv,table,12
+test,nonlinear_sel_tsf,18,nonlinear_sel_tsf/scenario18.sql,Final_TelemetryMissionRegistry,FinalTelemetryMissionRegistry.csv,table,12
+test,nonlinear_sel_tsf,18,nonlinear_sel_tsf/scenario18.sql,##TempTelemetryBuffer,"(temporary, not exported)",table,12
+test,nonlinear_sel_tsf,19,nonlinear_sel_tsf/scenario19.sql,vw_BioPharmaProcessingMetrics,vwBioPharmaProcessingMetrics.csv,view,18
+test,nonlinear_sel_tsf,19,nonlinear_sel_tsf/scenario19.sql,Table_Viscous_Reagent_Audit,TableViscousReagentAudit.csv,table,18
+test,nonlinear_sel_tsf,19,nonlinear_sel_tsf/scenario19.sql,Final_LabProcessingRegistry,FinalLabProcessingRegistry.csv,table,18
+test,nonlinear_sel_tsf,19,nonlinear_sel_tsf/scenario19.sql,##TempPharmaBuffer,"(temporary, not exported)",table,18
+test,nonlinear_sel_tsf,20,nonlinear_sel_tsf/scenario20.sql,vw_QuantumOpticalMetrics,vwQuantumOpticalMetrics.csv,view,18
+test,nonlinear_sel_tsf,20,nonlinear_sel_tsf/scenario20.sql,Table_Quantum_Sensor_Audit,TableQuantumSensorAudit.csv,table,18
+test,nonlinear_sel_tsf,20,nonlinear_sel_tsf/scenario20.sql,Final_OpticalPhysicsRegistry,FinalOpticalPhysicsRegistry.csv,table,18
+test,nonlinear_sel_tsf,20,nonlinear_sel_tsf/scenario20.sql,##TempQuantumBuffer,"(temporary, not exported)",table,18
+test,notrans_join_tsf,18,notrans_join_tsf/scenario18.sql,Table_RegionalDistributionLedger,TableRegionalDistributionLedger.csv,table,21
+test,notrans_join_tsf,19,notrans_join_tsf/scenario19.sql,Table_CustomerTerritoryAuditLedger,TableCustomerTerritoryAuditLedger.csv,table,81
+test,notrans_join_tsf,20,notrans_join_tsf/scenario20.sql,Table_SupplierQualityAuditLedger,TableSupplierQualityAuditLedger.csv,table,2
+test,linear_join_tsf,18,linear_join_tsf/scenario18.sql,Table_CategoryProcurementLedger,TableCategoryProcurementLedger.csv,table,36
+test,linear_join_tsf,19,linear_join_tsf/scenario19.sql,Table_PersonnelLogisticsLedger,TablePersonnelLogisticsLedger.csv,table,27
+test,linear_join_tsf,20,linear_join_tsf/scenario20.sql,Table_EnvironmentalComplianceLedger,TableEnvironmentalComplianceLedger.csv,table,12
+test,nonlinear_join_tsf,18,nonlinear_join_tsf/scenario18.sql,Table_RegionalMarketDynamicsLedger,TableRegionalMarketDynamicsLedger.csv,table,200
+test,nonlinear_join_tsf,19,nonlinear_join_tsf/scenario19.sql,Table_GeographicSalesMomentumLedger,TableGeographicSalesMomentumLedger.csv,table,672
+test,nonlinear_join_tsf,20,nonlinear_join_tsf/scenario20.sql,Table_NetworkResilienceLedger,TableNetworkResilienceLedger.csv,table,1044
+test,notrans_uni_tsf,18,notrans_uni_tsf/scenario18.sql,Table_OperationsCityLedger,TableOperationsCityLedger.csv,table,38
+test,notrans_uni_tsf,19,notrans_uni_tsf/scenario19.sql,Table_UnifiedTelecomLedger,TableUnifiedTelecomLedger.csv,table,41
+test,notrans_uni_tsf,20,notrans_uni_tsf/scenario20.sql,Table_TemporalAuditLedger,TableTemporalAuditLedger.csv,table,1678
+test,linear_uni_tsf,18,linear_uni_tsf/scenario18.sql,Table_MarketExpansionLedger,TableMarketExpansionLedger.csv,table,63
+test,linear_uni_tsf,19,linear_uni_tsf/scenario19.sql,Table_LiabilityFulfillmentLedger,TableLiabilityFulfillmentLedger.csv,table,29
+test,linear_uni_tsf,20,linear_uni_tsf/scenario20.sql,Table_InfrastructureReadinessLedger,TableInfrastructureReadinessLedger.csv,table,9
+test,nonlinear_uni_tsf,18,nonlinear_uni_tsf/scenario18.sql,Table_UnifiedMarketNodeLedger,TableUnifiedMarketNodeLedger.csv,table,34
+test,nonlinear_uni_tsf,19,nonlinear_uni_tsf/scenario19.sql,Table_UnifiedGrowthVelocityLedger,TableUnifiedGrowthVelocityLedger.csv,table,19
+test,nonlinear_uni_tsf,20,nonlinear_uni_tsf/scenario20.sql,Table_UnifiedLifecycleResilienceLedger,TableUnifiedLifecycleResilienceLedger.csv,table,26
+multi,notrans_sel_tsf,4,notrans_sel_tsf/scenario4.sql,vw_EuropeanCustomers,vwEuropeanCustomers.csv,view,70
+multi,notrans_sel_tsf,4,notrans_sel_tsf/scenario4.sql,Table_German_Customers,TableGermanCustomers.csv,table,70
+multi,notrans_sel_tsf,4,notrans_sel_tsf/scenario4.sql,Final_EUMarketingRegistry,FinalEUMarketingRegistry.csv,table,70
+multi,notrans_sel_tsf,4,notrans_sel_tsf/scenario4.sql,##TempCustomerBuffer,"(temporary, not exported)",table,70
+multi,notrans_sel_tsf,5,notrans_sel_tsf/scenario5.sql,vw_USEmployees,vwUSEmployees.csv,view,14
+multi,notrans_sel_tsf,5,notrans_sel_tsf/scenario5.sql,Table_US_SalesReps,TableUSSalesReps.csv,table,14
+multi,notrans_sel_tsf,5,notrans_sel_tsf/scenario5.sql,Final_SalesDirectory,FinalSalesDirectory.csv,table,14
+multi,notrans_sel_tsf,5,notrans_sel_tsf/scenario5.sql,##TempEmployeeBuffer,"(temporary, not exported)",table,14
+multi,notrans_sel_tsf,6,notrans_sel_tsf/scenario6.sql,vw_NASuppliers,vwNASuppliers.csv,view,12
+multi,notrans_sel_tsf,6,notrans_sel_tsf/scenario6.sql,Table_Canadian_Suppliers,TableCanadianSuppliers.csv,table,12
+multi,notrans_sel_tsf,6,notrans_sel_tsf/scenario6.sql,Final_CanadianSupplierRegistry,FinalCanadianSupplierRegistry.csv,table,12
+multi,notrans_sel_tsf,6,notrans_sel_tsf/scenario6.sql,##TempSupplierBuffer,"(temporary, not exported)",table,12
+multi,linear_sel_tsf,4,linear_sel_tsf/scenario4.sql,vw_ReorderLogistics,vwReorderLogistics.csv,view,17
+multi,linear_sel_tsf,4,linear_sel_tsf/scenario4.sql,Table_ActiveReorders,TableActiveReorders.csv,table,17
+multi,linear_sel_tsf,4,linear_sel_tsf/scenario4.sql,Final_ReorderLogisticsReport,FinalReorderLogisticsReport.csv,table,17
+multi,linear_sel_tsf,4,linear_sel_tsf/scenario4.sql,##TempReorderBuffer,"(temporary, not exported)",table,17
+multi,linear_sel_tsf,5,linear_sel_tsf/scenario5.sql,vw_ProductQAMetrics,vwProductQAMetrics.csv,view,77
+multi,linear_sel_tsf,5,linear_sel_tsf/scenario5.sql,Table_QASchedule,TableQASchedule.csv,table,77
+multi,linear_sel_tsf,5,linear_sel_tsf/scenario5.sql,Final_QAComplianceReport,FinalQAComplianceReport.csv,table,77
+multi,linear_sel_tsf,5,linear_sel_tsf/scenario5.sql,##TempQABuffer,"(temporary, not exported)",table,77
+multi,linear_sel_tsf,6,linear_sel_tsf/scenario6.sql,vw_CarbonEmissions,vwCarbonEmissions.csv,view,1196
+multi,linear_sel_tsf,6,linear_sel_tsf/scenario6.sql,Table_EcoShipping,TableEcoShipping.csv,table,1196
+multi,linear_sel_tsf,6,linear_sel_tsf/scenario6.sql,Final_SustainabilityReport,FinalSustainabilityReport.csv,table,1196
+multi,linear_sel_tsf,6,linear_sel_tsf/scenario6.sql,##TempEcoBuffer,"(temporary, not exported)",table,1196
+multi,nonlinear_sel_tsf,4,nonlinear_sel_tsf/scenario4.sql,vw_CryogenicMaterialMetrics,vwCryogenicMaterialMetrics.csv,view,11
+multi,nonlinear_sel_tsf,4,nonlinear_sel_tsf/scenario4.sql,Table_Cryo_Storage_Audit,TableCryoStorageAudit.csv,table,11
+multi,nonlinear_sel_tsf,4,nonlinear_sel_tsf/scenario4.sql,Final_ThermodynamicMaterialRegistry,FinalThermodynamicMaterialRegistry.csv,table,11
+multi,nonlinear_sel_tsf,4,nonlinear_sel_tsf/scenario4.sql,##TempCryoBuffer,"(temporary, not exported)",table,11
+multi,nonlinear_sel_tsf,5,nonlinear_sel_tsf/scenario5.sql,vw_BulkOrderMetrics,vwBulkOrderMetrics.csv,view,417
+multi,nonlinear_sel_tsf,5,nonlinear_sel_tsf/scenario5.sql,Table_HighValue_BulkLines,TableHighValueBulkLines.csv,table,417
+multi,nonlinear_sel_tsf,5,nonlinear_sel_tsf/scenario5.sql,Final_BulkPricingAnalysis,FinalBulkPricingAnalysis.csv,table,417
+multi,nonlinear_sel_tsf,5,nonlinear_sel_tsf/scenario5.sql,##TempBulkBuffer,"(temporary, not exported)",table,417
+multi,nonlinear_sel_tsf,6,nonlinear_sel_tsf/scenario6.sql,vw_DynamicTariffMetrics,vwDynamicTariffMetrics.csv,view,2378
+multi,nonlinear_sel_tsf,6,nonlinear_sel_tsf/scenario6.sql,Table_HighTariff_Alerts,TableHighTariffAlerts.csv,table,2378
+multi,nonlinear_sel_tsf,6,nonlinear_sel_tsf/scenario6.sql,Final_CustomsRegistry,FinalCustomsRegistry.csv,table,2378
+multi,nonlinear_sel_tsf,6,nonlinear_sel_tsf/scenario6.sql,##TempCustomsBuffer,"(temporary, not exported)",table,2378
+multi,notrans_join_tsf,4,notrans_join_tsf/scenario4.sql,Table_CustomerShippingLedger,TableCustomerShippingLedger.csv,table,42
+multi,notrans_join_tsf,5,notrans_join_tsf/scenario5.sql,Table_CategoryProductLedger,TableCategoryProductLedger.csv,table,48
+multi,notrans_join_tsf,6,notrans_join_tsf/scenario6.sql,Table_SupplierInventoryLedger,TableSupplierInventoryLedger.csv,table,2
+multi,linear_join_tsf,4,linear_join_tsf/scenario4.sql,Table_ShippingEfficiencyLedger,TableShippingEfficiencyLedger.csv,table,186
+multi,linear_join_tsf,5,linear_join_tsf/scenario5.sql,Table_ProcurementRiskLedger,TableProcurementRiskLedger.csv,table,22
+multi,linear_join_tsf,6,linear_join_tsf/scenario6.sql,Table_RegionalPerformanceLedger,TableRegionalPerformanceLedger.csv,table,68
+multi,nonlinear_join_tsf,4,nonlinear_join_tsf/scenario4.sql,Table_CarrierTurbulenceLedger,TableCarrierTurbulenceLedger.csv,table,330
+multi,nonlinear_join_tsf,5,nonlinear_join_tsf/scenario5.sql,Table_TerritoryYieldEntropyLedger,TableTerritoryYieldEntropyLedger.csv,table,4689
+multi,nonlinear_join_tsf,6,nonlinear_join_tsf/scenario6.sql,Table_LogisticalFrictionLedger,TableLogisticalFrictionLedger.csv,table,189
+multi,notrans_uni_tsf,4,notrans_uni_tsf/scenario4.sql,Table_EnterpriseTextCorpus,TableEnterpriseTextCorpus.csv,table,17
+multi,notrans_uni_tsf,5,notrans_uni_tsf/scenario5.sql,Table_GlobalAddressRegistry,TableGlobalAddressRegistry.csv,table,930
+multi,notrans_uni_tsf,6,notrans_uni_tsf/scenario6.sql,Table_StakeholderNewsletterList,TableStakeholderNewsletterList.csv,table,120
+multi,linear_uni_tsf,4,linear_uni_tsf/scenario4.sql,Table_CarbonImpactLedger,TableCarbonImpactLedger.csv,table,364
+multi,linear_uni_tsf,5,linear_uni_tsf/scenario5.sql,Table_InfrastructureMaintenanceLedger,TableInfrastructureMaintenanceLedger.csv,table,7
+multi,linear_uni_tsf,6,linear_uni_tsf/scenario6.sql,Table_EnterpriseRiskLedger,TableEnterpriseRiskLedger.csv,table,72
+multi,nonlinear_uni_tsf,4,nonlinear_uni_tsf/scenario4.sql,Table_UnifiedFrictionPressureLedger,TableUnifiedFrictionPressureLedger.csv,table,210
+multi,nonlinear_uni_tsf,5,nonlinear_uni_tsf/scenario5.sql,Table_UnifiedMarketNodeLedger,TableUnifiedMarketNodeLedger.csv,table,8
+multi,nonlinear_uni_tsf,6,nonlinear_uni_tsf/scenario6.sql,Table_UnifiedChannelImpactLedger,TableUnifiedChannelImpactLedger.csv,table,19

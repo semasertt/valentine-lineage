@@ -20,13 +20,9 @@ from pathlib import Path
 
 import pandas as pd
 
-LINEAGE_DIR = Path(__file__).resolve().parent.parent / "lineage"
+LINEAGE_DIR = Path(__file__).resolve().parent.parent / "benchmark_v2"
 
-SPLITS = {
-    "train": "csv/train",
-    "test": "csv/test",
-    "multi": "results_csv/multi_scenario",
-}
+SPLITS = {"train": "train", "test": "test", "multi": "multi"}
 
 NORTHWIND_TABLES = {
     "categories", "customercustomerdemo", "customerdemographics", "customers",
@@ -35,17 +31,13 @@ NORTHWIND_TABLES = {
 }
 
 # Lineage that the scenario scripts write to the log but that is missing from
-# the exported log CSV. Recovered from the benchmark's own SQL, so the ground
-# truth stays the benchmark's: without them, pairs that are true links are
-# counted as negatives.
-RECOVERED_LINKS = {
-    "train": [
-        # lineage/src/SQL_scripts/join/scenario4.sql, sections 1 and 2
-        ("Products", "vw_ProductSupplierMatch"),
-        ("Suppliers", "vw_ProductSupplierMatch"),
-        ("vw_ProductSupplierMatch", "Table_SupplyChainStaging"),
-    ],
-}
+# the exported log CSV: {split: [(source, target), ...]}, added as links of
+# kind "recovered". Empty for benchmark v2, whose log is complete. With the
+# original exports (LINEAGE_DIR = lineage/, csv/train) it held the three links
+# of lineage/src/SQL_scripts/join/scenario4.sql that the export misses:
+# Products -> vw_ProductSupplierMatch, Suppliers -> vw_ProductSupplierMatch,
+# vw_ProductSupplierMatch -> Table_SupplyChainStaging.
+RECOVERED_LINKS = {}
 
 LOG_FILES = ("DataLineage.csv", "lineage.csv")
 SKIPPED_FILES = ("lineageMetadata.csv",)

@@ -1,0 +1,1 @@
+AuditID;ProductID;SupplierID;ProductName;CompanyName;QuantityPerUnit;Phone<class 'int'>;<class 'int'>;<class 'int'>;<class 'str'>;<class 'str'>;<class 'str'>;<class 'str'>995;77;12;Original Frankfurter grüne Soße;Plutzer Lebensmittelgroßmärkte AG;12 boxes;(069) 992755
