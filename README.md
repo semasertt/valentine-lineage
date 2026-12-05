@@ -259,7 +259,7 @@ cd notebooks
 jupyter notebook 04_experiments.ipynb
 ```
 
-The first run matches all pairs with all matchers (**about 50 minutes** on a laptop for the 8,594 pairs of benchmark v2, cached in `results/column_scores_raw.csv.gz`); later runs take a few minutes. The matching step can also be run from the command line:
+The first run matches all pairs with all matchers (**about 15–50 minutes** on a laptop for the 8,594 pairs of benchmark v2, cached in `results/column_scores_raw.csv.gz`); later runs take a few minutes. The matching step can also be run from the command line:
 
 ```cmd
 cd src
