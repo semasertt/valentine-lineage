@@ -2,8 +2,8 @@
 
 *Evaluating lineage link prediction with Valentine* · Group 6 · state on **05.12.2026**
 
-This file is the plan until the end of the project: where we stand, the story that the report and the presentation
-tell, who does what and when. Team from now on: **Sema** (code), **Alessandro** (report), **Achraf** (presentation).
+This file is the plan until the end of the project: where we stand, the headings of the report and the slides,
+who does what and when. Team from now on: **Sema** (code), **Alessandro** (report), **Achraf** (presentation).
 Kanban: [`docs/kanban_m5.png`](docs/kanban_m5.png) (made by `docs/kanban.py`).
 
 ## Milestones
@@ -82,32 +82,79 @@ the dataset. Two checks found the same problems in the paper's CSV exports (`lin
 The code of the 05.12 check stays in `src/` because it is generic and still runs on v2 (`leak_check`,
 `fix_mislabelled_columns`, `repair_log_targets`, `mark_seen_in_train`); `RECOVERED_LINKS` is empty for v2.
 
-## The story: one order for the report and the presentation
+## Report: headings and what goes under them (Alessandro)
 
-The report and the slides tell the project **from start to end, step by step**, in the same order, so the teacher
-sees what we wanted, what we did, what went wrong, how we fixed it and what came out. *Ready* means: all material is
-in the repository today, write it now. *Phase 2* means: it waits for Sema's code work and its numbers (freeze
-**22.12**).
+The report tells the project **from start to end**: what we wanted, what we did first, what went wrong, how we
+fixed it, how we improved it, what came out. Use exactly these headings; they follow the grading of the final report
+(introduction, related work, datasets, method, evaluation strategy, outcomes). Where the material is: last column.
 
-| # | Step of the story | Report section | Slides | Material | Status |
-|---|---|---|---|---|---|
-| 1 | **Goal**: what lineage is, why missing links matter, our question (can Valentine find them without training?) | 1 Introduction | 1-2 | report §1, README "About the project" | ready |
-| 2 | **Background**: the RDDL + GNN paper, Valentine and its matchers | 2 Related work | 3 | report §2, `refs.bib` | ready |
-| 3 | **First plan and first data**: the paper's CSV exports, what the EDA showed (Milestone 2) | 3.1 | 4 | `docs/eda_report.pdf`, tag `milestone-3` | ready |
-| 4 | **First pipeline and first results** on the old data (Milestones 3-4), in short | 3.1 / 7.1 | 5 | Milestone 4 slides, tag `milestone-4` | ready |
-| 5 | **What went wrong**: our mistakes and the problems of the old data (0/3 for pre-processing) | 3.2 | 6 | section "Why we replaced the original data" below | ready |
-| 6 | **The fix: benchmark v2**: built from the paper's scenario scripts, validated against the originals | 3.3 | 7-8 | `benchmark_v2/README.md`, EDA on v2 (`notebooks/01_eda.ipynb`, `eda_*.png`) | ready |
-| 7 | **Method**: pipeline from column scores to ranked table links | 4 Method | 9 | report §4, `pipeline.pdf` | ready |
-| 8 | **Evaluation strategy**: splits, train-only choices, metrics, baselines | 5 Setup | 10 | report §5 (TODO boxes) | ready |
-| 9 | **First iteration on v2**: values beat names, value baseline beats single matchers | 6.1 | 11 | `results/metrics_baselines.csv`, `exp_*.png` | ready |
-| 10 | **Improvements, second iteration**: names on/off, mean/max, stacking, direction, results per task | 6.2 | 12-15 | `results/metrics_second_iteration.csv`, `it2_*.png`, notebook 05 | ready |
-| 11 | **Improvements for the final**: catalog-only direction, cross-split stacking, per-task table like the paper, RDDL triples | 6.3 | 16-17 | Sema's tasks C5-C8 | **phase 2** (22.12) |
-| 12 | **Comparison with the paper** | 6.4 | 18 | notebook 04 §7, notebook 05 §6 | ready (final numbers 22.12) |
-| 13 | **Mistakes, lessons, limitations** | 7 Discussion | 19 | report §7 and §7.1 (draft) | ready |
-| 14 | **Conclusion and future work** | 8 Conclusions | 20 | everything above | final wording after 22.12 |
+**How far:**
+- **Now → 11.12 (Milestone 5 draft):** write every heading marked **M5**.
+- **After the numbers freeze on 22.12 → 08.01 (final report):** write the headings marked **final**, and update the
+  numbers in Abstract, 6.4 and 8.
 
-**Rule for numbers:** take them only from `results/*.csv`, the notebook outputs and this file, never from memory or
-from the old report. Until 22.12 the numbers of steps 9-10 are final; step 11 gets its numbers on 22.12.
+| Heading | What goes under it | When | Material |
+|---|---|---|---|
+| **Abstract** | problem, our question, data (benchmark v2), method, main numbers, main conclusion (about 150 words) | M5 draft, final numbers after 22.12 | this file, "Where we stand" |
+| **1 Introduction** | what data lineage is and why missing links matter; our goal: can Valentine find them without training?; contributions (bullet list) | M5 | README "About the project" |
+| **2 Related work** | | M5 | `docs/report/refs.bib` |
+| 2.1 Data lineage as link prediction | RDDL ontology, PROV-O, CSVW, GNN of Dutkiewicz et al. | M5 | |
+| 2.2 Lineage from metadata | transformer approach of Brzeski and Roman | M5 | |
+| 2.3 Schema matching and Valentine | schema-based vs. instance-based matchers, Valentine, Magneto | M5 | |
+| **3 Datasets** | | M5 | |
+| 3.1 First data: the paper's CSV exports | what they contain (3 splits, 30 links), what our EDA showed (Milestone 2) | M5 | `docs/eda_report.pdf` |
+| 3.2 Problems we found | our mistakes and the errors in the exports (0/3 in Milestone 3), as a list | M5 | section "Why we replaced the original data" |
+| 3.3 Benchmark v2 | how it is generated from the scenario scripts, how it was validated, statistics (splits, tasks, links), EDA on v2 | M5 | `benchmark_v2/README.md`, `notebooks/01_eda.ipynb`, `eda_*.png` |
+| **4 Method** | | M5 | `notebooks/04`, `05`, `pipeline.pdf` |
+| 4.1 Pipeline overview | the pipeline figure, one paragraph | M5 | |
+| 4.2 Valentine matchers | the six configurations | M5 | |
+| 4.3 From column scores to table scores | max, top3, mean, coverage | M5 | |
+| 4.4 Combining matchers | hybrid mean/max, average, stacking | M5 | |
+| 4.5 Direction of a link | score, rows, object type, catalog | M5 | |
+| **5 Evaluation strategy** | | M5 | |
+| 5.1 Splits and protocol | train for every choice, test + multi held-out | M5 | |
+| 5.2 Metrics | PR-AUC, AUROC, Hits@k, MRR, precision/recall at a threshold; why not accuracy | M5 | |
+| 5.3 Baselines | random, table names, value containment | M5 | |
+| 5.4 Comparison with the paper | what can and cannot be compared, Hits@10 against sampled negatives | M5 | |
+| **6 Results** | | | |
+| 6.1 First iteration | results table, PR-AUC grid figure, errors | M5 | `results/metrics_baselines.csv`, `exp_*.png` |
+| 6.2 Second iteration: improvements | names on/off, mean/max, stacking, direction, results per task | M5 | `results/metrics_second_iteration.csv`, `it2_*.png` |
+| 6.3 Final improvements | Sema's C5-C8 (direction without names, stacking stability, per-task table, RDDL triples) | **final** (after 22.12) | Sema's "Final numbers" in this file |
+| 6.4 Comparison with the paper | table next to the GNN results | M5, final numbers after 22.12 | notebooks 04 §7, 05 §6 |
+| **7 Discussion** | | M5 | |
+| 7.1 How the project developed: mistakes and lessons | each milestone in order: what we did, what went wrong, what we changed | M5 | course document (feedback), git history |
+| 7.2 Limitations | emulator instead of SQL Server, naming-convention direction, table level only | M5 | |
+| **8 Conclusions and future work** | answer to the question of the introduction, main numbers, next steps | M5 draft, final after 22.12 | |
+| **References** | every entry cited in the text | M5 | `refs.bib` |
+
+`report.tex` already has most of these headings and older text from Milestone 5; rename and reorder it to this
+list. The orange `\todo{...}` boxes in it say which old numbers are wrong for benchmark v2.
+
+## Presentation: slide titles (Achraf)
+
+Same order as the report. **Milestone 5 (13.12):** the slides marked **M5**, about 12-15 minutes.
+**Final (08.01):** all slides, about 20.
+
+| # | Slide title | When | Report heading |
+|---|---|---|---|
+| 1 | Valentine for data lineage discovery (title, team) | M5 | |
+| 2 | The problem: missing lineage links | M5 | 1 |
+| 3 | Our goal and question | M5 | 1 |
+| 4 | Background: RDDL + GNN vs. schema matching | M5 | 2 |
+| 5 | Our first data and what the EDA showed | M5 | 3.1 |
+| 6 | What went wrong (our mistakes, problems of the data) | M5 | 3.2 |
+| 7 | The fix: benchmark v2 | M5 | 3.3 |
+| 8 | Method: our pipeline | M5 | 4 |
+| 9 | How we evaluate | M5 | 5 |
+| 10 | First iteration: values beat names | M5 | 6.1 |
+| 11 | Improvements: stacking and direction | M5 | 6.2 |
+| 12 | Results per task | M5 | 6.2 |
+| 13 | Final improvements | **final** | 6.3 |
+| 14 | Comparison with the paper | M5, final numbers after 22.12 | 6.4 |
+| 15 | Mistakes and lessons | M5 | 7.1 |
+| 16 | Limitations | M5 | 7.2 |
+| 17 | Conclusions and take-home message | M5, final after 22.12 | 8 |
+| 18 | Questions | M5 | |
 
 ## Who edits which file
 
@@ -127,10 +174,10 @@ before you push. A figure that is missing or wrong: ask Sema, she makes it in a 
 
 | Phase | Dates | Goal |
 |---|---|---|
-| **1: Milestone 5** | now → **13.12** | Draft report on v2 (steps 1-10, 12-13 of the story) and the Milestone 5 presentation (same steps). Sema finishes the checks C1-C4. |
+| **1: Milestone 5** | now → **13.12** | Draft report (headings marked M5) and the Milestone 5 slides (slides marked M5). Sema finishes the checks C1-C4. |
 | break | 14.12 | Milestone 5 due. Read the teacher's feedback and add it to this plan. |
 | **2: final code** | 15.12 → **22.12** | Sema: improvements C5-C8. **22.12: numbers freeze**: Sema posts the final numbers in the group chat and in this file. |
-| **2: final report and slides** | 15.12 → **08.01** | Alessandro and Achraf add step 11, update steps 12 and 14 with the frozen numbers, polish. |
+| **2: final report and slides** | 15.12 → **08.01** | Alessandro and Achraf write the parts marked final (report 6.3, slide 13) and update the numbers after the freeze. |
 | final checks | **09.01** | Rehearsal of the presentation, review of report and code, fresh-clone run. |
 | submit | **10.01** | One day before the earliest date (11.01). |
 
@@ -153,30 +200,25 @@ before you push. A figure that is missing or wrong: ask Sema, she makes it in a 
 
 ### Alessandro: report (`docs/report/report.tex`)
 
-Phase 1 is driven by the orange `\todo{...}` boxes in `report.tex` (A1-A4, each says what to change and where the
-number comes from); delete a box when it is done, the submitted PDF must have none.
-
 | # | Task | Details | Phase | Due |
 |---|---|---|---|---|
-| A1 | Data (steps 3, 5, 6) | Section 3 in story order: 3.1 first data and EDA, 3.2 what was wrong (draft exists), 3.3 benchmark v2 (from `benchmark_v2/README.md`). | 1 | 10.12 |
-| A2 | Setup and results (steps 8-10, 12) | Sections 5-6 with the v2 numbers and figures (TODO boxes). | 1 | 10.12 |
-| A3 | Introduction, discussion, conclusions (steps 1, 13, 14) | Abstract and introduction with the goal and the v2 numbers; Section 7 limitations; check the draft 7.1 "mistakes and lessons". | 1 | 11.12 |
-| A4 | Draft PDF and course document | Build `docs/report_draft.pdf` (Overleaf); course document Milestone 2 (add benchmark v2) and Milestone 3 (v2 numbers). | 1 | 11.12 |
-| A5 | Feedback of Milestone 5 | Apply the teacher's comments on the draft. | 2 | 20.12 |
-| A6 | Improvements (step 11) | New Section 6.3 from Sema's C5-C8 and the frozen numbers; update 6.4, abstract and conclusions. | 2 | 05.01 |
-| A7 | Polish for the grading | Every figure and table referenced and captioned, references checked (each one cited), evaluation strategy explicit, formatting consistent, spelling. | 2 | 08.01 |
-| A8 | Final PDF | `docs/report_final.pdf`, link in the course document (Final report). | 2 | 10.01 |
+| A1 | Headings | Rename and reorder `report.tex` to the headings of "Report: headings and what goes under them". | 1 | 08.12 |
+| A2 | M5 sections | Write every heading marked **M5**; remove the orange `\todo{...}` boxes as you go. | 1 | 11.12 |
+| A3 | Draft PDF and course document | Build `docs/report_draft.pdf` (Overleaf); course document Milestone 2 (add benchmark v2) and Milestone 3 (v2 numbers). | 1 | 11.12 |
+| A4 | Feedback of Milestone 5 | Apply the teacher's comments on the draft. | 2 | 20.12 |
+| A5 | Final sections | Write 6.3 and update Abstract, 6.4 and 8 with the frozen numbers (22.12). | 2 | 05.01 |
+| A6 | Polish for the grading | Every figure and table referenced and captioned, every reference cited, formatting consistent, spelling. | 2 | 08.01 |
+| A7 | Final PDF | `docs/report_final.pdf`, link in the course document (Final report). | 2 | 10.01 |
 
 ### Achraf: presentation
 
 | # | Task | Details | Phase | Due |
 |---|---|---|---|---|
-| P1 | Milestone 5 slides | Steps 1-10, 12, 13 of the story (one or two slides each, table above), focus on step 5 "what went wrong" and step 10 "improvements". | 1 | 12.12 |
-| P2 | Figures and numbers | Only v2 figures from `docs/figures/` and v2 numbers (`results/*.csv`, this file). | 1 | 12.12 |
-| P3 | Course document, Milestone 5 | Presentation link in the Milestone 5 field. | 1 | 13.12 |
-| P4 | Final presentation | Extend the Milestone 5 slides to the full story (add step 11, final numbers in steps 12 and 14, feedback of Milestone 5); about 20 slides, clear take-home message on the last slide. | 2 | 08.01 |
-| P5 | Rehearsal | Timed run-through with the team; who presents which part. | 2 | 09.01 |
-| P6 | Course document, Milestone 6 | Presentation link in the Milestone 6 field. | 2 | 10.01 |
+| P1 | Milestone 5 slides | The slides marked **M5** in "Presentation: slide titles". | 1 | 12.12 |
+| P2 | Course document, Milestone 5 | Presentation link in the Milestone 5 field. | 1 | 13.12 |
+| P3 | Final slides | Add slide 13, update 14 and 17 with the frozen numbers (22.12) and the Milestone 5 feedback. | 2 | 08.01 |
+| P4 | Rehearsal | Timed run-through with the team; who presents which part. | 2 | 09.01 |
+| P5 | Course document, Milestone 6 | Presentation link in the Milestone 6 field. | 2 | 10.01 |
 
 ### Together
 

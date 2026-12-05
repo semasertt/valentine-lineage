@@ -42,7 +42,7 @@ a rule for the direction of a link, which raises PR-AUC to 0.36 and MRR to 0.76.
 the GNN, but it needs no training, runs in a few minutes and shows which columns were matched.
 \end{abstract}
 
-\todo{Abstract (task A3): rewrite for benchmark v2: 81 scenarios, 205 links, 8\,594 pairs; first iteration PR-AUC 0.20 (random 0.03), final system PR-AUC 0.41 and MRR 0.87 (\texttt{plan.md}, table ``Milestone 5: what is done''). Add one sentence: we replaced the paper's CSV exports by a benchmark regenerated from its scenario scripts because the exports had errors (Section~\ref{sec:quality}).}
+\todo{Abstract (task A2): rewrite for benchmark v2: 81 scenarios, 205 links, 8\,594 pairs; first iteration PR-AUC 0.20 (random 0.03), final system PR-AUC 0.41 and MRR 0.87 (\texttt{plan.md}, table ``Milestone 5: what is done''). Add one sentence: we replaced the paper's CSV exports by a benchmark regenerated from its scenario scripts because the exports had errors (Section~\ref{sec:quality}).}
 
 % ---------------------------------------------------------------------------------
 \section{Introduction}
@@ -76,7 +76,7 @@ Our contributions are:
   \item a discussion of the pros and cons compared with the GNN of the paper (Section~\ref{sec:discussion}).
 \end{itemize}
 
-\todo{Introduction (task A1): add a contribution bullet: ``benchmark v2, a complete and validated regeneration of the paper's benchmark from its scenario scripts, after we found errors in the original CSV exports (Section~\ref{sec:quality})''.}
+\todo{Introduction (task A2): add a contribution bullet: ``benchmark v2, a complete and validated regeneration of the paper's benchmark from its scenario scripts, after we found errors in the original CSV exports (Section~\ref{sec:quality})''.}
 
 % ---------------------------------------------------------------------------------
 \section{Related work}
@@ -105,7 +105,7 @@ what they can do without training.
 % ---------------------------------------------------------------------------------
 \section{Data}\label{sec:data}
 
-\todo{Structure of this section (task A1, story steps 3, 5, 6 in \texttt{plan.md}): \textbf{3.1 First data} (the paper's CSV exports and what our EDA showed, short), \textbf{3.2 What was wrong} (the subsection ``Why we replaced the original exports'' below, draft exists), \textbf{3.3 Benchmark v2} (how it is built and validated, split table, EDA on v2). Move the text below into this order.}
+\todo{Structure of this section (task A2, headings in \texttt{plan.md}): \textbf{3.1 First data} (the paper's CSV exports and what our EDA showed, short), \textbf{3.2 What was wrong} (the subsection ``Why we replaced the original exports'' below, draft exists), \textbf{3.3 Benchmark v2} (how it is built and validated, split table, EDA on v2). Move the text below into this order.}
 
 We use the CSV exports from the repository of the paper~\cite{dutkiewicz2026rddl}. They contain the 13 Northwind
 tables, the tables created by the lineage scenarios and a row-level lineage log, which we use as ground truth. The
@@ -129,7 +129,7 @@ total & 60 & 33 & 30 (3 bridged) & 842 & 3.6\,\% \\
 \end{tabular}
 \end{table}
 
-\todo{Section~\ref{sec:data} (task A1): this table and the text above describe the \emph{old} data. Replace them by benchmark v2: use the split table and the ``links per task'' table of \texttt{benchmark\_v2/README.md} (train / test / multi: 77 / 81 / 71 logged links, 68 / 73 / 64 evaluable, 24 bridged, 8\,594 pairs), say how it is generated (scenario scripts of the 9 tasks run on Northwind with a T-SQL emulator in Python + DuckDB) and how it was checked against the original exports. Keep one sentence on the old data.}
+\todo{Section~\ref{sec:data} (task A2): this table and the text above describe the \emph{old} data. Replace them by benchmark v2: use the split table and the ``links per task'' table of \texttt{benchmark\_v2/README.md} (train / test / multi: 77 / 81 / 71 logged links, 68 / 73 / 64 evaluable, 24 bridged, 8\,594 pairs), say how it is generated (scenario scripts of the 9 tasks run on Northwind with a T-SQL emulator in Python + DuckDB) and how it was checked against the original exports. Keep one sentence on the old data.}
 
 \paragraph{What the data looks like.} In our exploratory analysis we found that 39\,\% of the columns of derived
 tables keep both their name and their values, 20\,\% are renamed but keep their values, and 41\,\% are computed
@@ -144,7 +144,7 @@ away the answer, and normalised 31\,608 values (for example \texttt{32,38} and \
 \emph{lineage}, \emph{reverse}, \emph{indirect} (an older ancestor), \emph{sibling}, \emph{unlogged} or
 \emph{unrelated}.
 
-\todo{Data analysis and pre-processing (task A1): update with the v2 numbers. EDA (\texttt{notebooks/01\_eda.ipynb}, section 3): 24\,\% of derived columns keep name and values, 14\,\% are renamed, 62\,\% are computed; median value score 0.43 for links vs.\ 0.02 for unrelated pairs. Pre-processing on v2 (\texttt{notebooks/03\_preprocessing.ipynb}): only the image columns are removed, \texttt{leak\_check} finds no leaking ID column, no pair is \emph{unlogged}. Ask Sema for numbers that are not in the notebooks.}
+\todo{Data analysis and pre-processing (task A2): update with the v2 numbers. EDA (\texttt{notebooks/01\_eda.ipynb}, section 3): 24\,\% of derived columns keep name and values, 14\,\% are renamed, 62\,\% are computed; median value score 0.43 for links vs.\ 0.02 for unrelated pairs. Pre-processing on v2 (\texttt{notebooks/03\_preprocessing.ipynb}): only the image columns are removed, \texttt{leak\_check} finds no leaking ID column, no pair is \emph{unlogged}. Ask Sema for numbers that are not in the notebooks.}
 
 \subsection{Data quality: problems we found and fixed}\label{sec:quality}
 
@@ -393,7 +393,7 @@ clearly better as a ranking, but the threshold still needs work.
 
 \subsection{Improvements for the final version}\label{sec:res-final}
 
-\todo{Phase 2 (task A6, story step 11, numbers on 22.12): Sema's code tasks C5--C8 in \texttt{plan.md}: direction without the naming convention, stability of stacking across splits, results per task next to Table~3 of the paper, predicted links as RDDL \texttt{tableDerivedFrom} triples. Leave this subsection empty for the Milestone~5 draft (delete the box there).}
+\todo{Phase 2 (task A5, numbers on 22.12): Sema's code tasks C5--C8 in \texttt{plan.md}: direction without the naming convention, stability of stacking across splits, results per task next to Table~3 of the paper, predicted links as RDDL \texttt{tableDerivedFrom} triples. Leave this subsection empty for the Milestone~5 draft (delete the box there).}
 
 \subsection{Comparison with the paper}
 
@@ -449,7 +449,7 @@ The main limitations of our work are:
   \item \textbf{Level.} We predict links between tables, not between rows like the GNN.
 \end{itemize}
 
-\todo{Limitations (task A3): ``11 positive pairs'' $\rightarrow$ 68, ``30 links'' $\rightarrow$ 205, ``no union scenarios'' is no longer true. Add: (1) \textbf{Emulator.} Benchmark v2 is generated without SQL Server; \texttt{CHECKSUM} and \texttt{NEWID} differ (\texttt{benchmark\_v2/README.md}), which changes some computed values but not the links. (2) The direction rule still uses the naming convention.}
+\todo{Limitations (task A2): ``11 positive pairs'' $\rightarrow$ 68, ``30 links'' $\rightarrow$ 205, ``no union scenarios'' is no longer true. Add: (1) \textbf{Emulator.} Benchmark v2 is generated without SQL Server; \texttt{CHECKSUM} and \texttt{NEWID} differ (\texttt{benchmark\_v2/README.md}), which changes some computed values but not the links. (2) The direction rule still uses the naming convention.}
 
 \subsection{How the project developed: mistakes and lessons}\label{sec:lessons}
 
@@ -491,7 +491,7 @@ precision of the GNN, but it is fast, simple to use and easy to explain. The tab
 The main problems are the direction of a link, join sources that give only one column, and links through deleted
 temporary tables.
 
-\todo{Conclusions (task A3): use the v2 numbers (PR-AUC 0.20 vs.\ random, final 0.41, MRR 0.87); mention benchmark v2 as a contribution and that a simple value baseline beats single matchers.}
+\todo{Conclusions (task A2): use the v2 numbers (PR-AUC 0.20 vs.\ random, final 0.41, MRR 0.87); mention benchmark v2 as a contribution and that a simple value baseline beats single matchers.}
 
 In future work we would like to find the direction from information that a real database has (for example creation
 time), test on the full benchmark, try language-model matchers such as Magneto~\cite{liu2025magneto}, and write the
