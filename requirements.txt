@@ -7,6 +7,7 @@ networkx>=3.0
 matplotlib>=3.7
 jupyter>=1.0
 highspy>=1.7
+rdflib>=7.0
 # only to regenerate benchmark_v2 (benchmark_v2/generator)
 duckdb>=2.0
 sqlglot>=30.0

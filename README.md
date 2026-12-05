@@ -9,7 +9,7 @@ Semantic Web course project · 2026
 ![Python](https://img.shields.io/badge/python-3.12%20|%203.13%20|%203.14-blue)
 ![Valentine](https://img.shields.io/badge/valentine-1.1-orange)
 ![Platform](https://img.shields.io/badge/platform-Windows%20|%20macOS%20|%20Linux-lightgrey)
-![Status](https://img.shields.io/badge/status-first%20results-blue)
+![Status](https://img.shields.io/badge/status-final%20model-blue)
 
 </div>
 
@@ -27,10 +27,11 @@ Semantic Web course project · 2026
 8. [Tools and pre-processing](#-tools-and-pre-processing)
 9. [Experiments and first results](#-experiments-and-first-results)
 10. [Second iteration and draft report](#-second-iteration-and-draft-report)
-11. [Project structure](#-project-structure)
-12. [Troubleshooting](#-troubleshooting)
-13. [Roadmap](#-roadmap)
-14. [References](#-references)
+11. [Final model](#-final-model)
+12. [Project structure](#-project-structure)
+13. [Troubleshooting](#-troubleshooting)
+14. [Roadmap](#-roadmap)
+15. [References](#-references)
 
 ---
 
@@ -328,6 +329,33 @@ Figures: [`docs/figures/it2_*.png`](docs/figures/). Metrics: `results/metrics_se
 
 The **draft technical report** is [`docs/report_draft.pdf`](docs/report_draft.pdf) (LaTeX source in [`docs/report/`](docs/report/)). Parts that are still to be written are marked with TODO boxes; who does what is in [`plan.md`](plan.md).
 
+## 🏁 Final model
+
+Milestone 6. [`notebooks/06_final_model.ipynb`](notebooks/06_final_model.ipynb) replaces the second iteration's
+rule-based direction (which relied on the benchmark's naming convention) by **one learned model on pair features
+that use no table names** ([`src/features.py`](src/features.py)): value containment in both directions, table
+sizes, the catalog flag "base table of the original schema", each score compared with the other candidates of the
+same target, and Valentine's 24 scores. Gradient boosting is chosen over logistic regression by cross-validation
+on `train`. It needs the cached column scores of `python matching.py --names raw` (about 50 minutes).
+
+| System (held-out) | PR-AUC | AUROC | Hits@1 | Hits@3 | MRR |
+|---|---|---|---|---|---|
+| value containment (no Valentine) | 0.32 | 0.89 | 0.58 | 0.92 | 0.75 |
+| first iteration (Jaccard distance + mean) | 0.20 | 0.85 | 0.54 | 0.85 | 0.70 |
+| second iteration (stacking + type direction, uses names) | 0.41 | 0.95 | 0.77 | 0.96 | 0.87 |
+| final model without Valentine | 0.78 | 0.99 | 0.86 | 0.98 | 0.92 |
+| **final model with Valentine** | **0.82** | **0.99** | **0.88** | **0.96** | **0.93** |
+
+- All 205 link directions are right without names; fitted on any one split the model reaches PR-AUC 0.78-0.91 on
+  the others.
+- Valentine adds about 0.04 PR-AUC to the other features; the catalog flag and the table sizes matter most.
+- Every task of the paper improves; unions with transformations stay the hardest (PR-AUC 0.63-0.64).
+- **Semantic Web part** ([`src/rddl.py`](src/rddl.py)): the predicted links are written as RDDL
+  `rddl:tableDerivedFrom` triples (`results/predicted_lineage.ttl`) and queried with SPARQL
+  (`rddl:tableDerivedFrom+` for upstream / downstream lineage).
+
+Figures: [`docs/figures/fin_*.png`](docs/figures/). Metrics: `results/metrics_final.csv`.
+
 ## 🗂️ Project structure
 
 ```
@@ -346,7 +374,8 @@ valentine-lineage/
 │   ├── 02_tools_intro.ipynb    ← introduction to the tools (Milestone 3)
 │   ├── 03_preprocessing.ipynb  ← pre-processing (Milestone 3)
 │   ├── 04_experiments.ipynb    ← matching, evaluation, error analysis (Milestone 4)
-│   └── 05_second_iteration.ipynb ← combination, names on/off, direction, scenario types (Milestone 5)
+│   ├── 05_second_iteration.ipynb ← combination, names on/off, direction, scenario types (Milestone 5)
+│   └── 06_final_model.ipynb    ← pair features, learned model, stability, per task, RDDL + SPARQL (Milestone 6)
 ├── src/
 │   ├── lineage_data.py  ← load the benchmark CSVs
 │   ├── eda.py           ← overlap and name-similarity measures, ground truth
@@ -354,7 +383,9 @@ valentine-lineage/
 │   ├── matching.py      ← runs the Valentine matchers on all pairs (cached)
 │   ├── evaluation.py    ← table scores, metrics, baselines, error analysis
 │   ├── combination.py   ← hybrid aggregation, matcher combination, stacking, direction
-│   └── scenarios.py     ← scenario type of every lineage link
+│   ├── scenarios.py     ← scenario type of every lineage link
+│   ├── features.py      ← pair features and models of the final model
+│   └── rddl.py          ← predicted links as RDDL triples, SPARQL queries
 ├── data/processed/      ← output of 03_preprocessing (git-ignored)
 ├── results/             ← column scores and metric tables of 04_experiments (git-ignored)
 ├── lineage/             ← authors' data repo, optional, only to regenerate benchmark_v2 (git-ignored)
@@ -391,7 +422,8 @@ valentine-lineage/
 - [x] Combine aggregations and matchers (second iteration)
 - [x] Extra experiments: table names on/off, lineage direction
 - [ ] Draft technical report (skeleton and sections 1-5 done, results text in progress, see `plan.md`)
-- [ ] Optional: add Valentine matches to the RDDL knowledge graph
+- [x] Final model without the naming convention (pair features + gradient boosting)
+- [x] Predicted links as RDDL triples, SPARQL queries
 - [ ] Final report and presentation
 
 ## 📖 References

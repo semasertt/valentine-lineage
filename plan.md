@@ -60,6 +60,38 @@ Key findings:
    (Hits@1 0.96).
 7. Paper-style Hits@10 against 50 / 100 sampled negatives: 0.93 / 0.79 (first iteration 0.70 / 0.53).
 
+## Final model (Milestone 6, C5-C8 done on 05.12)
+
+`notebooks/06_final_model.ipynb`, code in `src/features.py` and `src/rddl.py`, metrics in
+`results/metrics_final.csv`, figures `docs/figures/fin_*.png`. **Material for report 6.3 and slide 13.**
+
+One learned model (gradient boosting, chosen by cross-validation on train) on pair features that use **no table
+names**: value containment in both directions and their difference, table sizes, the catalog flag "base table of
+the original schema", each score compared with the other candidates of the same target, and Valentine's 24 scores.
+
+| system (held-out: test + multi) | PR-AUC | AUROC | Hits@1 | Hits@3 | MRR |
+|---|---|---|---|---|---|
+| value containment (no Valentine) | 0.32 | 0.89 | 0.58 | 0.92 | 0.75 |
+| first iteration (Jaccard distance + mean) | 0.20 | 0.85 | 0.54 | 0.85 | 0.70 |
+| second iteration (stacking + type direction, uses names) | 0.41 | 0.95 | 0.77 | 0.96 | 0.87 |
+| final model without Valentine | 0.78 | 0.99 | 0.86 | 0.98 | 0.92 |
+| **final model with Valentine** | **0.82** | **0.99** | **0.88** | **0.96** | **0.93** |
+
+1. **C5 direction:** 205 of 205 directions right without the naming convention.
+2. **C6 stability:** fitted on any one split, PR-AUC 0.78-0.91 on the others; bootstrap 95 % interval 0.76-0.87
+   (second iteration 0.34-0.50).
+3. **Ablation:** most useful are the catalog flag (0.70 without it) and the table sizes (0.77 without); Valentine
+   adds about 0.04 PR-AUC (0.78 -> 0.82); Valentine's scores alone in the same model give 0.41.
+4. **C7 per task:** every task improves; selections and joins with transformations 0.95-1.00 PR-AUC; unions with
+   transformations stay hardest (0.63-0.64).
+5. Threshold from out-of-fold train scores: held-out precision 0.71, recall 0.75 (145 predicted links).
+   Hits@10 against 50 / 100 negatives: 0.99 / 0.99.
+6. **C8 RDDL:** predicted links written as `rddl:tableDerivedFrom` triples (`results/predicted_lineage.ttl`); a
+   SPARQL query with `rddl:tableDerivedFrom+` finds 77 % of the true upstream tables with 75 % precision.
+7. C4: rerunning the matching reproduces the second-iteration numbers (0.41 / 0.87).
+
+These are the numbers to use. They are frozen on 22.12 (C9) unless a change is announced in the group chat.
+
 ## Why we replaced the original data
 
 The teacher gave **0/3 for pre-processing** in Milestone 3, said that our data has oddities and asked us to change
@@ -187,14 +219,14 @@ before you push. A figure that is missing or wrong: ask Sema, she makes it in a 
 
 | # | Task | Details | Phase | Due |
 |---|---|---|---|---|
-| C1 | EDA text for v2 | `01_eda.ipynb` runs on v2 (05.12); rewrite its markdown, which still describes the old splits; check that the `eda_*` figures are readable (many objects). | 1 | 08.12 |
-| C2 | Leak and overlap check in 03 | Short section in `03_preprocessing.ipynb`: `leak_check()` (0 leaks) and `mark_seen_in_train` (no chain shared between train and held-out). | 1 | 09.12 |
-| C3 | README for v2 | Every number from v2; two sentences on why we replaced the data; how to regenerate benchmark v2 (`duckdb`, `sqlglot` in `requirements.txt`). | 1 | 09.12 |
+| C1 | EDA text for v2 | `01_eda.ipynb` runs on v2 (05.12); rewrite its markdown, which still describes the old splits; check that the `eda_*` figures are readable (many objects). | 1 | 08.12 (done 05.12) |
+| C2 | Leak and overlap check in 03 | Short section in `03_preprocessing.ipynb`: `leak_check()` (0 leaks) and `mark_seen_in_train` (no chain shared between train and held-out). | 1 | 09.12 (done 05.12) |
+| C3 | README for v2 | Every number from v2; two sentences on why we replaced the data; how to regenerate benchmark v2 (`duckdb`, `sqlglot` in `requirements.txt`). | 1 | 09.12 (done 05.12) |
 | C4 | Reproducibility | Fresh clone, run 03 → 04 → 05 (matching about 50 min per name variant, overnight), compare with the committed `results/*.csv`. | 1 | 11.12 |
-| C5 | Direction without the naming convention | Direction signal from information a real database has (object type from the catalog, creation order of the objects, row counts); compare with the type-order rule. | 2 | 20.12 |
-| C6 | Stability of stacking | Cross-split check: fit on `multi`, test on `train` (and other pairs of splits). | 2 | 20.12 |
-| C7 | Results per task like the paper | Table per task (selection / join / union × no / linear / non-linear transformation) from `benchmark_v2/scenarios.csv`, next to Table 3 of the paper. | 2 | 20.12 |
-| C8 | Semantic Web part | Write the predicted links as RDDL `tableDerivedFrom` triples (rdflib) and show one SPARQL query over them (optional, but fits the course). | 2 | 21.12 |
+| C5 | Direction without the naming convention | Direction signal from information a real database has (object type from the catalog, creation order of the objects, row counts); compare with the type-order rule. | 2 | 20.12 (done 05.12) |
+| C6 | Stability of stacking | Cross-split check: fit on `multi`, test on `train` (and other pairs of splits). | 2 | 20.12 (done 05.12) |
+| C7 | Results per task like the paper | Table per task (selection / join / union × no / linear / non-linear transformation) from `benchmark_v2/scenarios.csv`, next to Table 3 of the paper. | 2 | 20.12 (done 05.12) |
+| C8 | Semantic Web part | Write the predicted links as RDDL `tableDerivedFrom` triples (rdflib) and show one SPARQL query over them (optional, but fits the course). | 2 | 21.12 (done 05.12) |
 | C9 | **Numbers freeze** | Final results of C5-C8 in `results/`, figures in `docs/figures/`, a "Final numbers" section in this file, message in the group chat. | 2 | **22.12** |
 | C10 | Final code | All notebooks run top to bottom without errors, README final, tag `final`. | 2 | 09.01 |
 

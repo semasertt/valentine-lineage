@@ -47,6 +47,8 @@ DONE = [
     ("C1 EDA text and figures for v2 (Claude AI)", "Sema", "M5", "05.12"),
     ("C2 Leak and overlap check in 03 (Claude AI)", "Sema", "M5", "05.12"),
     ("C3 README + requirements for v2 (Claude AI)", "Sema", "M5", "05.12"),
+    ("C5-C7 Final model: no names, stable, per task (Claude AI)", "Sema", "M6", "05.12"),
+    ("C8 RDDL triples + SPARQL (Claude AI)", "Sema", "M6", "05.12"),
 ]
 
 IN_PROGRESS = [
@@ -60,11 +62,7 @@ TO_DO = [
     ("A3 Draft PDF + course document M2/M3", "Alessandro", "M5", "11.12"),
     ("Review draft report and slides", "All", "M5", "12.12"),
     ("P2 + submit Milestone 5", "All", "M5", "13.12"),
-    ("C5 Direction without naming convention", "Sema", "M6", "20.12"),
-    ("C6 Stacking stability across splits", "Sema", "M6", "20.12"),
-    ("C7 Results per task like the paper", "Sema", "M6", "20.12"),
     ("A4 Apply Milestone 5 feedback", "Alessandro", "M6", "20.12"),
-    ("C8 RDDL triples + SPARQL (optional)", "Sema", "M6", "21.12"),
     ("C9 Numbers freeze", "Sema", "M6", "22.12"),
     ("A5 Report final sections (6.3)", "Alessandro", "M6", "05.01"),
     ("A6 Report polish for the grading", "Alessandro", "M6", "08.01"),

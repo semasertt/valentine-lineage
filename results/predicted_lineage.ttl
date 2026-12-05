@@ -1,0 +1,1339 @@
+@prefix rddl: <http://www.semanticweb.org/put/database-data-lineage#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vl: <http://example.org/valentine-lineage/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/valentine-lineage/multi/FinalBulkPricingAnalysis/derivedFrom/TableHighValueBulkLines> a rdf:Statement ;
+    vl:score 0.9606 ;
+    rdf:object <http://example.org/valentine-lineage/multi/TableHighValueBulkLines> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/FinalBulkPricingAnalysis> .
+
+<http://example.org/valentine-lineage/multi/FinalBulkPricingAnalysis/derivedFrom/vwBulkOrderMetrics> a rdf:Statement ;
+    vl:score 0.6026 ;
+    rdf:object <http://example.org/valentine-lineage/multi/vwBulkOrderMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/FinalBulkPricingAnalysis> .
+
+<http://example.org/valentine-lineage/multi/FinalCanadianSupplierRegistry/derivedFrom/TableCanadianSuppliers> a rdf:Statement ;
+    vl:score 0.9916 ;
+    rdf:object <http://example.org/valentine-lineage/multi/TableCanadianSuppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/FinalCanadianSupplierRegistry> .
+
+<http://example.org/valentine-lineage/multi/FinalCustomsRegistry/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.6505 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/FinalCustomsRegistry> .
+
+<http://example.org/valentine-lineage/multi/FinalCustomsRegistry/derivedFrom/TableHighTariffAlerts> a rdf:Statement ;
+    vl:score 0.9904 ;
+    rdf:object <http://example.org/valentine-lineage/multi/TableHighTariffAlerts> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/FinalCustomsRegistry> .
+
+<http://example.org/valentine-lineage/multi/FinalEUMarketingRegistry> a rddl:Table ;
+    rdfs:label "FinalEUMarketingRegistry" .
+
+<http://example.org/valentine-lineage/multi/FinalQAComplianceReport/derivedFrom/TableQASchedule> a rdf:Statement ;
+    vl:score 0.6877 ;
+    rdf:object <http://example.org/valentine-lineage/multi/TableQASchedule> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/FinalQAComplianceReport> .
+
+<http://example.org/valentine-lineage/multi/FinalSalesDirectory> a rddl:Table ;
+    rdfs:label "FinalSalesDirectory" .
+
+<http://example.org/valentine-lineage/multi/FinalSustainabilityReport/derivedFrom/TableEcoShipping> a rdf:Statement ;
+    vl:score 0.9936 ;
+    rdf:object <http://example.org/valentine-lineage/multi/TableEcoShipping> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/FinalSustainabilityReport> .
+
+<http://example.org/valentine-lineage/multi/Region> a rddl:Table ;
+    rdfs:label "Region" .
+
+<http://example.org/valentine-lineage/multi/TableCanadianSuppliers/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.9264 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableCanadianSuppliers> .
+
+<http://example.org/valentine-lineage/multi/TableCanadianSuppliers/derivedFrom/vwNASuppliers> a rdf:Statement ;
+    vl:score 0.9888 ;
+    rdf:object <http://example.org/valentine-lineage/multi/vwNASuppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableCanadianSuppliers> .
+
+<http://example.org/valentine-lineage/multi/TableCarbonImpactLedger/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.9234 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableCarbonImpactLedger> .
+
+<http://example.org/valentine-lineage/multi/TableCarbonImpactLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9925 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableCarbonImpactLedger> .
+
+<http://example.org/valentine-lineage/multi/TableCarrierTurbulenceLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.8205 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableCarrierTurbulenceLedger> .
+
+<http://example.org/valentine-lineage/multi/TableCarrierTurbulenceLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.865 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableCarrierTurbulenceLedger> .
+
+<http://example.org/valentine-lineage/multi/TableCategoryProductLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9954 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableCategoryProductLedger> .
+
+<http://example.org/valentine-lineage/multi/TableCustomerShippingLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9896 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableCustomerShippingLedger> .
+
+<http://example.org/valentine-lineage/multi/TableCustomerShippingLedger/derivedFrom/Shippers> a rdf:Statement ;
+    vl:score 0.6738 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Shippers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableCustomerShippingLedger> .
+
+<http://example.org/valentine-lineage/multi/TableEcoShipping/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.6121 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableEcoShipping> .
+
+<http://example.org/valentine-lineage/multi/TableEcoShipping/derivedFrom/vwCarbonEmissions> a rdf:Statement ;
+    vl:score 0.9937 ;
+    rdf:object <http://example.org/valentine-lineage/multi/vwCarbonEmissions> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableEcoShipping> .
+
+<http://example.org/valentine-lineage/multi/TableEnterpriseRiskLedger/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.9885 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableEnterpriseRiskLedger> .
+
+<http://example.org/valentine-lineage/multi/TableEnterpriseRiskLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9532 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableEnterpriseRiskLedger> .
+
+<http://example.org/valentine-lineage/multi/TableEnterpriseTextCorpus/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.9656 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableEnterpriseTextCorpus> .
+
+<http://example.org/valentine-lineage/multi/TableEnterpriseTextCorpus/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.6025 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableEnterpriseTextCorpus> .
+
+<http://example.org/valentine-lineage/multi/TableGermanCustomers/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9887 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableGermanCustomers> .
+
+<http://example.org/valentine-lineage/multi/TableGlobalAddressRegistry/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.9845 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableGlobalAddressRegistry> .
+
+<http://example.org/valentine-lineage/multi/TableGlobalAddressRegistry/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.6066 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableGlobalAddressRegistry> .
+
+<http://example.org/valentine-lineage/multi/TableGlobalAddressRegistry/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9513 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableGlobalAddressRegistry> .
+
+<http://example.org/valentine-lineage/multi/TableHighTariffAlerts/derivedFrom/FinalCustomsRegistry> a rdf:Statement ;
+    vl:score 0.5994 ;
+    rdf:object <http://example.org/valentine-lineage/multi/FinalCustomsRegistry> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableHighTariffAlerts> .
+
+<http://example.org/valentine-lineage/multi/TableHighTariffAlerts/derivedFrom/vwDynamicTariffMetrics> a rdf:Statement ;
+    vl:score 0.8512 ;
+    rdf:object <http://example.org/valentine-lineage/multi/vwDynamicTariffMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableHighTariffAlerts> .
+
+<http://example.org/valentine-lineage/multi/TableHighValueBulkLines/derivedFrom/vwBulkOrderMetrics> a rdf:Statement ;
+    vl:score 0.9948 ;
+    rdf:object <http://example.org/valentine-lineage/multi/vwBulkOrderMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableHighValueBulkLines> .
+
+<http://example.org/valentine-lineage/multi/TableInfrastructureMaintenanceLedger> a rddl:Table ;
+    rdfs:label "TableInfrastructureMaintenanceLedger" .
+
+<http://example.org/valentine-lineage/multi/TableLogisticalFrictionLedger/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.9226 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableLogisticalFrictionLedger> .
+
+<http://example.org/valentine-lineage/multi/TableLogisticalFrictionLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9976 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableLogisticalFrictionLedger> .
+
+<http://example.org/valentine-lineage/multi/TableLogisticalFrictionLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.8394 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableLogisticalFrictionLedger> .
+
+<http://example.org/valentine-lineage/multi/TableProcurementRiskLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9923 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableProcurementRiskLedger> .
+
+<http://example.org/valentine-lineage/multi/TableProcurementRiskLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.9447 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableProcurementRiskLedger> .
+
+<http://example.org/valentine-lineage/multi/TableQASchedule/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.685 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableQASchedule> .
+
+<http://example.org/valentine-lineage/multi/TableQASchedule/derivedFrom/vwProductQAMetrics> a rdf:Statement ;
+    vl:score 0.9932 ;
+    rdf:object <http://example.org/valentine-lineage/multi/vwProductQAMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableQASchedule> .
+
+<http://example.org/valentine-lineage/multi/TableRegionalPerformanceLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.9905 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableRegionalPerformanceLedger> .
+
+<http://example.org/valentine-lineage/multi/TableRegionalPerformanceLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9965 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableRegionalPerformanceLedger> .
+
+<http://example.org/valentine-lineage/multi/TableRegionalPerformanceLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.7504 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableRegionalPerformanceLedger> .
+
+<http://example.org/valentine-lineage/multi/TableShippingEfficiencyLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.8681 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableShippingEfficiencyLedger> .
+
+<http://example.org/valentine-lineage/multi/TableStakeholderNewsletterList/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.9906 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableStakeholderNewsletterList> .
+
+<http://example.org/valentine-lineage/multi/TableStakeholderNewsletterList/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.9921 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableStakeholderNewsletterList> .
+
+<http://example.org/valentine-lineage/multi/TableSupplierInventoryLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.6922 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableSupplierInventoryLedger> .
+
+<http://example.org/valentine-lineage/multi/TableSupplierInventoryLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.8527 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableSupplierInventoryLedger> .
+
+<http://example.org/valentine-lineage/multi/TableSupplierInventoryLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.8156 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableSupplierInventoryLedger> .
+
+<http://example.org/valentine-lineage/multi/TableSupplierInventoryLedger/derivedFrom/vwReorderLogistics> a rdf:Statement ;
+    vl:score 0.8417 ;
+    rdf:object <http://example.org/valentine-lineage/multi/vwReorderLogistics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableSupplierInventoryLedger> .
+
+<http://example.org/valentine-lineage/multi/TableTerritoryYieldEntropyLedger/derivedFrom/EmployeeTerritories> a rdf:Statement ;
+    vl:score 0.6202 ;
+    rdf:object <http://example.org/valentine-lineage/multi/EmployeeTerritories> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableTerritoryYieldEntropyLedger> .
+
+<http://example.org/valentine-lineage/multi/TableTerritoryYieldEntropyLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.996 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableTerritoryYieldEntropyLedger> .
+
+<http://example.org/valentine-lineage/multi/TableTerritoryYieldEntropyLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.991 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableTerritoryYieldEntropyLedger> .
+
+<http://example.org/valentine-lineage/multi/TableTerritoryYieldEntropyLedger/derivedFrom/Territories> a rdf:Statement ;
+    vl:score 0.774 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Territories> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableTerritoryYieldEntropyLedger> .
+
+<http://example.org/valentine-lineage/multi/TableUSSalesReps/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.9846 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableUSSalesReps> .
+
+<http://example.org/valentine-lineage/multi/TableUSSalesReps/derivedFrom/vwUSEmployees> a rdf:Statement ;
+    vl:score 0.9936 ;
+    rdf:object <http://example.org/valentine-lineage/multi/vwUSEmployees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableUSSalesReps> .
+
+<http://example.org/valentine-lineage/multi/TableUnifiedChannelImpactLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.8014 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableUnifiedChannelImpactLedger> .
+
+<http://example.org/valentine-lineage/multi/TableUnifiedFrictionPressureLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.8993 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableUnifiedFrictionPressureLedger> .
+
+<http://example.org/valentine-lineage/multi/TableUnifiedFrictionPressureLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.7585 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableUnifiedFrictionPressureLedger> .
+
+<http://example.org/valentine-lineage/multi/TableUnifiedMarketNodeLedger/derivedFrom/Categories> a rdf:Statement ;
+    vl:score 0.6174 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Categories> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/TableUnifiedMarketNodeLedger> .
+
+<http://example.org/valentine-lineage/multi/vwBulkOrderMetrics/derivedFrom/OrderDetails> a rdf:Statement ;
+    vl:score 0.9896 ;
+    rdf:object <http://example.org/valentine-lineage/multi/OrderDetails> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwBulkOrderMetrics> .
+
+<http://example.org/valentine-lineage/multi/vwBulkOrderMetrics/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.6699 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwBulkOrderMetrics> .
+
+<http://example.org/valentine-lineage/multi/vwCarbonEmissions/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.996 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwCarbonEmissions> .
+
+<http://example.org/valentine-lineage/multi/vwCryogenicMaterialMetrics/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9906 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwCryogenicMaterialMetrics> .
+
+<http://example.org/valentine-lineage/multi/vwDynamicTariffMetrics/derivedFrom/OrderDetails> a rdf:Statement ;
+    vl:score 0.9962 ;
+    rdf:object <http://example.org/valentine-lineage/multi/OrderDetails> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwDynamicTariffMetrics> .
+
+<http://example.org/valentine-lineage/multi/vwEuropeanCustomers/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.9983 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwEuropeanCustomers> .
+
+<http://example.org/valentine-lineage/multi/vwEuropeanCustomers/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.7719 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwEuropeanCustomers> .
+
+<http://example.org/valentine-lineage/multi/vwNASuppliers/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.998 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwNASuppliers> .
+
+<http://example.org/valentine-lineage/multi/vwProductQAMetrics/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9942 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwProductQAMetrics> .
+
+<http://example.org/valentine-lineage/multi/vwReorderLogistics/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9987 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwReorderLogistics> .
+
+<http://example.org/valentine-lineage/multi/vwUSEmployees/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.9989 ;
+    rdf:object <http://example.org/valentine-lineage/multi/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/multi/vwUSEmployees> .
+
+<http://example.org/valentine-lineage/test/FinalB2BCampaignRegistry/derivedFrom/TableUSAOwners> a rdf:Statement ;
+    vl:score 0.9935 ;
+    rdf:object <http://example.org/valentine-lineage/test/TableUSAOwners> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/FinalB2BCampaignRegistry> .
+
+<http://example.org/valentine-lineage/test/FinalBrokerageAuditReport/derivedFrom/TableEuropeanCustoms> a rdf:Statement ;
+    vl:score 0.9904 ;
+    rdf:object <http://example.org/valentine-lineage/test/TableEuropeanCustoms> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/FinalBrokerageAuditReport> .
+
+<http://example.org/valentine-lineage/test/FinalBrokerageAuditReport/derivedFrom/vwIntlCustomsMetrics> a rdf:Statement ;
+    vl:score 0.6376 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwIntlCustomsMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/FinalBrokerageAuditReport> .
+
+<http://example.org/valentine-lineage/test/FinalClearanceStrategy/derivedFrom/TableBeverageLiquidation> a rdf:Statement ;
+    vl:score 0.9941 ;
+    rdf:object <http://example.org/valentine-lineage/test/TableBeverageLiquidation> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/FinalClearanceStrategy> .
+
+<http://example.org/valentine-lineage/test/FinalFragilePackagingRegistry> a rddl:Table ;
+    rdfs:label "FinalFragilePackagingRegistry" .
+
+<http://example.org/valentine-lineage/test/FinalFrenchHistoricalArchive/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.6355 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/FinalFrenchHistoricalArchive> .
+
+<http://example.org/valentine-lineage/test/FinalFrenchHistoricalArchive/derivedFrom/TableFrance1997Archive> a rdf:Statement ;
+    vl:score 0.9704 ;
+    rdf:object <http://example.org/valentine-lineage/test/TableFrance1997Archive> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/FinalFrenchHistoricalArchive> .
+
+<http://example.org/valentine-lineage/test/FinalLabProcessingRegistry/derivedFrom/TableViscousReagentAudit> a rdf:Statement ;
+    vl:score 0.9874 ;
+    rdf:object <http://example.org/valentine-lineage/test/TableViscousReagentAudit> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/FinalLabProcessingRegistry> .
+
+<http://example.org/valentine-lineage/test/FinalOpticalPhysicsRegistry/derivedFrom/TableQuantumSensorAudit> a rdf:Statement ;
+    vl:score 0.9867 ;
+    rdf:object <http://example.org/valentine-lineage/test/TableQuantumSensorAudit> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/FinalOpticalPhysicsRegistry> .
+
+<http://example.org/valentine-lineage/test/FinalRetailStrategyReport/derivedFrom/TableGrainsCatalogPricing> a rdf:Statement ;
+    vl:score 0.9921 ;
+    rdf:object <http://example.org/valentine-lineage/test/TableGrainsCatalogPricing> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/FinalRetailStrategyReport> .
+
+<http://example.org/valentine-lineage/test/OrderDetails> a rddl:Table ;
+    rdfs:label "OrderDetails" .
+
+<http://example.org/valentine-lineage/test/Region> a rddl:Table ;
+    rdfs:label "Region" .
+
+<http://example.org/valentine-lineage/test/TableBeverageBottles/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.8285 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableBeverageBottles> .
+
+<http://example.org/valentine-lineage/test/TableBeverageLiquidation/derivedFrom/vwOverstockLiquidation> a rdf:Statement ;
+    vl:score 0.9938 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwOverstockLiquidation> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableBeverageLiquidation> .
+
+<http://example.org/valentine-lineage/test/TableCategoryProcurementLedger/derivedFrom/Categories> a rdf:Statement ;
+    vl:score 0.6755 ;
+    rdf:object <http://example.org/valentine-lineage/test/Categories> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableCategoryProcurementLedger> .
+
+<http://example.org/valentine-lineage/test/TableCategoryProcurementLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9869 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableCategoryProcurementLedger> .
+
+<http://example.org/valentine-lineage/test/TableCategoryProcurementLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.8983 ;
+    rdf:object <http://example.org/valentine-lineage/test/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableCategoryProcurementLedger> .
+
+<http://example.org/valentine-lineage/test/TableCategoryProcurementLedger/derivedFrom/vwCatalogPricingStrategy> a rdf:Statement ;
+    vl:score 0.7105 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwCatalogPricingStrategy> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableCategoryProcurementLedger> .
+
+<http://example.org/valentine-lineage/test/TableCustomerTerritoryAuditLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.8533 ;
+    rdf:object <http://example.org/valentine-lineage/test/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableCustomerTerritoryAuditLedger> .
+
+<http://example.org/valentine-lineage/test/TableCustomerTerritoryAuditLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9917 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableCustomerTerritoryAuditLedger> .
+
+<http://example.org/valentine-lineage/test/TableCustomerTerritoryAuditLedger/derivedFrom/TableRegionalMarketDynamicsLedger> a rdf:Statement ;
+    vl:score 0.897 ;
+    rdf:object <http://example.org/valentine-lineage/test/TableRegionalMarketDynamicsLedger> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableCustomerTerritoryAuditLedger> .
+
+<http://example.org/valentine-lineage/test/TableEnvironmentalComplianceLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9762 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableEnvironmentalComplianceLedger> .
+
+<http://example.org/valentine-lineage/test/TableEuropeanCustoms/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.8998 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableEuropeanCustoms> .
+
+<http://example.org/valentine-lineage/test/TableEuropeanCustoms/derivedFrom/vwIntlCustomsMetrics> a rdf:Statement ;
+    vl:score 0.9936 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwIntlCustomsMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableEuropeanCustoms> .
+
+<http://example.org/valentine-lineage/test/TableFrance1997Archive/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9771 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableFrance1997Archive> .
+
+<http://example.org/valentine-lineage/test/TableFrance1997Archive/derivedFrom/vwHistoricalOrders1997> a rdf:Statement ;
+    vl:score 0.9536 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwHistoricalOrders1997> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableFrance1997Archive> .
+
+<http://example.org/valentine-lineage/test/TableGeographicSalesMomentumLedger/derivedFrom/EmployeeTerritories> a rdf:Statement ;
+    vl:score 0.7933 ;
+    rdf:object <http://example.org/valentine-lineage/test/EmployeeTerritories> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableGeographicSalesMomentumLedger> .
+
+<http://example.org/valentine-lineage/test/TableGeographicSalesMomentumLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.9663 ;
+    rdf:object <http://example.org/valentine-lineage/test/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableGeographicSalesMomentumLedger> .
+
+<http://example.org/valentine-lineage/test/TableGeographicSalesMomentumLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9024 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableGeographicSalesMomentumLedger> .
+
+<http://example.org/valentine-lineage/test/TableGeographicSalesMomentumLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9692 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableGeographicSalesMomentumLedger> .
+
+<http://example.org/valentine-lineage/test/TableGrainsCatalogPricing/derivedFrom/vwCatalogPricingStrategy> a rdf:Statement ;
+    vl:score 0.9931 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwCatalogPricingStrategy> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableGrainsCatalogPricing> .
+
+<http://example.org/valentine-lineage/test/TableInfrastructureReadinessLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.73 ;
+    rdf:object <http://example.org/valentine-lineage/test/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableInfrastructureReadinessLedger> .
+
+<http://example.org/valentine-lineage/test/TableLiabilityFulfillmentLedger/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.922 ;
+    rdf:object <http://example.org/valentine-lineage/test/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableLiabilityFulfillmentLedger> .
+
+<http://example.org/valentine-lineage/test/TableLiabilityFulfillmentLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.961 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableLiabilityFulfillmentLedger> .
+
+<http://example.org/valentine-lineage/test/TableLiabilityFulfillmentLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9526 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableLiabilityFulfillmentLedger> .
+
+<http://example.org/valentine-lineage/test/TableMarketExpansionLedger/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.9616 ;
+    rdf:object <http://example.org/valentine-lineage/test/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableMarketExpansionLedger> .
+
+<http://example.org/valentine-lineage/test/TableMarketExpansionLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.8962 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableMarketExpansionLedger> .
+
+<http://example.org/valentine-lineage/test/TableMarketExpansionLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.7429 ;
+    rdf:object <http://example.org/valentine-lineage/test/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableMarketExpansionLedger> .
+
+<http://example.org/valentine-lineage/test/TableNetworkResilienceLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9622 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableNetworkResilienceLedger> .
+
+<http://example.org/valentine-lineage/test/TableOperationsCityLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.8763 ;
+    rdf:object <http://example.org/valentine-lineage/test/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableOperationsCityLedger> .
+
+<http://example.org/valentine-lineage/test/TableOperationsCityLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.8437 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableOperationsCityLedger> .
+
+<http://example.org/valentine-lineage/test/TableOperationsCityLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.993 ;
+    rdf:object <http://example.org/valentine-lineage/test/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableOperationsCityLedger> .
+
+<http://example.org/valentine-lineage/test/TablePersonnelLogisticsLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.9351 ;
+    rdf:object <http://example.org/valentine-lineage/test/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TablePersonnelLogisticsLedger> .
+
+<http://example.org/valentine-lineage/test/TablePersonnelLogisticsLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9913 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TablePersonnelLogisticsLedger> .
+
+<http://example.org/valentine-lineage/test/TablePersonnelLogisticsLedger/derivedFrom/Shippers> a rdf:Statement ;
+    vl:score 0.7699 ;
+    rdf:object <http://example.org/valentine-lineage/test/Shippers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TablePersonnelLogisticsLedger> .
+
+<http://example.org/valentine-lineage/test/TableQuantumSensorAudit/derivedFrom/vwQuantumOpticalMetrics> a rdf:Statement ;
+    vl:score 0.9931 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwQuantumOpticalMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableQuantumSensorAudit> .
+
+<http://example.org/valentine-lineage/test/TableRegionalDistributionLedger/derivedFrom/Categories> a rdf:Statement ;
+    vl:score 0.7385 ;
+    rdf:object <http://example.org/valentine-lineage/test/Categories> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableRegionalDistributionLedger> .
+
+<http://example.org/valentine-lineage/test/TableRegionalDistributionLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.8605 ;
+    rdf:object <http://example.org/valentine-lineage/test/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableRegionalDistributionLedger> .
+
+<http://example.org/valentine-lineage/test/TableRegionalDistributionLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9931 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableRegionalDistributionLedger> .
+
+<http://example.org/valentine-lineage/test/TableRegionalMarketDynamicsLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9977 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableRegionalMarketDynamicsLedger> .
+
+<http://example.org/valentine-lineage/test/TableRegionalMarketDynamicsLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.691 ;
+    rdf:object <http://example.org/valentine-lineage/test/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableRegionalMarketDynamicsLedger> .
+
+<http://example.org/valentine-lineage/test/TableSupplierQualityAuditLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.6888 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableSupplierQualityAuditLedger> .
+
+<http://example.org/valentine-lineage/test/TableSupplierQualityAuditLedger/derivedFrom/TableEnvironmentalComplianceLedger> a rdf:Statement ;
+    vl:score 0.9947 ;
+    rdf:object <http://example.org/valentine-lineage/test/TableEnvironmentalComplianceLedger> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableSupplierQualityAuditLedger> .
+
+<http://example.org/valentine-lineage/test/TableTemporalAuditLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9958 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableTemporalAuditLedger> .
+
+<http://example.org/valentine-lineage/test/TableUSAOwners/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.8278 ;
+    rdf:object <http://example.org/valentine-lineage/test/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUSAOwners> .
+
+<http://example.org/valentine-lineage/test/TableUSAOwners/derivedFrom/vwDecisionMakers> a rdf:Statement ;
+    vl:score 0.943 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwDecisionMakers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUSAOwners> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedGrowthVelocityLedger/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.7549 ;
+    rdf:object <http://example.org/valentine-lineage/test/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedGrowthVelocityLedger> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedGrowthVelocityLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.9161 ;
+    rdf:object <http://example.org/valentine-lineage/test/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedGrowthVelocityLedger> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedGrowthVelocityLedger/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.7854 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedGrowthVelocityLedger> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedLifecycleResilienceLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.95 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedLifecycleResilienceLedger> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedMarketNodeLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.8087 ;
+    rdf:object <http://example.org/valentine-lineage/test/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedMarketNodeLedger> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedMarketNodeLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.8719 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedMarketNodeLedger> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedMarketNodeLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.7949 ;
+    rdf:object <http://example.org/valentine-lineage/test/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedMarketNodeLedger> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedTelecomLedger/derivedFrom/Employees> a rdf:Statement ;
+    vl:score 0.9587 ;
+    rdf:object <http://example.org/valentine-lineage/test/Employees> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedTelecomLedger> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedTelecomLedger/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9404 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedTelecomLedger> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedTelecomLedger/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.9884 ;
+    rdf:object <http://example.org/valentine-lineage/test/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableUnifiedTelecomLedger> .
+
+<http://example.org/valentine-lineage/test/TableViscousReagentAudit/derivedFrom/vwBioPharmaProcessingMetrics> a rdf:Statement ;
+    vl:score 0.9935 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwBioPharmaProcessingMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/TableViscousReagentAudit> .
+
+<http://example.org/valentine-lineage/test/Territories> a rddl:Table ;
+    rdfs:label "Territories" .
+
+<http://example.org/valentine-lineage/test/vwAerospaceTelemetryMetrics/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.829 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwAerospaceTelemetryMetrics> .
+
+<http://example.org/valentine-lineage/test/vwAerospaceTelemetryMetrics/derivedFrom/vwBioPharmaProcessingMetrics> a rdf:Statement ;
+    vl:score 0.8907 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwBioPharmaProcessingMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwAerospaceTelemetryMetrics> .
+
+<http://example.org/valentine-lineage/test/vwBioPharmaProcessingMetrics/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9123 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwBioPharmaProcessingMetrics> .
+
+<http://example.org/valentine-lineage/test/vwBioPharmaProcessingMetrics/derivedFrom/vwAerospaceTelemetryMetrics> a rdf:Statement ;
+    vl:score 0.9579 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwAerospaceTelemetryMetrics> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwBioPharmaProcessingMetrics> .
+
+<http://example.org/valentine-lineage/test/vwCatalogPricingStrategy/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9867 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwCatalogPricingStrategy> .
+
+<http://example.org/valentine-lineage/test/vwDecisionMakers/derivedFrom/Customers> a rdf:Statement ;
+    vl:score 0.9988 ;
+    rdf:object <http://example.org/valentine-lineage/test/Customers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwDecisionMakers> .
+
+<http://example.org/valentine-lineage/test/vwDecisionMakers/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.8889 ;
+    rdf:object <http://example.org/valentine-lineage/test/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwDecisionMakers> .
+
+<http://example.org/valentine-lineage/test/vwFragileProducts/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9969 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwFragileProducts> .
+
+<http://example.org/valentine-lineage/test/vwHistoricalOrders1997/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9987 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwHistoricalOrders1997> .
+
+<http://example.org/valentine-lineage/test/vwIntlCustomsMetrics/derivedFrom/Orders> a rdf:Statement ;
+    vl:score 0.9956 ;
+    rdf:object <http://example.org/valentine-lineage/test/Orders> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwIntlCustomsMetrics> .
+
+<http://example.org/valentine-lineage/test/vwOverstockLiquidation/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9943 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwOverstockLiquidation> .
+
+<http://example.org/valentine-lineage/test/vwQuantumOpticalMetrics/derivedFrom/Products> a rdf:Statement ;
+    vl:score 0.9919 ;
+    rdf:object <http://example.org/valentine-lineage/test/Products> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwQuantumOpticalMetrics> .
+
+<http://example.org/valentine-lineage/test/vwQuantumOpticalMetrics/derivedFrom/Suppliers> a rdf:Statement ;
+    vl:score 0.7568 ;
+    rdf:object <http://example.org/valentine-lineage/test/Suppliers> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwQuantumOpticalMetrics> .
+
+<http://example.org/valentine-lineage/test/vwQuantumOpticalMetrics/derivedFrom/vwCatalogPricingStrategy> a rdf:Statement ;
+    vl:score 0.7291 ;
+    rdf:object <http://example.org/valentine-lineage/test/vwCatalogPricingStrategy> ;
+    rdf:predicate rddl:tableDerivedFrom ;
+    rdf:subject <http://example.org/valentine-lineage/test/vwQuantumOpticalMetrics> .
+
+<http://example.org/valentine-lineage/multi/FinalCanadianSupplierRegistry> a rddl:Table ;
+    rdfs:label "FinalCanadianSupplierRegistry" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/TableCanadianSuppliers> .
+
+<http://example.org/valentine-lineage/multi/FinalQAComplianceReport> a rddl:Table ;
+    rdfs:label "FinalQAComplianceReport" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/TableQASchedule> .
+
+<http://example.org/valentine-lineage/multi/FinalSustainabilityReport> a rddl:Table ;
+    rdfs:label "FinalSustainabilityReport" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/TableEcoShipping> .
+
+<http://example.org/valentine-lineage/multi/TableCategoryProductLedger> a rddl:Table ;
+    rdfs:label "TableCategoryProductLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Products> .
+
+<http://example.org/valentine-lineage/multi/TableGermanCustomers> a rddl:Table ;
+    rdfs:label "TableGermanCustomers" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Orders> .
+
+<http://example.org/valentine-lineage/multi/TableShippingEfficiencyLedger> a rddl:Table ;
+    rdfs:label "TableShippingEfficiencyLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Orders> .
+
+<http://example.org/valentine-lineage/multi/TableUnifiedChannelImpactLedger> a rddl:Table ;
+    rdfs:label "TableUnifiedChannelImpactLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Employees> .
+
+<http://example.org/valentine-lineage/multi/TableUnifiedMarketNodeLedger> a rddl:Table ;
+    rdfs:label "TableUnifiedMarketNodeLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Categories> .
+
+<http://example.org/valentine-lineage/multi/vwCryogenicMaterialMetrics> a rddl:Table ;
+    rdfs:label "vwCryogenicMaterialMetrics" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Products> .
+
+<http://example.org/valentine-lineage/test/FinalB2BCampaignRegistry> a rddl:Table ;
+    rdfs:label "FinalB2BCampaignRegistry" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/TableUSAOwners> .
+
+<http://example.org/valentine-lineage/test/FinalClearanceStrategy> a rddl:Table ;
+    rdfs:label "FinalClearanceStrategy" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/TableBeverageLiquidation> .
+
+<http://example.org/valentine-lineage/test/FinalLabProcessingRegistry> a rddl:Table ;
+    rdfs:label "FinalLabProcessingRegistry" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/TableViscousReagentAudit> .
+
+<http://example.org/valentine-lineage/test/FinalOpticalPhysicsRegistry> a rddl:Table ;
+    rdfs:label "FinalOpticalPhysicsRegistry" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/TableQuantumSensorAudit> .
+
+<http://example.org/valentine-lineage/test/FinalRetailStrategyReport> a rddl:Table ;
+    rdfs:label "FinalRetailStrategyReport" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/TableGrainsCatalogPricing> .
+
+<http://example.org/valentine-lineage/test/TableBeverageBottles> a rddl:Table ;
+    rdfs:label "TableBeverageBottles" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/test/TableInfrastructureReadinessLedger> a rddl:Table ;
+    rdfs:label "TableInfrastructureReadinessLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Suppliers> .
+
+<http://example.org/valentine-lineage/test/TableNetworkResilienceLedger> a rddl:Table ;
+    rdfs:label "TableNetworkResilienceLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/test/TableTemporalAuditLedger> a rddl:Table ;
+    rdfs:label "TableTemporalAuditLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Orders> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedLifecycleResilienceLedger> a rddl:Table ;
+    rdfs:label "TableUnifiedLifecycleResilienceLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/test/vwFragileProducts> a rddl:Table ;
+    rdfs:label "vwFragileProducts" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/multi/Categories> a rddl:Table ;
+    rdfs:label "Categories" .
+
+<http://example.org/valentine-lineage/multi/EmployeeTerritories> a rddl:Table ;
+    rdfs:label "EmployeeTerritories" .
+
+<http://example.org/valentine-lineage/multi/FinalBulkPricingAnalysis> a rddl:Table ;
+    rdfs:label "FinalBulkPricingAnalysis" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/TableHighValueBulkLines>,
+        <http://example.org/valentine-lineage/multi/vwBulkOrderMetrics> .
+
+<http://example.org/valentine-lineage/multi/Shippers> a rddl:Table ;
+    rdfs:label "Shippers" .
+
+<http://example.org/valentine-lineage/multi/TableCarbonImpactLedger> a rddl:Table ;
+    rdfs:label "TableCarbonImpactLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Customers>,
+        <http://example.org/valentine-lineage/multi/Orders> .
+
+<http://example.org/valentine-lineage/multi/TableCarrierTurbulenceLedger> a rddl:Table ;
+    rdfs:label "TableCarrierTurbulenceLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Orders>,
+        <http://example.org/valentine-lineage/multi/Products> .
+
+<http://example.org/valentine-lineage/multi/TableCustomerShippingLedger> a rddl:Table ;
+    rdfs:label "TableCustomerShippingLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Orders>,
+        <http://example.org/valentine-lineage/multi/Shippers> .
+
+<http://example.org/valentine-lineage/multi/TableEnterpriseRiskLedger> a rddl:Table ;
+    rdfs:label "TableEnterpriseRiskLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Customers>,
+        <http://example.org/valentine-lineage/multi/Orders> .
+
+<http://example.org/valentine-lineage/multi/TableEnterpriseTextCorpus> a rddl:Table ;
+    rdfs:label "TableEnterpriseTextCorpus" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Employees>,
+        <http://example.org/valentine-lineage/multi/Orders> .
+
+<http://example.org/valentine-lineage/multi/TableProcurementRiskLedger> a rddl:Table ;
+    rdfs:label "TableProcurementRiskLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Products>,
+        <http://example.org/valentine-lineage/multi/Suppliers> .
+
+<http://example.org/valentine-lineage/multi/TableStakeholderNewsletterList> a rddl:Table ;
+    rdfs:label "TableStakeholderNewsletterList" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Customers>,
+        <http://example.org/valentine-lineage/multi/Suppliers> .
+
+<http://example.org/valentine-lineage/multi/TableUSSalesReps> a rddl:Table ;
+    rdfs:label "TableUSSalesReps" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Employees>,
+        <http://example.org/valentine-lineage/multi/vwUSEmployees> .
+
+<http://example.org/valentine-lineage/multi/TableUnifiedFrictionPressureLedger> a rddl:Table ;
+    rdfs:label "TableUnifiedFrictionPressureLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Orders>,
+        <http://example.org/valentine-lineage/multi/Suppliers> .
+
+<http://example.org/valentine-lineage/multi/Territories> a rddl:Table ;
+    rdfs:label "Territories" .
+
+<http://example.org/valentine-lineage/multi/vwEuropeanCustomers> a rddl:Table ;
+    rdfs:label "vwEuropeanCustomers" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Customers>,
+        <http://example.org/valentine-lineage/multi/Orders> .
+
+<http://example.org/valentine-lineage/test/EmployeeTerritories> a rddl:Table ;
+    rdfs:label "EmployeeTerritories" .
+
+<http://example.org/valentine-lineage/test/FinalBrokerageAuditReport> a rddl:Table ;
+    rdfs:label "FinalBrokerageAuditReport" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/TableEuropeanCustoms>,
+        <http://example.org/valentine-lineage/test/vwIntlCustomsMetrics> .
+
+<http://example.org/valentine-lineage/test/FinalFrenchHistoricalArchive> a rddl:Table ;
+    rdfs:label "FinalFrenchHistoricalArchive" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Orders>,
+        <http://example.org/valentine-lineage/test/TableFrance1997Archive> .
+
+<http://example.org/valentine-lineage/test/Shippers> a rddl:Table ;
+    rdfs:label "Shippers" .
+
+<http://example.org/valentine-lineage/test/TableSupplierQualityAuditLedger> a rddl:Table ;
+    rdfs:label "TableSupplierQualityAuditLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products>,
+        <http://example.org/valentine-lineage/test/TableEnvironmentalComplianceLedger> .
+
+<http://example.org/valentine-lineage/multi/TableGlobalAddressRegistry> a rddl:Table ;
+    rdfs:label "TableGlobalAddressRegistry" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Customers>,
+        <http://example.org/valentine-lineage/multi/Employees>,
+        <http://example.org/valentine-lineage/multi/Orders> .
+
+<http://example.org/valentine-lineage/multi/TableHighValueBulkLines> a rddl:Table ;
+    rdfs:label "TableHighValueBulkLines" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/vwBulkOrderMetrics> .
+
+<http://example.org/valentine-lineage/multi/TableLogisticalFrictionLedger> a rddl:Table ;
+    rdfs:label "TableLogisticalFrictionLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Customers>,
+        <http://example.org/valentine-lineage/multi/Orders>,
+        <http://example.org/valentine-lineage/multi/Suppliers> .
+
+<http://example.org/valentine-lineage/multi/TableRegionalPerformanceLedger> a rddl:Table ;
+    rdfs:label "TableRegionalPerformanceLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Employees>,
+        <http://example.org/valentine-lineage/multi/Orders>,
+        <http://example.org/valentine-lineage/multi/Suppliers> .
+
+<http://example.org/valentine-lineage/multi/vwCarbonEmissions> a rddl:Table ;
+    rdfs:label "vwCarbonEmissions" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Orders> .
+
+<http://example.org/valentine-lineage/multi/vwDynamicTariffMetrics> a rddl:Table ;
+    rdfs:label "vwDynamicTariffMetrics" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/OrderDetails> .
+
+<http://example.org/valentine-lineage/multi/vwNASuppliers> a rddl:Table ;
+    rdfs:label "vwNASuppliers" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Suppliers> .
+
+<http://example.org/valentine-lineage/multi/vwProductQAMetrics> a rddl:Table ;
+    rdfs:label "vwProductQAMetrics" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Products> .
+
+<http://example.org/valentine-lineage/multi/vwReorderLogistics> a rddl:Table ;
+    rdfs:label "vwReorderLogistics" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Products> .
+
+<http://example.org/valentine-lineage/multi/vwUSEmployees> a rddl:Table ;
+    rdfs:label "vwUSEmployees" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Employees> .
+
+<http://example.org/valentine-lineage/test/TableBeverageLiquidation> a rddl:Table ;
+    rdfs:label "TableBeverageLiquidation" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/vwOverstockLiquidation> .
+
+<http://example.org/valentine-lineage/test/TableCustomerTerritoryAuditLedger> a rddl:Table ;
+    rdfs:label "TableCustomerTerritoryAuditLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Employees>,
+        <http://example.org/valentine-lineage/test/Orders>,
+        <http://example.org/valentine-lineage/test/TableRegionalMarketDynamicsLedger> .
+
+<http://example.org/valentine-lineage/test/TableEnvironmentalComplianceLedger> a rddl:Table ;
+    rdfs:label "TableEnvironmentalComplianceLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/test/TableGrainsCatalogPricing> a rddl:Table ;
+    rdfs:label "TableGrainsCatalogPricing" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/vwCatalogPricingStrategy> .
+
+<http://example.org/valentine-lineage/test/TableLiabilityFulfillmentLedger> a rddl:Table ;
+    rdfs:label "TableLiabilityFulfillmentLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Customers>,
+        <http://example.org/valentine-lineage/test/Orders>,
+        <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/test/TableMarketExpansionLedger> a rddl:Table ;
+    rdfs:label "TableMarketExpansionLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Customers>,
+        <http://example.org/valentine-lineage/test/Orders>,
+        <http://example.org/valentine-lineage/test/Suppliers> .
+
+<http://example.org/valentine-lineage/test/TableOperationsCityLedger> a rddl:Table ;
+    rdfs:label "TableOperationsCityLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Employees>,
+        <http://example.org/valentine-lineage/test/Products>,
+        <http://example.org/valentine-lineage/test/Suppliers> .
+
+<http://example.org/valentine-lineage/test/TablePersonnelLogisticsLedger> a rddl:Table ;
+    rdfs:label "TablePersonnelLogisticsLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Employees>,
+        <http://example.org/valentine-lineage/test/Orders>,
+        <http://example.org/valentine-lineage/test/Shippers> .
+
+<http://example.org/valentine-lineage/test/TableQuantumSensorAudit> a rddl:Table ;
+    rdfs:label "TableQuantumSensorAudit" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/vwQuantumOpticalMetrics> .
+
+<http://example.org/valentine-lineage/test/TableRegionalDistributionLedger> a rddl:Table ;
+    rdfs:label "TableRegionalDistributionLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Categories>,
+        <http://example.org/valentine-lineage/test/Employees>,
+        <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedGrowthVelocityLedger> a rddl:Table ;
+    rdfs:label "TableUnifiedGrowthVelocityLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Customers>,
+        <http://example.org/valentine-lineage/test/Employees>,
+        <http://example.org/valentine-lineage/test/Orders> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedMarketNodeLedger> a rddl:Table ;
+    rdfs:label "TableUnifiedMarketNodeLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Employees>,
+        <http://example.org/valentine-lineage/test/Products>,
+        <http://example.org/valentine-lineage/test/Suppliers> .
+
+<http://example.org/valentine-lineage/test/TableUnifiedTelecomLedger> a rddl:Table ;
+    rdfs:label "TableUnifiedTelecomLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Employees>,
+        <http://example.org/valentine-lineage/test/Products>,
+        <http://example.org/valentine-lineage/test/Suppliers> .
+
+<http://example.org/valentine-lineage/test/TableViscousReagentAudit> a rddl:Table ;
+    rdfs:label "TableViscousReagentAudit" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/vwBioPharmaProcessingMetrics> .
+
+<http://example.org/valentine-lineage/test/vwHistoricalOrders1997> a rddl:Table ;
+    rdfs:label "vwHistoricalOrders1997" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Orders> .
+
+<http://example.org/valentine-lineage/test/vwOverstockLiquidation> a rddl:Table ;
+    rdfs:label "vwOverstockLiquidation" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/multi/FinalCustomsRegistry> a rddl:Table ;
+    rdfs:label "FinalCustomsRegistry" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Orders>,
+        <http://example.org/valentine-lineage/multi/TableHighTariffAlerts> .
+
+<http://example.org/valentine-lineage/multi/OrderDetails> a rddl:Table ;
+    rdfs:label "OrderDetails" .
+
+<http://example.org/valentine-lineage/multi/TableCanadianSuppliers> a rddl:Table ;
+    rdfs:label "TableCanadianSuppliers" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Suppliers>,
+        <http://example.org/valentine-lineage/multi/vwNASuppliers> .
+
+<http://example.org/valentine-lineage/multi/TableEcoShipping> a rddl:Table ;
+    rdfs:label "TableEcoShipping" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Orders>,
+        <http://example.org/valentine-lineage/multi/vwCarbonEmissions> .
+
+<http://example.org/valentine-lineage/multi/TableHighTariffAlerts> a rddl:Table ;
+    rdfs:label "TableHighTariffAlerts" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/FinalCustomsRegistry>,
+        <http://example.org/valentine-lineage/multi/vwDynamicTariffMetrics> .
+
+<http://example.org/valentine-lineage/multi/TableQASchedule> a rddl:Table ;
+    rdfs:label "TableQASchedule" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Products>,
+        <http://example.org/valentine-lineage/multi/vwProductQAMetrics> .
+
+<http://example.org/valentine-lineage/multi/TableSupplierInventoryLedger> a rddl:Table ;
+    rdfs:label "TableSupplierInventoryLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/Employees>,
+        <http://example.org/valentine-lineage/multi/Products>,
+        <http://example.org/valentine-lineage/multi/Suppliers>,
+        <http://example.org/valentine-lineage/multi/vwReorderLogistics> .
+
+<http://example.org/valentine-lineage/multi/TableTerritoryYieldEntropyLedger> a rddl:Table ;
+    rdfs:label "TableTerritoryYieldEntropyLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/EmployeeTerritories>,
+        <http://example.org/valentine-lineage/multi/Employees>,
+        <http://example.org/valentine-lineage/multi/Orders>,
+        <http://example.org/valentine-lineage/multi/Territories> .
+
+<http://example.org/valentine-lineage/test/Categories> a rddl:Table ;
+    rdfs:label "Categories" .
+
+<http://example.org/valentine-lineage/test/TableCategoryProcurementLedger> a rddl:Table ;
+    rdfs:label "TableCategoryProcurementLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Categories>,
+        <http://example.org/valentine-lineage/test/Products>,
+        <http://example.org/valentine-lineage/test/Suppliers>,
+        <http://example.org/valentine-lineage/test/vwCatalogPricingStrategy> .
+
+<http://example.org/valentine-lineage/test/TableEuropeanCustoms> a rddl:Table ;
+    rdfs:label "TableEuropeanCustoms" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Orders>,
+        <http://example.org/valentine-lineage/test/vwIntlCustomsMetrics> .
+
+<http://example.org/valentine-lineage/test/TableFrance1997Archive> a rddl:Table ;
+    rdfs:label "TableFrance1997Archive" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Orders>,
+        <http://example.org/valentine-lineage/test/vwHistoricalOrders1997> .
+
+<http://example.org/valentine-lineage/test/TableGeographicSalesMomentumLedger> a rddl:Table ;
+    rdfs:label "TableGeographicSalesMomentumLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/EmployeeTerritories>,
+        <http://example.org/valentine-lineage/test/Employees>,
+        <http://example.org/valentine-lineage/test/Orders>,
+        <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/test/TableRegionalMarketDynamicsLedger> a rddl:Table ;
+    rdfs:label "TableRegionalMarketDynamicsLedger" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Orders>,
+        <http://example.org/valentine-lineage/test/Suppliers> .
+
+<http://example.org/valentine-lineage/test/TableUSAOwners> a rddl:Table ;
+    rdfs:label "TableUSAOwners" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Customers>,
+        <http://example.org/valentine-lineage/test/vwDecisionMakers> .
+
+<http://example.org/valentine-lineage/test/vwAerospaceTelemetryMetrics> a rddl:Table ;
+    rdfs:label "vwAerospaceTelemetryMetrics" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products>,
+        <http://example.org/valentine-lineage/test/vwBioPharmaProcessingMetrics> .
+
+<http://example.org/valentine-lineage/test/vwDecisionMakers> a rddl:Table ;
+    rdfs:label "vwDecisionMakers" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Customers>,
+        <http://example.org/valentine-lineage/test/Suppliers> .
+
+<http://example.org/valentine-lineage/test/vwIntlCustomsMetrics> a rddl:Table ;
+    rdfs:label "vwIntlCustomsMetrics" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Orders> .
+
+<http://example.org/valentine-lineage/test/vwQuantumOpticalMetrics> a rddl:Table ;
+    rdfs:label "vwQuantumOpticalMetrics" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products>,
+        <http://example.org/valentine-lineage/test/Suppliers>,
+        <http://example.org/valentine-lineage/test/vwCatalogPricingStrategy> .
+
+<http://example.org/valentine-lineage/multi/vwBulkOrderMetrics> a rddl:Table ;
+    rdfs:label "vwBulkOrderMetrics" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/multi/OrderDetails>,
+        <http://example.org/valentine-lineage/multi/Products> .
+
+<http://example.org/valentine-lineage/test/vwBioPharmaProcessingMetrics> a rddl:Table ;
+    rdfs:label "vwBioPharmaProcessingMetrics" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products>,
+        <http://example.org/valentine-lineage/test/vwAerospaceTelemetryMetrics> .
+
+<http://example.org/valentine-lineage/test/vwCatalogPricingStrategy> a rddl:Table ;
+    rdfs:label "vwCatalogPricingStrategy" ;
+    rddl:tableDerivedFrom <http://example.org/valentine-lineage/test/Products> .
+
+<http://example.org/valentine-lineage/test/Customers> a rddl:Table ;
+    rdfs:label "Customers" .
+
+<http://example.org/valentine-lineage/multi/Customers> a rddl:Table ;
+    rdfs:label "Customers" .
+
+<http://example.org/valentine-lineage/multi/Employees> a rddl:Table ;
+    rdfs:label "Employees" .
+
+<http://example.org/valentine-lineage/multi/Suppliers> a rddl:Table ;
+    rdfs:label "Suppliers" .
+
+<http://example.org/valentine-lineage/test/Employees> a rddl:Table ;
+    rdfs:label "Employees" .
+
+<http://example.org/valentine-lineage/multi/Products> a rddl:Table ;
+    rdfs:label "Products" .
+
+<http://example.org/valentine-lineage/test/Suppliers> a rddl:Table ;
+    rdfs:label "Suppliers" .
+
+<http://example.org/valentine-lineage/test/Orders> a rddl:Table ;
+    rdfs:label "Orders" .
+
+<http://example.org/valentine-lineage/multi/Orders> a rddl:Table ;
+    rdfs:label "Orders" .
+
+<http://example.org/valentine-lineage/test/Products> a rddl:Table ;
+    rdfs:label "Products" .
+
