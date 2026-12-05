@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evaluating Data Lineage Link Prediction with Valentine</title>
+<!-- Source of docs/Final_Report.pdf. Print: msedge --headless --print-to-pdf=../Final_Report.pdf final_report.html -->
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.5pt; line-height: 1.4; color: #1d1d1f; }
+  h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 6pt; }
+  h2 { font-size: 15pt; margin: 18pt 0 6pt; }
+  h3 { font-size: 12pt; margin: 12pt 0 4pt; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+  h3 + table, h3 + p, h2 + h3 { break-before: avoid; }
+  table, figure { break-inside: avoid; }
+  .sub { font-size: 13pt; font-weight: 600; margin: 4pt 0; }
+  p, li { text-align: left; margin: 0 0 6pt; }
+  code { font-family: Consolas, monospace; font-size: 8.5pt; color: #c7254e; background: #f6f6f4; padding: 0 2px; border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 8pt; font-size: 9pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #e3e2de; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f4f3ef; font-weight: 600; }
+  td.n, th.n { text-align: right; }
+  tr.best td { font-weight: 700; }
+  figure { margin: 6pt 0 10pt; page-break-inside: avoid; }
+  figure img { width: 100%; }
+  figcaption { font-size: 8.5pt; color: #555; }
+  .note { font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<h1>Evaluating Data Lineage Link Prediction with Valentine</h1>
+<div class="sub">Final Project Report</div>
+<p><b>Group 6 | Semantic Web and Social Networks project</b><br>
+<b>Authors:</b> Sema Sert, Yiğit Doğan, Alessandro Toro, Achraf Frigui<br>
+<b>Repository:</b> <code>github.com/semasertt/valentine-lineage</code></p>
+
+<h2>Executive summary</h2>
+<p>This project asks whether an off-the-shelf schema-matching library can recover missing table-level data-lineage links
+from database contents. The project evaluates Valentine on derived objects created from Microsoft Northwind scenarios,
+compares its matchers with simple baselines, and relates the results to the knowledge-graph/GNN approach described by
+Dutkiewicz, Misiorek, and Wrembel.</p>
+<p>The dataset was rebuilt as benchmark v2 after checks exposed serious problems in the original CSV exports. The new
+benchmark runs the reference paper’s scenario scripts in an emulator, covers selection, join, and union scenarios under
+three transformation families, and provides 205 evaluable links across 81 scenarios. The pipeline cleans the CSVs,
+constructs all 8,594 ordered candidate table pairs, scores their column correspondences with six Valentine
+configurations, aggregates column evidence into table scores, and evaluates rankings on a held-out set of 137 links.</p>
+<p>On held-out data, the best individual Valentine setting in the first iteration, Jaccard distance with mean aggregation,
+reached PR-AUC 0.204. A hand-written value-containment baseline reached 0.318. In the second iteration, stacking the 24
+matcher/aggregation scores with logistic regression and orienting links by the benchmark’s object-type order reached
+PR-AUC 0.408 (MRR 0.868), but that order is read from the naming convention (<code>vw_</code>, <code>Table_</code>,
+<code>##Temp</code>, <code>Final_</code>).</p>
+<p>The <b>final model</b> removes this dependency. It is one gradient-boosting ranker on features a database offers
+without names: value containment in both directions, table sizes, the catalog flag “original table”, the comparison of
+each pair with the other candidates of the same table, and Valentine’s 24 scores. Chosen by cross-validation on train
+only, it reaches held-out <b>PR-AUC 0.820, AUROC 0.992, Hits@1 0.881 and MRR 0.929</b>, and orients all 205 links
+correctly. The gain is stable (95% bootstrap interval 0.76–0.87; 0.78–0.91 when fitted on any one split), and every one
+of the nine tasks improves; unions with transformations remain the hardest (PR-AUC 0.63–0.64). Valentine’s scores add
+about 0.04 PR-AUC on top of the other features (0.776 without them). The predicted links are finally written as RDDL
+<code>tableDerivedFrom</code> triples and queried with SPARQL.</p>
+<p>The evidence supports a qualified conclusion: instance-level overlap is the key signal for ranking candidate lineage
+links, and a learned model on simple, name-free features recovers direction and most exact sources. Valentine is a
+useful but minor contributor in that model. Generalisation beyond this one synthetic database remains untested.</p>
+
+<h2>1. Problem, question, and scope</h2>
+<p>Data lineage describes how data objects are derived from other objects: a table may be copied, filtered, joined,
+unioned, or transformed. In real systems, lineage records may be absent or incomplete. Recovering a missing dependency is
+useful for tracing errors, auditing data, and understanding the impact of changes.</p>
+<p>The project question is: <b>Can Valentine, a general-purpose column-matching library, identify missing lineage links
+between database tables from their schemas and values, without training a lineage-specific model?</b> The target is a
+directed table-level relationship <code>source -&gt; target</code> (“target was derived from source”). Valentine itself
+produces column-pair correspondences, so the project must turn those into table-pair rankings and determine direction
+separately. In the final phase we also ask how far a small learned model on name-free features gets, with Valentine’s
+scores as one of its inputs.</p>
+<p>The scope is deliberately narrower than the RDDL paper’s full task. The input is exported Northwind CSV tables and a
+row-level lineage log. The evaluation target is a table-level link if at least one target row traces back to the source.
+Links passing through an unexported temporary object are bridged when both endpoint tables are available. The project
+does not build the paper’s full RDDL knowledge graph or train its GNN; it writes its own predicted links in the RDDL
+vocabulary.</p>
+<p>The project contributions evidenced in the repository are:</p>
+<ul>
+<li>An exploratory analysis of value and name evidence in lineage-related table pairs.</li>
+<li>A regenerated Northwind benchmark with scenario-level train, test, and multi splits, plus a validation against the
+paper’s original exports.</li>
+<li>A documented preprocessing and candidate-pair pipeline, including checks for lineage leakage and overlap across
+splits.</li>
+<li>A comparison of six Valentine configurations, four table-score aggregations, and three non-Valentine baselines.</li>
+<li>A second iteration evaluating table-name variants, matcher combination, stacking, direction signals, and link
+difficulty groups.</li>
+<li>A final model without the naming convention, with an ablation, stability checks, results for all nine tasks, and
+the predicted links as RDDL triples queried with SPARQL.</li>
+</ul>
+
+<h2>2. Research context</h2>
+<h3>2.1 Lineage as graph link prediction</h3>
+<p>The reference work models database structures and lineage in a knowledge graph. Its Relational Database Data Lineage
+(RDDL) ontology extends standard vocabularies, including PROV-O for provenance and CSVW for tabular data, with
+database-specific classes and relations. It represents tables, columns, rows, values, datatypes, constraints, query
+definitions, and executions. Lineage can be represented at table, column, row, and value level.</p>
+<p>The reference paper converts relational database information and row-level lineage logs into a graph, then predicts
+missing relationships with a path-based Siamese graph neural network. It reports high precision/recall and ranking
+results for row-derived-from links, including results across selection, join, and union tasks. Those metrics use a
+different prediction unit and negative-sampling protocol from this project, so the reported scores are contextual rather
+than directly comparable.</p>
+<h3>2.2 Schema matching and Valentine</h3>
+<p>Schema matching identifies columns that correspond across two tables. Schema-based methods rely on names and
+structure; instance-based methods rely on value overlap or distributions. Valentine offers several such methods through
+a shared interface. This project tests COMA (schema only and schema plus instances), Cupid, Similarity Flooding, Jaccard
+distance, and Distribution-based matching. These methods were designed for dataset discovery and matching, not
+specifically for lineage direction or provenance inference.</p>
+<p>The project also documents two adjacent lines of work: transformer-based inference from schema metadata (Brzeski and
+Roman) and Magneto, a more recent language-model-assisted schema-matching system. They frame alternatives but are not
+implemented or evaluated here.</p>
+
+<h2>3. Project development and data revision</h2>
+<h3>3.1 Milestones and correction</h3>
+<p>Milestone 1 (topic/literature/team) and Milestone 2 (dataset and exploratory analysis, 10/10) are complete; Milestone 3
+(tools and preprocessing) was completed but with preprocessing graded 0/3 and a data replacement required; Milestone 4
+(first experiment iteration) received 9.5/10; Milestone 5 (second iteration on benchmark v2, draft report and slides) has
+been submitted. Milestone 6 adds the final model, the stability and per-task analyses, and the RDDL/SPARQL output
+described in Sections 5.5 and 7.4–7.6.</p>
+<p>Milestones 2–4 used the reference repository’s ready-made CSV exports. The EDA and subsequent validation identified
+export and data-quality problems that could invalidate matching results: lineage-tracking IDs copied across objects,
+missing lineage-log edges, a column with a misleading header, empty target identifiers, broken text/encoding, a cursor
+that stopped early in some exports, split overlap, and only 30 evaluable links with no union scenarios. The milestone
+feedback explicitly asked the team to change the dataset. The original-export versions are retained in Git tags
+<code>milestone-3</code> and <code>milestone-4</code>; their numbers must not be mixed with benchmark-v2 results.</p>
+<h3>3.2 Benchmark v2 generation and validation</h3>
+<p>Benchmark v2 was generated on 28 November 2026 from the scenario scripts in the paper authors’ repository. It uses
+Microsoft’s Northwind database and the paper’s nine task families: selection, join, and union, each with no, linear, or
+non-linear transformations. Each split uses a separate database and 27 scenarios (three scenarios from each of the nine
+task families): scenarios 1–3 for <code>train</code>, 18–20 for <code>test</code>, and 4–6 for <code>multi</code>.
+Scenarios run sequentially within a split, as in the original tool.</p>
+<p>SQL Server was unavailable. The project implemented a T-SQL emulator using Python, DuckDB, and sqlglot to run the
+scenario scripts. All 180 scripts across the 20 scenarios per task execute without error. The generated benchmark was
+checked row by row against original SQL Server exports for the overlapping scenarios. The benchmark README reports
+reproduction of all Northwind rows except the known original encoding/line-break issues, all rows of the listed views,
+all derived-table rows except generated-ID differences caused by the original cursor truncation, all six test
+table-level links, and all 13 original train links plus three additional links present in the scenario script but missing
+in the exported log. Four nonlinear expressions using SQL Server <code>CHECKSUM</code>, and seeded <code>NEWID()</code> /
+fixed <code>GETDATE()</code>, are documented emulator differences; they do not change which tables are linked.</p>
+<p>The new export has clean UTF-8 and replaces embedded line breaks within values with spaces. It does not contain the
+tracking IDs that leaked lineage in the old exports. The preprocessing notebook reports zero leakage in v2 and zero
+held-out candidate pairs shared with train (excluding pairs among original Northwind tables, which are naturally common
+to each split).</p>
+<h3>3.3 Dataset inventory</h3>
+<table>
+<tr><th>Split</th><th class="n">Scenarios</th><th class="n">CSV objects</th><th class="n">Objects with rows</th><th class="n">Logged table links</th><th class="n">Evaluable links</th><th class="n">Bridged</th><th class="n">Candidate pairs</th></tr>
+<tr><td>Train</td><td class="n">27</td><td class="n">58</td><td class="n">56</td><td class="n">77</td><td class="n">68</td><td class="n">9</td><td class="n">3,080</td></tr>
+<tr><td>Test</td><td class="n">27</td><td class="n">58</td><td class="n">54</td><td class="n">81</td><td class="n">73</td><td class="n">8</td><td class="n">2,862</td></tr>
+<tr><td>Multi</td><td class="n">27</td><td class="n">58</td><td class="n">52</td><td class="n">71</td><td class="n">64</td><td class="n">7</td><td class="n">2,652</td></tr>
+<tr class="best"><td>Total</td><td class="n">81</td><td class="n">174 split-local files</td><td class="n">—</td><td class="n">229</td><td class="n">205</td><td class="n">24</td><td class="n">8,594</td></tr>
+</table>
+<p>Each split contains the 13 Northwind base tables. The counts above distinguish exported CSV objects from all objects
+named in the lineage graph: empty or unexported temporary objects can appear in the graph but cannot be matched as data
+tables. Six scenario outputs are empty because their filters select no Northwind rows; these are excluded from matching.
+The 205 evaluable links comprise 181 direct and 24 bridged links. Positive pairs are only 2.4% of all candidates, so
+accuracy would be misleading.</p>
+
+<h2>4. Exploratory analysis and preprocessing</h2>
+<h3>4.1 EDA findings</h3>
+<p>The EDA evaluates every ordered pair of usable tables and approximates the two signals available to matching. Its
+value-containment measure asks, for each target column, what share of its distinct values appears in the best source
+column; its name measure uses string similarity between column names.</p>
+<p>For benchmark v2, the median value score is 0.43 for true lineage pairs and 0.02 for unrelated pairs. The
+corresponding name medians are 0.59 and 0.45. Value evidence therefore separates true links from unrelated pairs more
+clearly than names do, while still overlapping substantially with difficult negatives (reverse links, indirect
+ancestors, and sibling tables).</p>
+<p>Across the target columns profiled in the notebook, 299 had the same name and values as a source column, 180 were
+renamed but retained values, and 784 had changed values. Thus value/name evidence is absent or weakened for many computed
+or transformed columns. Unions are especially difficult by this measure: 85–95% of their columns have changed values.
+Small integer keys also create accidental containment: 19% of unrelated pairs have at least one fully contained best
+column. A direction comparison based on value scores is correct for 149 of 205 true links, confirming that similarity
+alone does not reliably establish which object came first.</p>
+<h3>4.2 Preprocessing</h3>
+<p><code>lineage_data.py</code> loads the benchmark’s semicolon-delimited CSVs, normalises object names so file and log
+names align, reads values as strings, and constructs the table-level graph from the row-level log. Empty temporary
+tables are not matchable; paths through them are bridged to yield observable endpoint pairs.</p>
+<p><code>preprocessing.py</code> then repairs broken rows when present, conditionally corrects known mislabelled columns,
+removes non-data columns, normalises values, labels all ordered candidate pairs, records hard-negative categories, and
+builds raw/base/neutral table-name variants. For v2 specifically, the notebook records zero broken rows merged and zero
+mislabelled columns corrected. It removes six binary image columns across the three splits and zero lineage-bookkeeping
+columns. It rewrites 34,888 values to standardise whitespace, numeric spellings, and midnight timestamps. Of 205 true
+links, 46 have a changed value-containment score after normalisation, all increasing; the lineage median remains 0.43,
+while the unrelated-pair median moves from 0.02 to 0.03.</p>
+<p>Ground-truth labels distinguish direct or bridged lineage, reverse direction, indirect ancestry, sibling derivations,
+unlogged objects, and unrelated pairs. Preprocessing produces 8,594 ordered pairs: 3,080 train, 2,862 test, and 2,652
+multi. The <code>leak_check</code> output is empty for v2, and the split check reports no held-out derived pair also
+present in train.</p>
+
+<h2>5. Technical method</h2>
+<h3>5.1 Pipeline</h3>
+<p>The implemented flow is: benchmark CSVs and row-level log -&gt; loader and preprocessing -&gt; all ordered
+source/target table pairs -&gt; Valentine column-pair scores -&gt; best score per target column -&gt; table-pair
+aggregation -&gt; ensemble or learned ranker -&gt; ranking and threshold evaluation -&gt; predicted links as RDDL triples.
+The source table is passed first to Valentine; all table rows are used (<code>instance_sample_size=None</code>). Column
+scores are cached so subsequent analysis can reuse them.</p>
+<h3>5.2 Matchers and aggregation</h3>
+<p>Six configurations are evaluated: COMA schema-only; COMA schema plus instances; Cupid; Similarity Flooding; Jaccard
+distance; and Distribution-based. The first four are primarily schema-oriented except COMA with instances; Jaccard and
+Distribution-based use instance values. For each target column, the method keeps the maximum score over source columns
+(or zero if no column match is returned), then computes four table-level aggregates:</p>
+<ul>
+<li><code>max</code>: strongest single target-column match;</li>
+<li><code>top3</code>: mean of the three strongest target-column scores;</li>
+<li><code>mean</code>: mean over all target columns;</li>
+<li><code>coverage</code>: fraction of target columns whose score is at least 0.5.</li>
+</ul>
+<p><code>max</code> can rescue a join source that contributes just one column, but is vulnerable to spurious shared keys.
+<code>mean</code> and <code>top3</code> reward broader correspondence but can dilute evidence from a small source joined
+into a wide target.</p>
+<p>The second iteration tests a weighted mean/max blend, unweighted matcher averages, and stacking. Stacking is logistic
+regression over 24 matcher-by-aggregation scores. It is class-balanced and regularised; <code>C</code> is chosen by
+grouped cross-validation on train, keeping candidate sources for one target together. The notebook selects
+<code>C=0.01</code>. It is fit on the 68 positive train links.</p>
+<h3>5.3 Direction in the second iteration</h3>
+<p>The first iteration compares the score of <code>A -&gt; B</code> with <code>B -&gt; A</code>; this is often tied. The
+second iteration considers score asymmetry, row counts, and object-type order. A weaker catalog prior treats original
+Northwind tables as preceding derived objects. The full type order is original table &lt; view &lt; derived table &lt;
+temporary &lt; final. Pairs whose voted direction is reverse are demoted to score zero. The full order is available
+through benchmark naming conventions, so this is a benchmark-specific prior; the final model (Section 5.5) does without
+it.</p>
+<h3>5.4 Runtime and implementation details</h3>
+<p>The notebook records about 14.3 minutes for six configurations over 8,594 pairs in its run; a later full recomputation on
+the same laptop took about 48 minutes (Distribution-based 27 minutes, Similarity Flooding 13), so runtime depends on
+machine load and cache state. A compatibility patch in <code>matching.py</code> supplies a valid CBC seed, disables solver
+preprocessing, and falls back to HiGHS for Distribution-based cases where CBC fails. Rerunning the matching from scratch
+reproduces the second-iteration numbers (PR-AUC 0.408, MRR 0.868).</p>
+<h3>5.5 Final model: a learned ranker without table names</h3>
+<p>The second iteration left three weaknesses: direction came from the naming convention; every pair was scored on its
+own, although a derived table usually has one or two real sources among about 40 candidates; and the stacking model was
+linear on Valentine scores only. The final model (<code>src/features.py</code>,
+<code>notebooks/06_final_model.ipynb</code>) addresses all three with one learned model on pair features that a database
+offers without names:</p>
+<ul>
+<li><b>Value features (15):</b> for <code>A -&gt; B</code>, how much of B is found in A (forward) and of A in B
+(backward), summarised per table pair as mean, max, top-3, share of copied columns and a mean weighted by the number of
+distinct values; their difference (asymmetry) indicates direction, since a derived table is found in its source more
+than the other way round.</li>
+<li><b>Size (2):</b> log ratios of the row and column counts of target and source.</li>
+<li><b>Catalog (2):</b> whether source and target are base tables of the original schema (never derived), a flag every
+database catalog provides.</li>
+<li><b>Relative features (24):</b> each pair’s score minus the best score of all candidate sources of the same target, and
+its rank among them; the same per source. No labels are used.</li>
+<li><b>Valentine (24 + 48):</b> the 24 matcher-by-aggregation scores and relative versions of their mean and top-3
+scores.</li>
+</ul>
+<p>Logistic regression (C = 0.1, 1) and histogram gradient boosting (depth 2, 3; 200 iterations, learning rate 0.05,
+class-balanced) are compared by 4-fold cross-validation on train, folds grouped by target table. Gradient boosting with
+depth 3 is chosen for both feature sets (CV PR-AUC 0.756 without and 0.806 with Valentine, against 0.73 for the best
+logistic regression). The decision threshold is chosen on out-of-fold train scores, because the fitted model is almost
+perfect on its own training pairs. Held-out data are used only for reporting.</p>
+
+<h2>6. Evaluation protocol and metrics</h2>
+<p>All model/configuration choices and decision thresholds use <code>train</code>. The <code>test</code> and
+<code>multi</code> splits are held out and are reported together for the headline results: 137 positive links and 5,514
+candidate pairs. Valentine is not trained in the first iteration; the second-iteration logistic regression and the final
+model are trained only on train.</p>
+<p>The project reports:</p>
+<ul>
+<li><b>PR-AUC / average precision</b> and <b>AUROC</b> over all candidate pairs. PR-AUC is more informative with only
+2.4% positive pairs.</li>
+<li><b>Hits@k</b> and <b>MRR</b>: for each derived target, rank candidate sources; a pessimistic tie policy prevents tied
+zero scores from receiving credit.</li>
+<li><b>Precision, recall, and F1</b> for links above a threshold chosen on train and applied unchanged to held-out data.</li>
+<li>A paper-style <b>Hits@10</b> computed by ranking each positive against repeated random samples of 50 or 100 negative
+pairs. This only approximates the paper protocol.</li>
+<li>For the final model: a feature-group ablation, <b>stability</b> under split rotation and 1,000 bootstrap resamples of
+held-out targets, and results for each of the <b>nine tasks</b>.</li>
+</ul>
+<p>The baselines are random ranking, table-name similarity without object-type prefixes, and a hand-written
+value-containment score. The containment baseline averages, for each target column, its best value overlap with a source
+column. It is a useful check on whether Valentine adds value over a simple direct measure.</p>
+
+<h2>7. Results</h2>
+<h3>7.1 First iteration</h3>
+<table>
+<tr><th>Held-out method</th><th class="n">PR-AUC</th><th class="n">AUROC</th><th class="n">Hits@1</th><th class="n">Hits@3</th><th class="n">MRR</th></tr>
+<tr><td>Random ranking</td><td class="n">0.026</td><td class="n">0.499</td><td class="n">0.030</td><td class="n">0.091</td><td class="n">0.116</td></tr>
+<tr><td>Table-name similarity</td><td class="n">0.059</td><td class="n">0.547</td><td class="n">0.143</td><td class="n">0.274</td><td class="n">0.245</td></tr>
+<tr><td>Value-containment baseline</td><td class="n"><b>0.318</b></td><td class="n"><b>0.893</b></td><td class="n">0.583</td><td class="n">0.917</td><td class="n">0.752</td></tr>
+<tr><td>Valentine Jaccard + mean</td><td class="n">0.204</td><td class="n">0.853</td><td class="n">0.536</td><td class="n">0.845</td><td class="n">0.697</td></tr>
+<tr><td>Valentine COMA schema + instances + mean</td><td class="n">0.196</td><td class="n">0.789</td><td class="n">0.595</td><td class="n">0.786</td><td class="n">0.722</td></tr>
+<tr><td>Valentine Distribution-based + mean</td><td class="n">0.185</td><td class="n">0.821</td><td class="n"><b>0.690</b></td><td class="n">0.893</td><td class="n"><b>0.793</b></td></tr>
+<tr><td>Valentine COMA schema-only + mean</td><td class="n">0.137</td><td class="n">0.687</td><td class="n">0.286</td><td class="n">0.571</td><td class="n">0.460</td></tr>
+<tr><td>Train-selected COMA schema + instances + top3</td><td class="n">0.185</td><td class="n">0.836</td><td class="n">0.548</td><td class="n">0.810</td><td class="n">0.697</td></tr>
+</table>
+<p>Instance-oriented matchers outperform schema-only variants on PR-AUC. Jaccard + mean is the first-iteration reference
+in later notebooks. The train-selected configuration (COMA with instances + top3) is close but has held-out PR-AUC
+0.185. The simple containment baseline beats every individual Valentine configuration on PR-AUC, indicating that
+Valentine’s principal value here is a general matching framework and interpretable column correspondences, not a stronger
+single value signal.</p>
+<p>At the threshold selected for the train-best COMA + top3 configuration, held-out precision is 0.236 and recall 0.409.
+Of 289 above-threshold non-links, 119 are siblings, 93 reverse pairs, 14 indirect pairs, and 63 unrelated pairs; 109
+contain a small-integer key match. About 51% of all predictions are within the same lineage chain, but exact-link
+precision is much lower. The selected score gets the direction right for only 6 of 205 links, ties on 177, and is wrong
+on 22. Links where a source contributes only one or two columns to a wide join or union are among the lowest-scored
+cases.</p>
+<h3>7.2 Second iteration</h3>
+<table>
+<tr><th>Held-out system</th><th class="n">PR-AUC</th><th class="n">AUROC</th><th class="n">Hits@1</th><th class="n">Hits@3</th><th class="n">MRR</th></tr>
+<tr><td>First iteration: Jaccard + mean</td><td class="n">0.204</td><td class="n">0.853</td><td class="n">0.536</td><td class="n">0.845</td><td class="n">0.697</td></tr>
+<tr><td>Hybrid mean/max</td><td class="n">0.204</td><td class="n">0.853</td><td class="n">0.536</td><td class="n">0.845</td><td class="n">0.697</td></tr>
+<tr><td>Average of six matchers</td><td class="n">0.197</td><td class="n">0.805</td><td class="n">0.667</td><td class="n">0.905</td><td class="n">0.787</td></tr>
+<tr><td>Stacking on 24 scores</td><td class="n">0.241</td><td class="n">0.878</td><td class="n">0.643</td><td class="n">0.929</td><td class="n">0.786</td></tr>
+<tr><td>Stacking + catalog direction</td><td class="n">0.303</td><td class="n">0.907</td><td class="n">0.643</td><td class="n">0.929</td><td class="n">0.786</td></tr>
+<tr class="best"><td>Stacking + full object-type direction</td><td class="n">0.408</td><td class="n">0.945</td><td class="n">0.774</td><td class="n">0.964</td><td class="n">0.868</td></tr>
+</table>
+<p>Averaging all six matchers did not improve PR-AUC. Stacking improved PR-AUC from 0.204 to 0.241 and Hits@3 from 0.845
+to 0.929. A hybrid mean/max aggregation did not consistently help; the train-selected Jaccard blend was pure mean.
+Table-name changes had little effect on matchers: COMA and Jaccard scores are identical across raw, base, and neutral
+names; Cupid changed 16 of 8,594 scores, and Similarity Flooding and Distribution-based changes were small in PR-AUC.</p>
+<p>Direction is a major driver of this result. Score-only orientation is correct on 129/205 links. Catalog-only
+original-versus-derived order is correct on 157 links, undecided on 48, and never wrong. Full object-type order is
+correct on 205/205. For stacking, catalog direction raises PR-AUC from 0.241 to 0.303; full type direction raises it to
+0.408. At its train threshold (0.836) this system produces 80 held-out pairs, with precision 0.525, recall 0.307, F1
+0.387.</p>
+<h3>7.3 Difficulty groups (second iteration)</h3>
+<p>The second notebook’s interim difficulty grouping labels a target with two or more logged sources as a “join”; since
+union targets also have multiple sources, this group combines join and union scenarios. It reports 130 links in that
+group, 46 “fewer rows,” 5 “same rows,” and 24 bridged links. Under that grouping, Hits@3 of the second-iteration system
+is 0.52 for joins/unions, 1.00 for fewer-row cases, 1.00 for same-row cases, and 0.96 Hits@1 for bridged links. The
+nine-task analysis of the final model in Section 7.5 replaces this grouping.</p>
+
+<h3>7.4 Final model</h3>
+<table>
+<tr><th>Held-out system</th><th class="n">PR-AUC</th><th class="n">AUROC</th><th class="n">Hits@1</th><th class="n">Hits@3</th><th class="n">MRR</th></tr>
+<tr><td>Value containment (no Valentine)</td><td class="n">0.318</td><td class="n">0.893</td><td class="n">0.583</td><td class="n">0.917</td><td class="n">0.752</td></tr>
+<tr><td>First iteration: Jaccard + mean</td><td class="n">0.204</td><td class="n">0.853</td><td class="n">0.536</td><td class="n">0.845</td><td class="n">0.697</td></tr>
+<tr><td>Second iteration: stacking + type direction (uses names)</td><td class="n">0.408</td><td class="n">0.945</td><td class="n">0.774</td><td class="n">0.964</td><td class="n">0.868</td></tr>
+<tr><td>Final model without Valentine scores</td><td class="n">0.776</td><td class="n">0.989</td><td class="n">0.857</td><td class="n">0.976</td><td class="n">0.918</td></tr>
+<tr class="best"><td>Final model with Valentine scores</td><td class="n">0.820</td><td class="n">0.992</td><td class="n">0.881</td><td class="n">0.964</td><td class="n">0.929</td></tr>
+</table>
+<figure><img src="../figures/fin_01_systems.png" alt="Held-out PR-AUC and MRR of all systems">
+<figcaption>Figure 1. Held-out PR-AUC and MRR of the systems of the three iterations (notebook 06, section 3).</figcaption></figure>
+<p>The final model doubles the PR-AUC of the second iteration (0.408 -&gt; 0.820) and raises MRR from 0.868 to 0.929,
+<b>without using table names</b>. Without Valentine’s scores the same model reaches 0.776, so most of the gain comes from
+the new features and the non-linear model, and Valentine adds about 0.04.</p>
+<p><b>Ablation.</b> Refitting the model without one feature group at a time: without the catalog flag PR-AUC drops to
+0.700, without the size features to 0.771, without Valentine’s scores to 0.797; the value and relative groups are
+partly redundant with each other (0.810 and 0.818 without them). Valentine’s 24 scores alone, in the same gradient-boosting
+model, give 0.411, the level of the second iteration: the model type is not what makes the difference, the features
+are.</p>
+<p><b>Direction.</b> For all 205 true links the final model scores <code>A -&gt; B</code> higher than the reverse pair,
+without the naming convention (value containment alone: 147 correct, 41 wrong). Value asymmetry, sizes and the catalog
+flag replace the object-type order.</p>
+<p><b>Stability.</b> Fitted on one split and evaluated on each other split, PR-AUC ranges from 0.778 to 0.910 and MRR from
+0.901 to 0.977. A 1,000-resample bootstrap over held-out target tables gives a 95% interval of 0.76–0.87 for PR-AUC
+(0.71–0.83 without Valentine), well above the interval of the second iteration (0.34–0.50).</p>
+<p><b>Threshold.</b> At the threshold chosen on out-of-fold train scores (0.599), the model predicts 145 held-out links
+with precision 0.710, recall 0.752 and F1 0.73; 79% of the predicted pairs lie in a true lineage chain. Of the 42 false
+positives, 23 are unrelated pairs, 11 indirect ancestors, 7 siblings and 1 reverse pair. For 10 of 84 held-out targets
+the true source is not ranked first.</p>
+
+<h3>7.5 Results per task</h3>
+<p>Benchmark v2 labels every derived object with its task (<code>benchmark_v2/scenarios.csv</code>); a link belongs to
+the task of its target, and PR-AUC is computed over all candidate sources of the targets of that task (held-out
+splits).</p>
+<table>
+<tr><th>Task</th><th class="n">Links</th><th class="n">PR-AUC iter. 1</th><th class="n">PR-AUC final</th><th class="n">Hits@1 final</th><th class="n">MRR iter. 1</th><th class="n">MRR final</th></tr>
+<tr><td>selection, no transformation</td><td class="n">18</td><td class="n">0.47</td><td class="n">0.81</td><td class="n">0.72</td><td class="n">0.68</td><td class="n">0.82</td></tr>
+<tr><td>selection, linear</td><td class="n">16</td><td class="n">0.76</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">0.82</td><td class="n">1.00</td></tr>
+<tr><td>selection, non-linear</td><td class="n">14</td><td class="n">0.41</td><td class="n">0.98</td><td class="n">0.86</td><td class="n">0.70</td><td class="n">0.93</td></tr>
+<tr><td>join, no transformation</td><td class="n">15</td><td class="n">0.18</td><td class="n">0.74</td><td class="n">0.83</td><td class="n">0.42</td><td class="n">0.92</td></tr>
+<tr><td>join, linear</td><td class="n">15</td><td class="n">0.30</td><td class="n">0.95</td><td class="n">1.00</td><td class="n">0.55</td><td class="n">1.00</td></tr>
+<tr><td>join, non-linear</td><td class="n">21</td><td class="n">0.27</td><td class="n">0.80</td><td class="n">1.00</td><td class="n">0.44</td><td class="n">1.00</td></tr>
+<tr><td>union, no transformation</td><td class="n">14</td><td class="n">0.67</td><td class="n">0.88</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr>
+<tr><td>union, linear</td><td class="n">12</td><td class="n">0.33</td><td class="n">0.64</td><td class="n">0.83</td><td class="n">0.81</td><td class="n">0.92</td></tr>
+<tr><td>union, non-linear</td><td class="n">12</td><td class="n">0.24</td><td class="n">0.63</td><td class="n">0.83</td><td class="n">0.67</td><td class="n">0.88</td></tr>
+</table>
+<figure><img src="../figures/fin_02_per_task.png" alt="PR-AUC per task, first iteration and final model">
+<figcaption>Figure 2. Held-out PR-AUC per task, first iteration and final model (notebook 06, section 7).</figcaption></figure>
+<p>Every task improves. Selections and joins with transformations are now found almost perfectly (PR-AUC 0.95–1.00
+except non-linear joins, 0.80). Unions with transformations stay the hardest (0.63–0.64), as the EDA predicted: a union
+table mixes the rows of several sources and keeps few of their values unchanged.</p>
+
+<h3>7.6 Predicted links as RDDL triples and SPARQL queries</h3>
+<p><code>src/rddl.py</code> writes the links the final model predicts (score above the train threshold) in the vocabulary
+of the reference paper: <code>&lt;derived&gt; rddl:tableDerivedFrom &lt;source&gt;</code>, where
+<code>rddl:tableDerivedFrom</code> is a sub-property of <code>prov:wasDerivedFrom</code> with domain and range
+<code>rddl:Table</code>. Each predicted link also carries its score through RDF reification (<code>rdf:Statement</code>
+with <code>vl:score</code>). The held-out graph, <code>results/predicted_lineage.ttl</code>, has 1,082 triples and 145
+<code>tableDerivedFrom</code> links.</p>
+<p>Upstream lineage (“which tables does this report come from?”) and impact analysis (“which tables depend on this
+one?”) are single SPARQL property-path queries, e.g. <code>?table rddl:tableDerivedFrom+ ?upstream</code>. Compared with
+the true ancestors of the 84 held-out derived tables, the upstream query run on the predicted graph alone reaches
+precision 0.75 and recall 0.77, and answers 33 of 84 tables exactly. Errors in single links propagate along the chain,
+so this is a harder test than the link metrics.</p>
+
+<h3>7.7 Sampled-negative comparison with the paper</h3>
+<table>
+<tr><th>System</th><th class="n">Hits@10 vs 50 negatives</th><th class="n">Hits@10 vs 100 negatives</th></tr>
+<tr><td>Value containment (no Valentine)</td><td class="n">0.80</td><td class="n">0.64</td></tr>
+<tr><td>First iteration: Jaccard + mean</td><td class="n">0.70</td><td class="n">0.53</td></tr>
+<tr><td>Second iteration (uses names)</td><td class="n">0.93</td><td class="n">0.79</td></tr>
+<tr class="best"><td>Final model</td><td class="n">0.99</td><td class="n">0.99</td></tr>
+</table>
+<p>The reference RDDL GNN reports row-level Hits@10 (0.68, against 4,000 negatives), PR-AUC 0.92 and precision/recall
+0.91/0.90, averaged across the nine tasks. Since this project evaluates table-level links, all candidate pairs, and a
+much smaller negative sample, these figures cannot support a direct claim that one method outperforms the other.</p>
+
+<h2>8. Interpretation, limitations, and next work</h2>
+<h3>8.1 What the results establish</h3>
+<p>Benchmark v2 and the pipeline provide a more credible evaluation than the original exports. Value overlap ranks
+lineage candidates well above random, but on its own it does not reliably give direction or separate true sources from
+reverse pairs, siblings and ancestors. A learned model on name-free features — value containment in both directions,
+table sizes, the catalog flag and the comparison with competing candidates — solves direction on this benchmark and
+doubles the PR-AUC of the second iteration, and the gain is stable across splits and resamples.</p>
+<p>For the research question the answer is qualified. Valentine’s instance-based matchers find lineage evidence (PR-AUC
+0.20 against 0.03 at random), but a simple containment score is stronger than any single matcher, and in the final model
+Valentine contributes about 0.04 PR-AUC. Its main value is as a general matching framework with interpretable column
+correspondences, one signal among several.</p>
+<h3>8.2 Limitations</h3>
+<ul>
+<li><b>Synthetic and narrow data:</b> only Northwind plus the reference scenarios is evaluated; external databases and
+real operational lineage are not tested.</li>
+<li><b>Emulated SQL execution:</b> validation is substantial, but DuckDB/sqlglot emulation differs from SQL Server for
+documented value-generation details.</li>
+<li><b>Table-level target:</b> row-, column-, and value-level lineage are not predicted, despite the RDDL ontology
+supporting finer levels.</li>
+<li><b>Small training set:</b> the final model is fitted on 68 positive links of one split; split rotation shows stable
+results, but only within this benchmark.</li>
+<li><b>Catalog flag:</b> the most useful feature group marks the base tables of the original schema; a real catalog
+offers it, but the benchmark makes it unusually clean.</li>
+<li><b>Hard tasks:</b> unions with transformations remain at PR-AUC 0.63–0.64.</li>
+<li><b>No direct GNN comparison:</b> output level, graph construction, candidate set, and negative sampling differ.</li>
+</ul>
+<h3>8.3 Work still open</h3>
+<p>The remaining project steps are to freeze the final numbers (22 December), confirm that all notebooks run
+top-to-bottom from a fresh clone, and tag the final code. Beyond the project, the natural next steps are a test on another
+database with real catalog metadata, column-level links (which RDDL also supports), and adding the predicted triples to
+the paper’s knowledge graph so that the GNN and the matching-based ranker can be combined.</p>
+
+<h2>9. Reproducibility and repository map</h2>
+<p>The project README specifies Python 3.12–3.14 and <code>pip install -r requirements.txt</code>; SQL Server is not
+required for normal analysis. To rebuild the processed data, run notebook 03. Then run notebook 04 for matching and
+first-iteration evaluation, notebook 05 for the second iteration, and notebook 06 for the final model, the stability and
+per-task analyses and the RDDL graph. Notebooks 05 and 06 need score caches for raw, neutral, and base table names; if
+absent, <code>src/matching.py --names raw|neutral|base</code> computes them. Full matching may take tens of minutes
+depending on machine and cache state. Benchmark generation itself needs the reference scenario scripts and Northwind SQL
+input plus DuckDB and sqlglot.</p>
+<table>
+<tr><th>Project area</th><th>Main files</th></tr>
+<tr><td>Overview and status</td><td><code>README.md</code>, <code>plan.md</code></td></tr>
+<tr><td>Data generation and protocol</td><td><code>benchmark_v2/README.md</code>, <code>benchmark_v2/generator/</code>, <code>benchmark_v2/scenarios.csv</code>, <code>summary.csv</code></td></tr>
+<tr><td>Data loading and EDA</td><td><code>src/lineage_data.py</code>, <code>src/eda.py</code>, <code>notebooks/01_eda.ipynb</code></td></tr>
+<tr><td>Tool demonstrations and cleaning</td><td><code>notebooks/02_tools_intro.ipynb</code>, <code>src/preprocessing.py</code>, <code>notebooks/03_preprocessing.ipynb</code></td></tr>
+<tr><td>Matchers and first evaluation</td><td><code>src/matching.py</code>, <code>src/evaluation.py</code>, <code>notebooks/04_experiments.ipynb</code></td></tr>
+<tr><td>Ensembles and direction</td><td><code>src/combination.py</code>, <code>src/scenarios.py</code>, <code>notebooks/05_second_iteration.ipynb</code></td></tr>
+<tr><td>Final model and RDDL output</td><td><code>src/features.py</code>, <code>src/rddl.py</code>, <code>notebooks/06_final_model.ipynb</code></td></tr>
+<tr><td>Committed numeric outputs</td><td><code>results/metrics_baselines.csv</code>, <code>metrics_second_iteration.csv</code>, <code>metrics_ranking.csv</code>, <code>metrics_threshold.csv</code>, <code>metrics_final.csv</code>, <code>predicted_lineage.ttl</code></td></tr>
+<tr><td>Reports and figures</td><td><code>docs/Final_Report.pdf</code> (source <code>docs/report/final_report.html</code>), <code>docs/eda_report.pdf</code>, <code>docs/report_draft.pdf</code>, <code>docs/figures/</code></td></tr>
+</table>
+
+<h2>References</h2>
+<ol>
+<li>Dutkiewicz, J., Misiorek, P., and Wrembel, R. <i>Relational Database Data Lineage Ontology</i>. arXiv:2605.16068, 2026. Project reference includes ontology, benchmark and data repository.</li>
+<li>Dutkiewicz, J., Misiorek, P., and Wrembel, R. <i>Data Lineage Discovery in Databases Based on Knowledge Graph Link Prediction</i>. EDBT/ICDT 2026 Workshops, CEUR Workshop Proceedings 4192, 2026.</li>
+<li>Koutras, C. et al. <i>Valentine: Evaluating Matching Techniques for Dataset Discovery</i>. IEEE ICDE 2021, pp. 468–479. DOI: 10.1109/ICDE51399.2021.00047.</li>
+<li>Do, H.-H. and Rahm, E. <i>COMA – A System for Flexible Combination of Schema Matching Approaches</i>. VLDB 2002, pp. 610–621.</li>
+<li>Madhavan, J., Bernstein, P. A., and Rahm, E. <i>Generic Schema Matching with Cupid</i>. VLDB 2001, pp. 49–58.</li>
+<li>Melnik, S., Garcia-Molina, H., and Rahm, E. <i>Similarity Flooding: A Versatile Graph Matching Algorithm and its Application to Schema Matching</i>. IEEE ICDE 2002, pp. 117–128.</li>
+<li>Zhang, M. et al. <i>Automatic Discovery of Attributes in Relational Databases</i>. ACM SIGMOD 2011, pp. 109–120.</li>
+<li>Lebo, T., Sahoo, S., and McGuinness, D. <i>PROV-O: The PROV Ontology</i>. W3C Recommendation, 2013.</li>
+<li>Tennison, J., Kellogg, G., and Herman, I. <i>Model for Tabular Data and Metadata on the Web</i>. W3C Recommendation, 2015.</li>
+<li>Brzeski, M. and Roman, A. <i>Inferring Missing Data Lineage Links from Schema Metadata Using Transformer-Based Models</i>. AIDB @ VLDB 2025.</li>
+<li>Liu, Y. et al. <i>Magneto: Combining Small and Large Language Models for Schema Matching</i>. PVLDB 18(8), 2025, pp. 2681–2694. DOI: 10.14778/3742728.3742757.</li>
+<li>Microsoft. <i>Northwind and pubs sample databases for SQL Server</i>. Sample database scripts, repository cited by benchmark documentation.</li>
+</ol>
+<p class="note"><b>Source-of-truth note:</b> numeric claims in this report were taken from the benchmark-v2 README,
+notebooks 01–06, <code>results/metrics_baselines.csv</code>, <code>results/metrics_second_iteration.csv</code>,
+<code>results/metrics_threshold.csv</code>, <code>results/metrics_final.csv</code>, and the project plan. Older PDF drafts
+and milestone presentations still contain the original-export results; they were used only to understand project history
+and were not used for current headline metrics.</p>
+</body>
+</html>
