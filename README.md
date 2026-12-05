@@ -330,7 +330,7 @@ python matching.py --names base
 
 Figures: [`docs/figures/it2_*.png`](docs/figures/). Metrics: `results/metrics_second_iteration.csv`.
 
-The **draft technical report** is [`docs/report_draft.pdf`](docs/report_draft.pdf) (LaTeX source in [`docs/report/`](docs/report/)). Parts that are still to be written are marked with TODO boxes; who does what is in [`plan.md`](plan.md).
+The **draft technical report** of Milestone 5 is [`docs/report_draft.pdf`](docs/report_draft.pdf) (LaTeX source in [`docs/report/`](docs/report/)). The final report replaces it: [`docs/Final_Report.pdf`](docs/Final_Report.pdf).
 
 ## 🏁 Final model
 
@@ -339,7 +339,7 @@ rule-based direction (which relied on the benchmark's naming convention) by **on
 that use no table names** ([`src/features.py`](src/features.py)): value containment in both directions, table
 sizes, the catalog flag "base table of the original schema", each score compared with the other candidates of the
 same target, and Valentine's 24 scores. Gradient boosting is chosen over logistic regression by cross-validation
-on `train`. It needs the cached column scores of `python matching.py --names raw` (about 50 minutes).
+on `train`. It needs the cached column scores of `python matching.py --names raw` (about 15–50 minutes).
 
 | System (held-out) | PR-AUC | AUROC | Hits@1 | Hits@3 | MRR |
 |---|---|---|---|---|---|
@@ -352,7 +352,7 @@ on `train`. It needs the cached column scores of `python matching.py --names raw
 - All 205 link directions are right without names; fitted on any one split the model reaches PR-AUC 0.78-0.91 on
   the others.
 - Valentine adds about 0.04 PR-AUC to the other features; the catalog flag and the table sizes matter most.
-- Every task of the paper improves; unions with transformations stay the hardest (PR-AUC 0.63-0.64).
+- Every task of the paper improves in PR-AUC; unions with transformations stay the hardest (PR-AUC 0.63-0.64).
 - **Semantic Web part** ([`src/rddl.py`](src/rddl.py)): the predicted links are written as RDDL
   `rddl:tableDerivedFrom` triples (`results/predicted_lineage.ttl`) and queried with SPARQL
   (`rddl:tableDerivedFrom+` for upstream / downstream lineage).
@@ -370,6 +370,29 @@ The submitted version is the tag [`final`](https://github.com/semasertt/valentin
 | Final presentation (PPTX, 14 slides) | [Valentine for Data Lineage Discovery - Milestone 6.pptx](https://github.com/semasertt/valentine-lineage/blob/final/docs/Valentine%20for%20Data%20Lineage%20Discovery%20-%20Milestone%206.pptx) |
 | Final model notebook | [notebooks/06_final_model.ipynb](https://github.com/semasertt/valentine-lineage/blob/final/notebooks/06_final_model.ipynb) |
 | Code | [repository at `final`](https://github.com/semasertt/valentine-lineage/tree/final) |
+
+### Reproduce all results
+
+From a fresh clone with the virtual environment active (see [Installation](#-installation)), in this order:
+
+```cmd
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace 03_preprocessing.ipynb
+cd ..\src
+python matching.py --names raw
+python matching.py --names neutral
+python matching.py --names base
+cd ..\notebooks
+jupyter nbconvert --to notebook --execute --inplace 04_experiments.ipynb 05_second_iteration.ipynb 06_final_model.ipynb
+```
+
+1. `03_preprocessing` writes the cleaned tables and candidate pairs to `data/processed/` (about 45 seconds).
+2. Each matching run takes about 15–50 minutes and is cached in `results/`; `raw` is needed by notebooks 04–06,
+   `neutral` and `base` only by notebook 05 (table names on/off).
+3. Notebooks 04–06 then take a few minutes and rewrite the metric tables in [`results/`](results/) and the figures
+   in [`docs/figures/`](docs/figures/).
+
+The notebooks are committed with their outputs, so all results can also be read on GitHub without running anything.
 
 Earlier milestones: [`milestone-3`](https://github.com/semasertt/valentine-lineage/tree/milestone-3),
 [`milestone-4`](https://github.com/semasertt/valentine-lineage/tree/milestone-4), draft report of Milestone 5:
