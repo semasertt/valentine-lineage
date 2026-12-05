@@ -76,9 +76,40 @@ work below.
 
 ## Milestone 5: what is left (due 14.12)
 
-Team: **Sema** (code), **Alessandro** (report), **Achraf** (presentation). Start with `git pull`. Everyone works
-in parallel from today: the new numbers and figures are already in the repo; only Sema's extra result (task S3)
-comes later, on 09.12. Kanban: [`docs/kanban_m5.png`](docs/kanban_m5.png) (made by `docs/kanban.py`).
+Team: **Sema** (code), **Alessandro** (report), **Achraf** (presentation). Start with `git pull`. Kanban:
+[`docs/kanban_m5.png`](docs/kanban_m5.png) (made by `docs/kanban.py`).
+
+### Who edits which file
+
+Only the owner changes a file. If you find a mistake in someone else's file, tell the owner (group chat), do not fix
+it yourself: this way nobody overwrites another person's work and we get no merge conflicts.
+
+| Owner | Files and pages they change | Everyone else |
+|---|---|---|
+| **Sema** | `src/`, `notebooks/`, `results/`, `docs/figures/` (made by the notebooks), `README.md`, `plan.md`, `docs/kanban.py`, `docs/kanban_m5.png`, `docs/eda_report.pdf` | read only |
+| **Alessandro** | `docs/report/report.tex`, `docs/report/refs.bib`, `docs/report/pipeline.tex`, `docs/report_draft.pdf`; course document: **Milestone 3** fields | read only |
+| **Achraf** | the Milestone 5 slides (Google Slides, not in the repo); course document: **Milestone 5** fields | read only |
+
+Commit only your own files (`git add <your files>`, never `git add -A`), and run `git pull` before you start and
+before you push.
+
+### Do the report and the presentation have to wait for the code?
+
+**No, start today.** The code work that changes numbers is finished: every number and figure in `results/` and
+`docs/figures/` is already the new, final one. Sema's tasks S1, S2 and S4 only fix *text* (notebook comments,
+README), they do not change any result. The only new number still coming is **S3** (held-out result without the
+train overlap) on **09.12**: until then leave a placeholder ("XX") in the report and on the slide. If Sema finds a
+bug that changes a number, she writes it in the group chat at once.
+
+### The story the report and the slides tell
+
+The report and the slides follow the same order, so the teacher sees the whole project, including what went wrong:
+(1) problem and data; (2) what we did first (EDA, pre-processing, first iteration); (3) **what was wrong in our
+data and how we fixed it** (the five problems above, before/after); (4) second iteration with the fixed data;
+(5) comparison with the paper; (6) mistakes, lessons and limitations. The report draft already has this structure:
+new Section 3.1 "Data quality: problems we found and fixed" and Section 7.1 "How the project developed: mistakes and
+lessons" are written as first drafts; every place that still needs work is an **orange TODO box** in the PDF that
+says what to change and where the number comes from.
 
 ### Sema: code and notebooks
 
@@ -92,11 +123,15 @@ comes later, on 09.12. Kanban: [`docs/kanban_m5.png`](docs/kanban_m5.png) (made 
 
 ### Alessandro: draft report (`docs/report/report.tex` → `docs/report_draft.pdf`)
 
+Work through the 14 orange `\todo{...}` boxes in `report.tex` (search for `\todo`); each one names its task (A1-A3)
+and the file or notebook section with the right number. Delete a box when it is done; the submitted PDF must have
+none.
+
 | # | Task | Details | Due |
 |---|---|---|---|
-| A1 | Section 3 (Data): data quality | Add a paragraph and a small table on the five fixes (use the table at the top of this section). Change "30 links" to "33 links (27 direct, 3 bridged, 3 recovered from the scenario SQL)". | 10.12 |
+| A1 | Section 3 (Data): data quality | Check and finish the **draft Section 3.1** (five problems, before/after table) against `notebooks/03_preprocessing.ipynb`; update Table 1 and the pre-processing paragraph (TODO boxes give the new values: 33 links = 27 direct, 3 bridged, 3 recovered). Add the contribution bullet in the Introduction. | 10.12 |
 | A2 | Section 6 (Results): new numbers | Update Tables 3–5 from `results/metrics_baselines.csv`, `results/metrics_second_iteration.csv`, `results/metrics_ranking.csv`; the figures in `docs/figures/` are already new. Check every number in the text (search for 0.36, 0.93, 0.76, 30, 11 positives → 14). | 10.12 |
-| A3 | Section 7 (Limitations) | Add: (1) train and multi share one lineage chain (give S3's numbers); (2) the train/test log records only ~64 rows per link, so we use table-level lineage only; (3) 3 links come from the scenario SQL, not from the log. | 11.12 |
+| A3 | Section 7 (Limitations, lessons) | Add the three new limitations from the TODO box (train/multi overlap with S3's numbers, incomplete train/test log, recovered links). Check and finish the **draft Section 7.1** "mistakes and lessons" (project history step by step). | 11.12 |
 | A4 | Build the PDF | Overleaf or locally (see "Building the report" below), copy to `docs/report_draft.pdf`, commit. | 11.12 |
 | A5 | Course document, Milestone 3 | Fix the bullets: 12 → 15 non-data columns removed (8 → 11 lineage IDs), 30 → 33 evaluable links, add the mislabelled-column fix and the leak check. | 11.12 |
 
@@ -108,10 +143,12 @@ comes later, on 09.12. Kanban: [`docs/kanban_m5.png`](docs/kanban_m5.png) (made 
 | P2 | Figures and numbers | Use only the new `docs/figures/it2_*.png` and `exp_*.png` and the new numbers (table above; S3's result from 09.12). | 12.12 |
 | P3 | Course document, Milestone 5 | Put the presentation link in the Milestone 5 field. | 13.12 |
 
-Suggested slides: (1) recap of the problem and of the first iteration; (2) **data fixes after feedback**; (3) the
-four questions of the second iteration; (4) table names on/off; (5) combining aggregations and matchers (stacking);
+Suggested slides (same story as the report): (1) recap of the problem and of the first iteration; (2) **data
+fixes after feedback**: what was wrong, what we changed, before/after table (report Section 3.1, Table "Effect of
+the data fixes"); (3) the four questions of the second iteration; (4) table names on/off; (5) combining aggregations and matchers (stacking);
 (6) direction of a link (Table 4) and its caveat; (7) results by scenario type (Figure 3); (8) final numbers vs.
-the first iteration (`it2_02_progress.png`) and vs. the paper (Table 5); (9) limitations and next steps.
+the first iteration (`it2_02_progress.png`) and vs. the paper (Table 5); (9) mistakes, lessons and limitations
+(report Section 7.1); (10) next steps.
 
 ### Together
 
