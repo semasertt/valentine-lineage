@@ -105,6 +105,8 @@ what they can do without training.
 % ---------------------------------------------------------------------------------
 \section{Data}\label{sec:data}
 
+\todo{Structure of this section (task A1, story steps 3, 5, 6 in \texttt{plan.md}): \textbf{3.1 First data} (the paper's CSV exports and what our EDA showed, short), \textbf{3.2 What was wrong} (the subsection ``Why we replaced the original exports'' below, draft exists), \textbf{3.3 Benchmark v2} (how it is built and validated, split table, EDA on v2). Move the text below into this order.}
+
 We use the CSV exports from the repository of the paper~\cite{dutkiewicz2026rddl}. They contain the 13 Northwind
 tables, the tables created by the lineage scenarios and a row-level lineage log, which we use as ground truth. The
 full benchmark (9 tasks with 20 scenarios each) is only available as SQL Server scripts, so we work with the three
@@ -388,6 +390,10 @@ predicted pairs are in a true lineage chain, while in the first iteration all of
 clearly better as a ranking, but the threshold still needs work.
 
 \todo{Threshold paragraph (task A2): update recall, precision and the share of predicted pairs in a true chain from notebook 05 (threshold section) and \texttt{results/metrics\_threshold.csv}.}
+
+\subsection{Improvements for the final version}\label{sec:res-final}
+
+\todo{Phase 2 (task A6, story step 11, numbers on 22.12): Sema's code tasks C5--C8 in \texttt{plan.md}: direction without the naming convention, stability of stacking across splits, results per task next to Table~3 of the paper, predicted links as RDDL \texttt{tableDerivedFrom} triples. Leave this subsection empty for the Milestone~5 draft (delete the box there).}
 
 \subsection{Comparison with the paper}
 

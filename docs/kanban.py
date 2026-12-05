@@ -47,27 +47,33 @@ DONE = [
 ]
 
 IN_PROGRESS = [
-    ("S1 EDA notebook text for v2", "Sema", "M5", "08.12"),
-    ("A1 Report §3: data, benchmark v2", "Alessandro", "M5", "10.12"),
-    ("P1 Slides incl. \"Why we changed the data\"", "Achraf", "M5", "12.12"),
+    ("C1 EDA text for v2", "Sema", "M5", "08.12"),
+    ("A1 Report §3: first data, what was wrong, v2", "Alessandro", "M5", "10.12"),
+    ("P1 M5 slides: story steps 1-10, 12, 13", "Achraf", "M5", "12.12"),
 ]
 
 TO_DO = [
-    ("S2 Reproducibility run 03 → 04 → 05", "Sema", "M5", "09.12"),
-    ("S3 Leak and overlap check in 03", "Sema", "M5", "09.12"),
-    ("S4 README check for v2", "Sema", "M5", "09.12"),
-    ("A2 Report §5-6: v2 tables and numbers", "Alessandro", "M5", "10.12"),
-    ("A3 Report §7, abstract, conclusions", "Alessandro", "M5", "11.12"),
-    ("A4 PDF + course document M2/M3", "Alessandro", "M5", "11.12"),
+    ("C2 Leak and overlap check in 03", "Sema", "M5", "09.12"),
+    ("C3 README for v2", "Sema", "M5", "09.12"),
+    ("A2 Report §5-6: v2 results", "Alessandro", "M5", "10.12"),
+    ("C4 Reproducibility run (fresh clone)", "Sema", "M5", "11.12"),
+    ("A3 Abstract, intro, §7, conclusions", "Alessandro", "M5", "11.12"),
+    ("A4 Draft PDF + course document M2/M3", "Alessandro", "M5", "11.12"),
     ("P2 v2 figures and numbers in slides", "Achraf", "M5", "12.12"),
-    ("Review report and slides together", "All", "M5", "12.12"),
-    ("P3 Presentation link in course document", "Achraf", "M5", "13.12"),
-    ("S5 Update this Kanban", "Sema", "M5", "13.12"),
-    ("Submit Milestone 5", "All", "M5", "13.12"),
-    ("Optional: matches → RDDL graph", "Achraf", "M6", "21.12"),
-    ("Final report: review and extend draft", "All", "M6", "11.01"),
-    ("Final presentation", "All", "M6", "11.01"),
-    ("Reproducibility check, README cleanup", "Sema", "M6", "11.01"),
+    ("Review draft report and slides", "All", "M5", "12.12"),
+    ("P3 + submit Milestone 5", "All", "M5", "13.12"),
+    ("C5 Direction without naming convention", "Sema", "M6", "20.12"),
+    ("C6 Stacking stability across splits", "Sema", "M6", "20.12"),
+    ("C7 Results per task like the paper", "Sema", "M6", "20.12"),
+    ("A5 Apply Milestone 5 feedback", "Alessandro", "M6", "20.12"),
+    ("C8 RDDL triples + SPARQL (optional)", "Sema", "M6", "21.12"),
+    ("C9 Numbers freeze", "Sema", "M6", "22.12"),
+    ("A6 Report §6.3 improvements", "Alessandro", "M6", "05.01"),
+    ("A7 Report polish for the grading", "Alessandro", "M6", "08.01"),
+    ("P4 Final presentation (full story)", "Achraf", "M6", "08.01"),
+    ("C10 Final code, tag final", "Sema", "M6", "09.01"),
+    ("P5 Rehearsal, final review", "All", "M6", "09.01"),
+    ("A8 + P6 + submit final", "All", "M6", "10.01"),
 ]
 
 COLORS = {"Sema": "#2a78d6", "Achraf": "#8a5cd6", "Alessandro": "#1baf7a", "Yiğit": "#eb6834", "All": "#898781"}
