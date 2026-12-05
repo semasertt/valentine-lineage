@@ -3,13 +3,19 @@
 ``lineage_data.load_split`` reads the CSVs as they are. This module turns
 them into the input of the matching step:
 
-1. repair rows that were split by line breaks inside a value;
+1. repair rows that were split by line breaks inside a value, and column
+   headers that contradict their content;
 2. remove columns that are not business data: binary images and the
-   lineage bookkeeping IDs written by the tracking framework;
+   lineage bookkeeping IDs written by the tracking framework (``leak_check``
+   verifies that no such ID is left);
 3. normalise values (padding, decimal commas, trailing zeros, midnight
    timestamps) so that equal values are written the same way;
-4. build the candidate table pairs with their ground-truth labels;
+4. build the candidate table pairs with their ground-truth labels and mark
+   the held-out pairs that also occur in train;
 5. prepare the table names for the "table names on/off" experiment.
+
+Ground-truth repairs (links missing from the exported log, empty TargetIDs)
+are made when loading, in ``lineage_data.load_split``.
 
 Each step returns the changes it made, so the notebook can report them.
 """
@@ -26,8 +32,17 @@ from eda import containment, evaluation_links, pair_label, usable
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
 
 # Columns added by the lineage tracking of the benchmark, not by the
-# scenarios: equal IDs in two tables reveal the link (leakage).
-LINEAGE_COLUMNS = {"globalid", "parentgid"}
+# scenarios: equal IDs in two tables reveal the link (leakage). In multi,
+# tempHighValue.LineageID and FinalHighValueReport.ParentLineageID hold the
+# same 419 numbers; leak_check verifies that nothing of this kind is left.
+LINEAGE_COLUMNS = {"globalid", "parentgid", "lineageid", "parentlineageid"}
+
+# Column headers that contradict their content: {(split, table): {old: new}}.
+# multi/TableFulfillmentLeads.CustomerID holds the OrderIDs of
+# vwOrderFulfillment (found in the EDA, section 1.2); in train the same table
+# names this column OrderID. Each fix is applied only if the content check of
+# fix_mislabelled_columns confirms it.
+MISLABELLED_COLUMNS = {("multi", "tablefulfillmentleads"): {"CustomerID": "OrderID"}}
 
 BINARY_SHARE = 0.5       # share of values with control characters
 CONTROL = re.compile(r"[\x00-\x08\x0e-\x1f\x7f]|\xff\xff")
@@ -64,6 +79,21 @@ def repair_broken_rows(df):
             previous[i] = value
         merged += 1
     return pd.DataFrame(rows, columns=df.columns), merged
+
+
+def fix_mislabelled_columns(split_name, name, df, tables):
+    """Rename the columns of MISLABELLED_COLUMNS, but only if at least 95 %
+    of the column's values occur in a column with the new name in another
+    table of the split. Returns (table, {old: new} of the renamed columns)."""
+    renamed = {}
+    for old, new in MISLABELLED_COLUMNS.get((split_name, name), {}).items():
+        if old not in df or new in df:
+            continue
+        values = df[old].dropna()
+        others = set().union(*(set(t[new].dropna()) for n, t in tables.items() if n != name and new in t))
+        if len(values) and values.isin(others).mean() >= 0.95:
+            renamed[old] = new
+    return df.rename(columns=renamed), renamed
 
 
 # --- 2. Non-data columns -------------------------------------------------------
@@ -128,6 +158,10 @@ def preprocess_split(split, normalise=True):
         if merged:
             note("1. repair broken rows", name, f"{len(df)} rows left", merged)
 
+        df, renamed = fix_mislabelled_columns(split.name, name, df, split.tables)
+        for old, new in renamed.items():
+            note("1. fix mislabelled column", name, f"{old} -> {new}: values are {new}s", 1)
+
         removed = non_data_columns(df)
         for col, reason in removed.items():
             note("2. remove non-data column", name, f"{col}: {reason}", 1)
@@ -147,6 +181,43 @@ def preprocess_all(splits, normalise=True):
         cleaned[name], log = preprocess_split(split, normalise)
         logs.append(log)
     return cleaned, pd.concat(logs, ignore_index=True)
+
+
+def is_sequence_id(col):
+    """Unique, consecutive integers: how the benchmark's GlobalIDSequence
+    numbers the rows it writes."""
+    values = pd.to_numeric(col.dropna(), errors="coerce")
+    return len(values) > 1 and values.notna().all() and values.is_unique \
+        and values.max() - values.min() + 1 == len(values)
+
+
+def leak_check(split, min_share=0.5):
+    """Sequence-ID columns of derived tables whose values reappear in another
+    table, although they occur in no original Northwind table. Such values are
+    lineage bookkeeping that reveals a link; after pre-processing the result
+    must be empty. Returns a DataFrame of the leaks found."""
+    original = set()
+    for name, df in split.tables.items():
+        if split.kind(name) == "original":
+            for col in df.columns:
+                original |= set(df[col].dropna())
+    rows = []
+    for name, df in split.tables.items():
+        if split.kind(name) == "original":
+            continue
+        for col in df.columns:
+            if not is_sequence_id(df[col]):
+                continue
+            values = set(df[col].dropna()) - original
+            if len(values) < min_share * df[col].notna().sum():
+                continue
+            for other, odf in split.tables.items():
+                for ocol in (odf.columns if other != name else []):
+                    share = len(values & set(odf[ocol].dropna())) / len(values)
+                    if share >= min_share:
+                        rows.append({"split": split.name, "table": split.display[name], "column": col,
+                                     "found in": f"{split.display[other]}.{ocol}", "share": round(share, 2)})
+    return pd.DataFrame(rows, columns=["split", "table", "column", "found in", "share"])
 
 
 # --- 4. Candidate pairs ----------------------------------------------------------
@@ -194,6 +265,18 @@ def candidate_pairs(split):
             "small_int_match": small_int_match(tables[s], tables[t]),
         })
     return pd.DataFrame(rows)
+
+
+def mark_seen_in_train(pairs):
+    """Add ``seen_in_train``: the same ordered pair of tables (by name) is
+    also a candidate pair of train. Part of the multi chain
+    Customers/Orders/Shippers -> vwOrderFulfillment -> TableFulfillmentLeads is
+    also in train, so held-out results are reported with and without them."""
+    train = set(zip(pairs.loc[pairs.split == "train", "source"], pairs.loc[pairs.split == "train", "target"]))
+    pairs = pairs.copy()
+    pairs["seen_in_train"] = [(s, t) in train and split != "train"
+                              for split, s, t in zip(pairs.split, pairs.source, pairs.target)]
+    return pairs
 
 
 # --- 5. Table names ----------------------------------------------------------------

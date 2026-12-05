@@ -71,13 +71,14 @@ def usable(split):
 def evaluation_links(split):
     """Lineage links between usable tables. A link through an object
     without data (a dropped temporary table) is bridged: A -> ##Temp -> B
-    becomes A -> B."""
+    becomes A -> B. Links missing from the exported log and recovered from
+    the scenario SQL (``lineage_data.RECOVERED_LINKS``) are marked recovered."""
     tables = usable(split)
     graph = nx.DiGraph(split.links)
     links = {}
     for source, target in split.links:
         if source in tables and target in tables:
-            links[(source, target)] = "direct"
+            links[(source, target)] = "recovered" if (source, target) in split.recovered else "direct"
     for hidden in [n for n in graph if n not in tables]:
         for source in graph.predecessors(hidden):
             for target in graph.successors(hidden):

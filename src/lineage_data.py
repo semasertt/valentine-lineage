@@ -34,6 +34,19 @@ NORTHWIND_TABLES = {
     "region", "shippers", "suppliers", "territories",
 }
 
+# Lineage that the scenario scripts write to the log but that is missing from
+# the exported log CSV. Recovered from the benchmark's own SQL, so the ground
+# truth stays the benchmark's: without them, pairs that are true links are
+# counted as negatives.
+RECOVERED_LINKS = {
+    "train": [
+        # lineage/src/SQL_scripts/join/scenario4.sql, sections 1 and 2
+        ("Products", "vw_ProductSupplierMatch"),
+        ("Suppliers", "vw_ProductSupplierMatch"),
+        ("vw_ProductSupplierMatch", "Table_SupplyChainStaging"),
+    ],
+}
+
 LOG_FILES = ("DataLineage.csv", "lineage.csv")
 SKIPPED_FILES = ("lineageMetadata.csv",)
 NULL_MARKERS = ("None", "NULL", "")
@@ -76,7 +89,9 @@ class Split:
     display: dict = field(default_factory=dict)       # norm name -> name as in the log or file
     lineage_rows: pd.DataFrame = None                 # row-level log, columns source/target/...
     links: set = field(default_factory=set)           # {(source, target)} by norm name
+    recovered: set = field(default_factory=set)       # links of RECOVERED_LINKS (subset of links)
     byte_strings: int = 0                             # values repaired by clean_value
+    log_values_repaired: int = 0                      # empty TargetIDs filled by repair_log_targets
 
     @property
     def objects(self):
@@ -123,6 +138,7 @@ def load_split(split):
         cleaned = log[col].map(lambda v: clean_value(v) if isinstance(v, str) else (v, False))
         result.byte_strings += int(sum(flag for _, flag in cleaned))
         log[col] = [v for v, _ in cleaned]
+    log, result.log_values_repaired = repair_log_targets(log, result.tables)
     result.lineage_rows = log
 
     for source, target in log[["source", "target"]].drop_duplicates().itertuples(index=False):
@@ -130,7 +146,36 @@ def load_split(split):
         result.display.setdefault(norm(source), source)
         result.display.setdefault(norm(target), target)
 
+    for source, target in RECOVERED_LINKS.get(split, []):
+        link = (norm(source), norm(target))
+        if link not in result.links:
+            result.links.add(link)
+            result.recovered.add(link)
+        result.display.setdefault(norm(source), source)
+        result.display.setdefault(norm(target), target)
+
     return result
+
+
+def repair_log_targets(log, tables):
+    """Fill empty TargetIDs of the row-level log.
+
+    In ``multi`` the log of ``OrderDetailsDummy -> OrderSummary`` has an empty
+    TargetID in 829 of 830 rows. The target key (``OrderID``) is also a column
+    of the source table, so the missing value is the source row's ``OrderID``,
+    found through the logged source key. Returns (log, number of values filled)."""
+    log = log.copy()
+    filled = 0
+    for (source, source_key, target_key), group in log[log.target_value.isna()].groupby(
+            ["source", "source_key", "target_key"]):
+        table = tables.get(norm(source))
+        if table is None or source_key not in table or target_key not in table:
+            continue
+        lookup = table.drop_duplicates(source_key).set_index(source_key)[target_key]
+        values = group.source_value.map(lookup)
+        log.loc[values.index, "target_value"] = values
+        filled += int(values.notna().sum())
+    return log, filled
 
 
 def load_all():
