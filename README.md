@@ -9,7 +9,9 @@ Semantic Web course project · 2026
 ![Python](https://img.shields.io/badge/python-3.12%20|%203.13%20|%203.14-blue)
 ![Valentine](https://img.shields.io/badge/valentine-1.1-orange)
 ![Platform](https://img.shields.io/badge/platform-Windows%20|%20macOS%20|%20Linux-lightgrey)
-![Status](https://img.shields.io/badge/status-final%20model-blue)
+![Status](https://img.shields.io/badge/status-submitted%20(milestone%206)-brightgreen)
+
+**Milestone 6:** [📄 Final report (PDF)](docs/Final_Report.pdf) · [📊 Presentation (PPTX)](<docs/Valentine for Data Lineage Discovery - Milestone 6.pptx>) · [📓 Final model notebook](notebooks/06_final_model.ipynb)
 
 </div>
 
@@ -28,10 +30,11 @@ Semantic Web course project · 2026
 9. [Experiments and first results](#-experiments-and-first-results)
 10. [Second iteration and draft report](#-second-iteration-and-draft-report)
 11. [Final model](#-final-model)
-12. [Project structure](#-project-structure)
-13. [Troubleshooting](#-troubleshooting)
-14. [Roadmap](#-roadmap)
-15. [References](#-references)
+12. [Milestone 6 deliverables](#-milestone-6-deliverables)
+13. [Project structure](#-project-structure)
+14. [Troubleshooting](#-troubleshooting)
+15. [Roadmap](#-roadmap)
+16. [References](#-references)
 
 ---
 
@@ -256,7 +259,7 @@ cd notebooks
 jupyter notebook 04_experiments.ipynb
 ```
 
-The first run matches all pairs with all matchers (**about 15 minutes** on a laptop, cached in `results/column_scores_raw.csv.gz`); later runs take a few minutes. The matching step can also be run from the command line:
+The first run matches all pairs with all matchers (**about 50 minutes** on a laptop for the 8,594 pairs of benchmark v2, cached in `results/column_scores_raw.csv.gz`); later runs take a few minutes. The matching step can also be run from the command line:
 
 ```cmd
 cd src
@@ -356,6 +359,22 @@ on `train`. It needs the cached column scores of `python matching.py --names raw
 
 Figures: [`docs/figures/fin_*.png`](docs/figures/). Metrics: `results/metrics_final.csv`.
 
+## 📦 Milestone 6 deliverables
+
+The submitted version is the tag [`milestone-6`](https://github.com/semasertt/valentine-lineage/tree/milestone-6).
+
+| Deliverable | Link |
+|---|---|
+| Final report (PDF, 11 pages) | [docs/Final_Report.pdf](https://github.com/semasertt/valentine-lineage/blob/milestone-6/docs/Final_Report.pdf) |
+| Report source (HTML, printed to the PDF) | [docs/report/final_report.html](https://github.com/semasertt/valentine-lineage/blob/milestone-6/docs/report/final_report.html) |
+| Final presentation (PPTX, 14 slides) | [Valentine for Data Lineage Discovery - Milestone 6.pptx](https://github.com/semasertt/valentine-lineage/blob/milestone-6/docs/Valentine%20for%20Data%20Lineage%20Discovery%20-%20Milestone%206.pptx) |
+| Final model notebook | [notebooks/06_final_model.ipynb](https://github.com/semasertt/valentine-lineage/blob/milestone-6/notebooks/06_final_model.ipynb) |
+| Code | [repository at `milestone-6`](https://github.com/semasertt/valentine-lineage/tree/milestone-6) |
+
+Earlier milestones: [`milestone-3`](https://github.com/semasertt/valentine-lineage/tree/milestone-3),
+[`milestone-4`](https://github.com/semasertt/valentine-lineage/tree/milestone-4), draft report of Milestone 5:
+[docs/report_draft.pdf](docs/report_draft.pdf).
+
 ## 🗂️ Project structure
 
 ```
@@ -366,8 +385,10 @@ valentine-lineage/
 ├── .gitignore
 ├── benchmark_v2/        ← the data: train/test/multi CSVs, generator and its README (Milestone 5)
 ├── docs/                ← reports, Kanban pictures
-│   ├── report/          ← LaTeX source of the technical report
+│   ├── report/          ← sources: draft report (LaTeX), final report (final_report.html)
 │   ├── report_draft.pdf ← draft technical report (Milestone 5)
+│   ├── Final_Report.pdf ← final report (Milestone 6)
+│   ├── Valentine for Data Lineage Discovery - Milestone 6.pptx ← final presentation
 │   └── figures/         ← figures produced by the notebooks
 ├── notebooks/
 │   ├── 01_eda.ipynb            ← exploratory data analysis (Milestone 2)
@@ -421,10 +442,10 @@ valentine-lineage/
 - [x] Error analysis: which kinds of lineage are found or missed (by relation and scenario type)
 - [x] Combine aggregations and matchers (second iteration)
 - [x] Extra experiments: table names on/off, lineage direction
-- [ ] Draft technical report (skeleton and sections 1-5 done, results text in progress, see `plan.md`)
+- [x] Draft technical report (Milestone 5)
 - [x] Final model without the naming convention (pair features + gradient boosting)
 - [x] Predicted links as RDDL triples, SPARQL queries
-- [ ] Final report and presentation
+- [x] Final report and presentation (Milestone 6)
 
 ## 📖 References
 

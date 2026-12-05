@@ -14,9 +14,12 @@ Kanban: [`docs/kanban_m5.png`](docs/kanban_m5.png) (made by `docs/kanban.py`).
 | 2 | Dataset, exploratory analysis | 09.11 | ✅ done (10/10) | `notebooks/01_eda.ipynb`, `docs/eda_report.pdf` |
 | 3 | Tools, pre-processing | 16.11 | ✅ done (pre-processing 0/3 → dataset replaced by benchmark v2) | `notebooks/02_tools_intro.ipynb`, `notebooks/03_preprocessing.ipynb` |
 | 4 | First iteration of experiments | 30.11 | ✅ done (9.5/10) | `notebooks/04_experiments.ipynb` |
-| 5 | Second iteration + **draft report** + presentation | **14.12** | 🟡 experiments on v2 done; draft report and slides open (phase 1) | `notebooks/05_second_iteration.ipynb`, `docs/report/` |
-| 6 | **Final presentation** | **11-18.01** | ⬜ phase 2 | slides |
-| – | **Final report + final code** | **11-18.01** | ⬜ phase 2 | `docs/report/`, whole repository |
+| 5 | Second iteration + **draft report** + presentation | **14.12** | ✅ submitted | `notebooks/05_second_iteration.ipynb`, `docs/report_draft.pdf` |
+| 6 | **Final presentation** | **11-18.01** | ✅ submitted 05.12 (tag `milestone-6`) | `docs/Valentine for Data Lineage Discovery - Milestone 6.pptx` |
+| – | **Final report + final code** | **11-18.01** | ✅ submitted 05.12 (tag `milestone-6`) | `docs/Final_Report.pdf`, whole repository |
+
+Links for the course document (Milestone 6, final report, code) are in the README section
+[Milestone 6 deliverables](README.md#-milestone-6-deliverables).
 
 How the final work is graded (course document): **report** 20 points (references 2, figures 3, tables 2,
 introduction 1, related work 1, datasets 2, method 2, evaluation strategy 2, outcomes 1, formatting 2, on time 2);
@@ -90,7 +93,8 @@ the original schema", each score compared with the other candidates of the same 
    SPARQL query with `rddl:tableDerivedFrom+` finds 77 % of the true upstream tables with 75 % precision.
 7. C4: rerunning the matching reproduces the second-iteration numbers (0.41 / 0.87).
 
-These are the numbers to use. They are frozen on 22.12 (C9) unless a change is announced in the group chat.
+These are the final numbers (C9): they are frozen and used in the final report and slides, both submitted on
+05.12 with the code under the tag `milestone-6`.
 
 ## Why we replaced the original data
 
