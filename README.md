@@ -92,6 +92,13 @@ linear or non-linear transformations), with a `DataLineage` log as ground truth.
 How the data was generated without SQL Server, how it was checked against the original exports and how to
 regenerate it is described in [`benchmark_v2/README.md`](benchmark_v2/README.md).
 
+**Why we replaced the original exports.** Checking the data after Milestone 3 showed problems in the authors' CSV
+exports: bookkeeping columns (`LineageID` / `ParentLineageID`) that give the links away, links missing from the log,
+a mislabelled column, empty target IDs, one lineage chain that is in both `train` and `multi`, and only 30 evaluable
+links in total. Benchmark v2 runs the same scenario scripts again, gives every split different scenarios and has 205
+evaluable links; `notebooks/03_preprocessing.ipynb` checks that it has no leaking columns and no overlap between
+`train` and the held-out splits. Regenerating it with the commands in `benchmark_v2/README.md` gives byte-identical files.
+
 > Milestones 2-4 used the three ready-made CSV exports of the authors' repository (`csv/train`, `csv/test`,
 > `results_csv/multi_scenario`; 30 evaluable links). The versions presented then are tagged `milestone-3` and
 > `milestone-4`. To go back to the old data, point `LINEAGE_DIR` and `SPLITS` in `src/lineage_data.py` to the
@@ -103,7 +110,7 @@ regenerate it is described in [`benchmark_v2/README.md`](benchmark_v2/README.md)
 |---|---|---|
 | [Python](https://www.python.org/downloads/) | **3.12, 3.13 or 3.14** | Valentine needs ≥ 3.12. On Windows/macOS 3.15 is not supported yet. |
 | [Git](https://git-scm.com/downloads) | any recent | to clone the repositories |
-| Disk space | ~1 GB | Python packages (~400 MB) + data repo (~180 MB) |
+| Disk space | ~1 GB | Python packages (~400 MB) + cached matching results; the authors' data repo (~180 MB) only if you regenerate benchmark v2 |
 
 No database server is needed.
 
@@ -197,9 +204,9 @@ Country <-> Region 0.5
 
 ## 📊 Exploratory analysis
 
-The exploratory analysis (Milestone 2) is in [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb). It is committed with its outputs, so you can read it on GitHub without running anything. It describes the original CSV exports used until Milestone 4; benchmark v2 is described in [`benchmark_v2/README.md`](benchmark_v2/README.md).
+The exploratory analysis (Milestone 2) is in [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb). It is committed with its outputs, so you can read it on GitHub without running anything. Since Milestone 5 it runs on benchmark v2 (the version on the original exports is tagged `milestone-3`).
 
-To run it yourself (virtual environment active, `lineage/` cloned):
+To run it yourself (virtual environment active):
 
 ```cmd
 cd notebooks
@@ -372,6 +379,7 @@ valentine-lineage/
 - [x] Topic and reference paper chosen
 - [x] Environment set up (Python, Git, Valentine)
 - [x] Data source identified (`dudenzz/lineage` CSV exports)
+- [x] Problems in the exports found; data replaced by benchmark v2 (regenerated from the scenario scripts)
 - [x] Data loading and ground truth (table-level lineage)
 - [x] Exploratory data analysis
 - [x] Tool selection and introductory notebook
